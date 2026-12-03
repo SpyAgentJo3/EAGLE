@@ -32,6 +32,9 @@ listof        = notnumbered]{scrreprt}
 \definecolor{light grey}{RGB}{182,182,182}
 \usepackage{rotating}
 \usepackage{tablefootnote}
+%-----------REMOVE-----------
+\usepackage[angle=45, scale=15]{draftwatermark}
+%-----------REMOVE-----------
 \usepackage{refcount}
 \usepackage{hhline}
 \usepackage{adjustbox}
@@ -288,7 +291,7 @@ A Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET) is a type of voltag
 \end{figure}
 
 MOSFETs can be split into N and P channel MOSFETS. An N channel MOSFET (NMOS) uses electrons to carry the current, which means that the gate-source-voltage $U_\text{GS}$ needs to be positive. A P channel MOSFET (PMOS) uses the holes of the semiconductor to carry current. It needs a negative gate-source-voltage to allow current flow. Because an NMOS uses the more mobile and fast moving electrons for transmitting current, the ON resistance is usually lower in an NMOS.\\
-A MOSFET can be split into even more categories. They can be used in Depletion- and Enhancement-Mode (only Enhancement-mode discussed). The Enhancement-mode can be used in as an electrical switch because of its high OFF resistance and low ON resistance. The difference to Depletion-mode is that the MOSFET is nominally OFF, meaning that it does not allow current to flow without applying a positive gate-source-voltage as seen in graph \ref{fig:MOSFET_Enhancement}\cite{MOSFET}:
+A MOSFET can be split into even more categories. They can be used in Depletion- and Enhancement-Mode (only Enhancement-mode discussed). The Enhancement-mode can be used as an electrical switch because of its high OFF resistance and low ON resistance. The difference to Depletion-mode is that the MOSFET is nominally OFF, meaning that it does not allow current to flow without applying a positive gate-source-voltage as seen in graph \ref{fig:MOSFET_Enhancement}\cite{MOSFET}:
 
 \begin{figure}[H]
 	\centering
