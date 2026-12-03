@@ -182,6 +182,7 @@ The development process of a printed circuit board for this system according to 
 		\acro{IMU}[IMU]{\dotfill Inertial Measurement Unit}
 		\acro{ODR}[ODR]{\dotfill Output Data Rate}
 		\acro{OSR}[OSR]{\dotfill Oversampling Ratio}
+		\acro{GPIO}[GPIO]{\dotfill General-Purpose Input/Output}
 	\end{acronym}
 	
 	
@@ -779,7 +780,7 @@ The microcontroller is the heart of all operations and needs to be the most reli
 \subsection{AVR128DB64}
 The AVR128DB64 was the first choice solely based on past experience and ease of programming. It has an easy to understand pinout, 64 pins and runs on the arduino framework, which has a lot of public support and documentation. The AVR128DB28 (same family of controllers) has been used in a previous telemetry system meaning there was a lot of experience using this type of microcontroller. Additionally, it allows communication via SPI, UART and I2C. The latter being used for communication with all sensors and between the communication with the telemetry subsystem. It also featured a relatively new programming protocol called "Unified Program and Debug Interface" (UPDI), which only requires one pin for programming instead of two dedicated UART ports like other microcontrollers, making programming substantially easier.\\
 
-\subsection{ESP32-S3-Vroom-N4-1u}
+\subsection{ESP32-S3-Wroom-N4-1u}
 After running into memory issues, specifically RAM, and arduino framework related issues with the AVR128DB64, internal discussions within the electronics working group led to tests with an ESP32. One of its key improvements over the AVR128DB28 was its CPU, which consists of two cores and has more RAM available. It also features all common communication protocols, but needs to be programmed using UART, rendering two pins unusable for any other purposes. The programming also needs to additional pins called "EN" and "IO0" which need to be pulled to GND in a specific sequence to put the microcontroller into the so called "programming mode". However, it does feature a D+ and D- pin meaning a USB interface can easily be connected for programming and data-reading. In addition to that, it is an IC, as opposed to just the processor, meaning that it has additional features such as an built-in WiFi module and antenna.  However, the ESP32 does not run the arduino framework as ESP32s run on their own firmware and framework. In some cases however, the ESP32 is capable of running arduino code, meaning that the code only needs to be adapted slightly.\\
 
 \section{Inertial Measurement Unit (IMU)}
@@ -874,11 +875,48 @@ The sensing line, can be switched off and on using the inverted signal using an 
 \subsection{Arming}
 Arming can be achieved similarly to ignition using a MOSFET to limit $V_\text{Py}$ from reaching the pyrotechnic channel circuit. As shown in the systems architecture, the arming signal is coming from the telemetry module and the supply voltage for the pyro channels is coming directly from the power supply. If the arming signal is set to LOW, the MOSFET would be closed, meaning that $V_\text{py}$ can not reach the pyro channels, meaning that even if the digital output was set to HIGH, there would be no supply to create the necessary ignition current. Therefore, an arming MOSFET can be used to electrically isolate the drain of the MOSFET\,1 of each pyro channel.
 
+\section{GPIO Budget}
+The GPIO (General-Purpose Input/Output) budget describes how many GPIO pins are required for each task the microcontroller will need to handle. It also describes which type of GPIO is needed and if potential expanding peripherals are required.\\
+In EAGLE's case, the following pins are required:
+
+\begin{itemize}
+	\item 2x UART Rx Pins
+	\item 2x UART Tx Pins
+	\item 10x Digital Outputs
+	\item 8x Digital Inputs
+	\item 1x Programming (Digital) Input
+	\item 2x Analog Inputs
+	\item 2x I$^2$C Clock Pins
+	\item 2x I$^2$C Data Pins 
+	\item 6x PWM Pins
+	\item 1x SPI MOSI Pin
+	\item 1x SPI MISO Pin
+	\item 1x SPI Clock Pin
+	\label{list:pin_budget}
+\end{itemize}
+
+The two UART communication buses (4 pins in total) are used for communication with the sensor module of ASCENT and for programming the ESP32. UART1 specifically is used for communication with the sensor modules. UART0 is internally reserved to write to its flash memory. Whilst it can also be used for UART communication outside of programming, it is generally not adviced as it is the only way to flash new code onto the chip. Additionally, the ESP32 has an EN pin and its IO0 (programming digital input) pin, which are also required for programming and are therefore reserved.\\
+The ten digital outputs (DOs) are used in different ways. Four DOs are used for the pyro channel actuation signals. Five are reserved for the alternate address pins of the sensors. If two I$^2$C devices have overlapping addresses, the manufacturer implements a backup address, which can be set by using a digital signal to a certain pin on the peripheral. For EAGLE, this is not required, but if additional peripherals were to be added, overlap could be created, which makes it necessary to have the backup addresses available to "future-proof" EAGLE. One DO is reserved for a debugging LED. This is meant to have visual feedback on the state of the software during development, if writing to a serial monitor is not possible. The last DO is used as a chip select for SPI communication. SPI is not a requirement, however, in an attempt to future-proof EAGLE, it was added to allow flexibility during development and testing.\\
+The eight digital inputs (DIs) are used to read the interrupt pins of the sensors. Some sensors have certain internal interrupts set (e.g. free fall detection on an IMU), which may become interesting for detecting certain state transition criteria.\\
+Since EAGLE will need to actuate servo motors, it also needs PWM signals. For future projects, a total of 6 PWM signals are added such that up to 6 servo motors can be used at once.\\
+Additionally, 2 analog inputs are required to read the continuity on the pyro channels and read the confirmation of parachute deployment by reading a current coming in from an light dependent resistor.\\
+Since programming the ESP32 is a manual process, the two reserved USB GPIOs are used to bring the technology of the USB to serial converted onto EAGLE itself, which makes programming easier and more streamlined.
+
+\subsection{GPIO Multiplexer - MCP23017T}
+The total number of pins required in GPIO list above adds up to 39 GPIOs. This number exceeds the ESP32-S3-Wroom-N4's 34 GPIOs. This means that an GPIO expander/multiplexer becomes necessary. It is designed to add more GPIOs, which can be addressed by a common communication protocol such as I$^2$C.\\
+The MCP23017T is a GPIO multiplexer made by the company "Microchip", which adds a total of up to 16 GPIOs, which can be addressed by reading from/writing to its respective registers using I$^2$C. Additionally, it is possible to configure interrupt logic which can be read and interpreted by the microcontroller. Its supply current is 1\,mA at a communication clock frequence of 1\,MHz.
+
+\section{Power Budget}
+The power budget describes the required power/current consumption of EAGLE. It calculates by adding up the consumption of each active component on the PCB such as sensors, microcontrollers etc.. This is done to ensure that the power supply can deliver the required current and wattage. To accurately size said supply, it is important to calculate the worst-case behaviour, which is why the maximum consumption is taken into account.\\
+In EAGLE's case, the total power consumption can be categorized by sensors, peripherals and microcontroller. The MS5611 consumes a peak current of 1.4\,mA, whilst the MPL3115 consumes 2\,mA at its peak. The ADXL375 consumes 140\,$\mu$A and the KX134 148\,$\mu$A in performance mode. Together with the ICM-42688-P's 0.88\,mA current draw, the worst-case current consumption of all sensors adds up to 4.568\,mA.\\
+Other peripherals such as the MCP23017T and the USB-Chip consume 1\,mA and 13.7\,mA respectively, bringing their total up to 14.7\,mA. The ESP32 consumes up to 40\,mA with both its built-in Bluetooth- and WiFi-module being active. However, this would never be the case for EAGLE.\\
+With the worst-case current consumption of EAGLE's components therefore totals to 59.268\,mA. With a saftey factor of 50\,\% it comes up to 88.9\,mA.
+
 \section{Design Evaluation and Revision}
 
 \subsection{Microcontroller}
 Testing with the AVR128DB64 has shown that it is easy to use for interaction with hardware and for flashing new software using its UPDI pin. Additionally, it grants easy access to its RAM and other internal memory structure, which, in theory, gives more freedom in software design. After connecting and testing multiple sensors to the microcontroller, it was discovered that the RAM overflowed with data during the first loop. This caused loss of data and slow processing. Doing a similar test with an ESP32 showed a different outcome. The ESP32 could much more easily handle the incoming traffic because of its bigger RAM and dual core. On the AVR, a single core has to run the operation system and the custom logic processes. On the ESP32, the operating system is run entirely on a seperate core (which can also be used for multi-threading). Additionally, it was discovered that the programming of the ESP32 is much more complicated, but not unreasonably difficult, which does not offset the issues regarding the RAM usage. On top of that, there is the prospect of using the USB interface for programming which would get rid of said problem entirely.\\
-For those reasons, the ESP32-S3-Vroom-N4 was selected as the microcontroller for EAGLE. Furthermore, since there was little to no use for WiFi, it was decided to use the "-1u" version, which replaces the antenna of the ESP32, with a coax connector to connect an external antenna should WiFi become necessary. This was done to safe space on the PCB, which would create more room for pyro-channels and other components.\\
+For those reasons, the ESP32-S3-Wroom-N4 was selected as the microcontroller for EAGLE. Furthermore, since there was little to no use for WiFi, it was decided to use the "-1u" version, which replaces the antenna of the ESP32, with a coax connector to connect an external antenna should WiFi become necessary. This was done to safe space on the PCB, which would create more room for pyro-channels and other components.\\
 Lastly, it was discovered that the ESP32's 36 GPIOs (General Purpose Input/Output) do not suffice for all intended purposed. Therefore, it was decided to include a I/O expander called "MCP23017T-E/SO" that added additional digital IO's. The IO's of the expander can be set using I$^2$C communication and writing the respective data to the correct address space.
 
 \subsection{IMU}
@@ -968,7 +1006,6 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 
 \chapter{PCB Design - ASCENT II}
 
-\section{Power Budget}
 
 \newpage
 
