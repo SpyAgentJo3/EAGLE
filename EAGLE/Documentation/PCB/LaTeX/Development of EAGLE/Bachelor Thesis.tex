@@ -103,11 +103,11 @@ sorting=none
 	\vspace{1cm}
 	{\scshape\Large Bachelorarbeit\par}
 	\vspace{1cm}
-	{\huge\bfseries Development of the Electronic Actuaion \& Guidance for Landing and Elevation (EAGLE) system\par}
+	{\huge\bfseries Development of a modular electronic recovery and guidance system for sounding rockets\par}
 	\vspace{0.25cm}
     \rule{\textwidth}{.5pt}
     \vspace{.25cm}
-    {\large\bfseries Entwicklung des Electronic Acutation \& Guidance for Landing and Elevation (EAGLE) Systems\par}
+    {\large\bfseries Entwicklung eines modularen elektronischen Landungs- und Steuerungs systems für subortbitale Raketen\par}
     \vspace{.3cm}
 	{\Large\scshape SoSe 2025\par}
 	\vspace{1cm}
@@ -766,7 +766,7 @@ As shown in figure \ref{fig:Main_Loop_architecture}, communication with other AS
 
 \newpage
 
-\chapter{Preliminary Design Phase}
+\chapter{Preliminary Design Phase}\label{chap:PreliminaryDesign}
 Based on prior experience at SPROG, it was decided that each system would need to go through a preliminary design phase during which the requirement and architecture that were defined were to be tested for feasibility. This is done, to ensure that no resources are lost to small mistakes, which were not detected, because of a lack of knowledge or experience. This was an issue that poised SPROG's early stage developments. During the development of ASCENT I, PCB's were designed and ordered early on with minor to major design flaws costing the association time and resources, which were limited during that time due to the young age of the group. This design phase is mostly about understanding and selecting the correct sensors and confirm the design on basic open questions. For example, the sensor module phased the question whether to use a built in antenna for the GNSS module or an external antenna. The only relevant open question during this phase was the selection of sensors. The process that was taken to limit the amount of unknowns in the PCB design phase, will be discussed in this chapter. However, the tests done within this phase will not explicitly be named or empirically evaluated and are significantly shortened. This chapter is meant to illustrate why certain components have been selected or certain decisions have been made, which are partially based on subjective tests e.g. liking a certain software library better than another\footnote{This is done to reduce the scope of this thesis}.
 
 \section{Component Selection}
@@ -860,24 +860,31 @@ A continuity measurement can be achieved through multiple ways. One way would be
 \subsection{Firing Process}
 In order to ignite the charge, a pin on the microcontroller should only need to go HIGH, which would lead to the pyro voltage $V_\text{py}$ of 12\,V to reach the igniter and then setting light to the charge. One way to do this, would be to use a MOSFET as a voltage driven switch, which lets the pyro voltage $V_\text{py}$ pass through to the igniters by applying a HIGH signal from the digital output to the gate of the MOSFET (MOSFET\,1 in fig.: \ref{fig:pyro_channel_drawign}). Resistors can then be used to limit the current to an acceptable level, which the power supply can safely and stably supply. In EAGLE's case, the HIGH level used by the ESP32 is 3.3\,V and the maximum current $I_\text{py} = 3\,$A.
 
-\subsection{Continuity and Firing with Single Pin}
+\subsection{Continuity and Firing with Single Pin} \label{chap:Continuity}
 To do both continuity and firing with the same digital output, it is necessary that the two behaviours are swapped using only the digital output's logic level. By using a Zener diode, the firing pin, which is essentially a short to ground, can be blocked off for the sensing voltage by using the break down voltage of the diode. The breakdown voltage then needs to be higher than the voltage that is supplied by the digital output.\\
 Since the firing is supposed to happen at a HIGH signal from the digital output, the sensing voltage needs to be sent when the logic level is LOW. However, the LOW logic level of an ESP32 is $\approx0$\,V. This would not cause a current through the sensor. To supply a sensing current an inverting Schmitt-Trigger can be used to switch from 0\,V to 3.3\,V on a rising/falling edge. By doing so, the sensing line is supplied 3.3\,V when the digital output is set LOW and 0\,V when the output is set to HIGH. The Zener diode would have a breakdown voltage that is greater than 3.3\,V.\\
-The sensing line, can be switched off and on using the inverted signal using an additional MOSFET (MOSFET\,2). When the output is set to HIGH and ignition is expected, MOSFET\,2 would receive 0\,V to the gate and therefore block the sensing line protecting the sensing pin from overvoltage. Another MOSFET (MOSFET\,1) would get the 3.3\,V directly from the digital output and allow $V_\text{py}$ to reach the firing channel, where the voltage would be greater than the breakdown voltage of the Zener diode allowing the current to reach the igniter with a minimal voltage drop over the Zener diode. The circuit is schematically shown in figure \ref{fig:pyro_channel_drawign}:
+The sensing line, can be switched off and on using the inverted signal using an additional MOSFET (MOSFET\,2). When the output is set to HIGH and ignition is expected, MOSFET\,2 would receive 0\,V to the gate and therefore block the sensing line protecting the sensing pin from overvoltage. Another MOSFET (MOSFET\,1) would get the 3.3\,V directly from the digital output and allow $V_\text{py}$ to reach the firing channel, where the voltage would be greater than the breakdown voltage of the Zener diode allowing the current to reach the igniter with a minimal voltage drop over the Zener diode. The circuit is schematically shown in figure \ref{fig:pyro_channel_drawing}:
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=.85\textwidth]{Pyro channel circuit drawing.pdf}
 	\caption{Schematic drawing of pyrotechnic channel circuit}
-	\label{fig:pyro_channel_drawign}
+	\label{fig:pyro_channel_drawing}
 \end{figure}
 
 \subsection{Arming}
 Arming can be achieved similarly to ignition using a MOSFET to limit $V_\text{Py}$ from reaching the pyrotechnic channel circuit. As shown in the systems architecture, the arming signal is coming from the telemetry module and the supply voltage for the pyro channels is coming directly from the power supply. If the arming signal is set to LOW, the MOSFET would be closed, meaning that $V_\text{py}$ can not reach the pyro channels, meaning that even if the digital output was set to HIGH, there would be no supply to create the necessary ignition current. Therefore, an arming MOSFET can be used to electrically isolate the drain of the MOSFET\,1 of each pyro channel.
 
-\section{Pyrotechnic Igniter}
+\subsection{Pyrotechnic Igniter}\label{chap:Igniter}
 The chosen pyrotechnic igniter by the company "NICO Europe" is an electric igniter, which was provided to SPROG by their launch provider "Space Rocket Technology" and did not undergo any further consideration other than a brief plausibility check regarding required ignition and test currents. This is common practice in amateur rocketry as EuRoC also provides igniters to participating teams.\\
-The technical data suggests a test current $I_\text{Test}$ of less than 0.1\,A and an ignition current of 1\,A or more\cite{Pyro_Igniter} with a bridge resistance of 1.1-1.6\,$\Omega$.
+The technical data suggests a test current $I_\text{Test}$ of less than 0.1\,A and an ignition current $I_\text{Ign}$ of 1\,A or more with a bridge resistance $R_\text{Pyro} $of 1.1\,-\,1.6\,$\Omega$\cite{Pyro_Igniter}.
+
+\subsection{Passive components}
+As shown in figure \ref{fig:pyro_channel_drawing} each pyro channel requires certain passive components such as MOSFETS and Inverter i.e. an inverting Schmitt-Trigger, two diodes for reverse polarity protecting, a Zener diode to only allow current flow when the firing pin is active and a couple of resistors to limit current going into the igniter.\\
+Both MOSFETs have to be chosen such that the drain-source resistance $R_\text{DS}$ in minimal when the gate-source voltage $U_\text{GS}$ is on its HIGH logic level set by the ESP32's GPIO, which in this case would mean that $V_\text{GS(ON)}=3.3\,$V. The resistance value in this case is commonly referred to as $R_\text{DS(ON)}$. Doing so reduces the voltage drop across the MOSFET to be minimal and therefore maximizing the ignition current into the igniter. For EAGLE the n-channel enhancement mode MOSFET DMG2302UKQ by "Diodes Incorporated" provides the desired characteristics. Figures 2 and 4 in the datasheet shown in appendix \ref{ds:MOSFET} show the desired characteristics at 3.3\,V.\\
+The Zener Diode chosen needs to breakdown below the ignition voltage $V_\text{Py}=12\,$V to allow almost uninterrupted current flow on the actual firing pin and can not breakdown at a the GPIOs logic level of 3.3\,V. The Diode AQ4020 by "Littlefuse" has a breakdown voltage $V_\text{BD}$ of 3.5\,V and is therefore capable of delivering the desired outcome with a maximum current of up to 30\,A. Its datasheet can be found in appendix \ref{ds:Zener}\\
+The shottky diodes needed for reverse voltage protecting have to resist a reverse voltage of the ignition voltage to protect the digital output pin from seeing 12\,V, which the ESP32's GPIO can not sustain. The 1N5819HW by Diode Incorporated can withstand a reverse voltage of 40\,V as seen in its datasheet in appendix \ref{ds:Shottky_Continuity} whilst only allowing a repetitive peak forward current of 1.5\,A. Non-repeptitive forward currents can reach up to 25\,A. However, this was deemed unsafe and not reliable enough which is why the SSB44-E3/52T by Vishay General Semiconductor has been selected for the actual firing pin, which can sustain up to 4\,A of forward current with the same reverse breakdown voltage of 40\,V as seen in its datasheet in appendix \ref{ds:Shottky_Firing}.\\
+Lastly, the inverting Schmitt-Trigger needs to mirror the opposite of the digital output's state, meaning that it needs to put out 3.3\,V when the digital output is switching off and go to 0\,V when the firing output has been set to HIGH. This can be achieved with the SNx4AHC14 by Texas Insruments. Its output voltage depends on its supply voltage $V_\textbf{CC}$ with the recommended operating window being 0\,V to $V_\textbf{CC}$ and an input voltage operating voltage of 0 to 5.5\,V, as shown in its datasheet in appendix \ref{ds:Inverter}. This matches the exact requirements for EAGLE. It also has up to 6 channels, which means all of EAGLE's 4 channels can be dealt with on one IC chip instead of 4 individual inverters.
 
 \section{GPIO Budget}
 The GPIO (General-Purpose Input/Output) budget describes how many GPIO pins are required for each task the microcontroller will need to handle. It also describes which type of GPIO is needed and if potential expanding peripherals are required.\\
@@ -909,7 +916,7 @@ Since programming the ESP32 is a manual process, the two reserved USB GPIOs are 
 \section{Design Evaluation and Revision}
 
 \subsection{Microcontroller}
-Testing with the AVR128DB64 has shown that it is easy to use for interaction with hardware and for flashing new software using its UPDI pin. Additionally, it grants easy access to its RAM and other internal memory structure, which, in theory, gives more freedom in software design. After connecting and testing multiple sensors to the microcontroller, it was discovered that the RAM overflowed with data during the first loop. This caused loss of data and slow processing. Doing a similar test with an ESP32 showed a different outcome. The ESP32 could much more easily handle the incoming traffic because of its bigger RAM and dual core. On the AVR, a single core has to run the operation system and the custom logic processes. On the ESP32, the operating system is run entirely on a seperate core (which can also be used for multi-threading). Additionally, it was discovered that the programming of the ESP32 is much more complicated, but not unreasonably difficult, which does not offset the issues regarding the RAM usage. On top of that, there is the prospect of using the USB interface for programming which would get rid of said problem entirely.\\
+Testing with the AVR128DB64 has shown that it is easy to use for interaction with hardware and for flashing new software using its UPDI pin. Additionally, it grants easy access to its RAM and other internal memory structure, which, in theory, gives more freedom in software design. After connecting and testing multiple sensors to the microcontroller, it was discovered that the RAM overflowed with data during the first loop iteration. This caused loss of data and slow processing. Doing a similar test with an ESP32 showed a different outcome. The ESP32 could much more easily handle the incoming traffic because of its bigger RAM and dual core. On the AVR, a single core has to run the operation system and the custom logic processes. On the ESP32, the operating system is run entirely on a seperate core (which can also be used for multi-threading). Additionally, it was discovered that the programming of the ESP32 is much more complicated, but not unreasonably difficult, which does not offset the issues regarding the RAM usage. On top of that, there is the prospect of using the USB interface for programming which would get rid of said problem entirely.\\
 For those reasons, the ESP32-S3-Wroom-N4 was selected as the microcontroller for EAGLE. Furthermore, since there was little to no use for WiFi, it was decided to use the "-1u" version, which replaces the antenna of the ESP32, with a coax connector to connect an external antenna should WiFi become necessary. This was done to safe space on the PCB, which would create more room for pyro-channels and other components.\\
 
 \subsection{GPIO Multiplexer}
@@ -1005,9 +1012,11 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 	Because of the break statement, the switch-case statement finishes for this iteration and will assume the burnout state in the next iteration.\\
 	In order to be able to process data within each case, sensor data has to be retrieved. This is done, before calling the switch-case statement, because every state needs the sensor data and it therefore makes the code more readable. In this sensor reading function, all 5 sensors are called and read. Afterwards, the data gotten from these sensors is processed using common data filters to narrow down the error in data calculations. On top of that, multiple sources of the same data will be calculated into one single data point, so that the case only has to call the processed data and does not have to do any advanced arithmetics.
 
-
-
 \chapter{PCB Design - ASCENT II}
+This chapter takes the information from the components datasheets and chapter \ref{chap:PreliminaryDesign} and applies it to EAGLE's schematics. Additionally, the PCB layout will be discussed in detail, highlighting important decisions regarding component placement, trace size etc..
+
+\section{Pyrotechnic channels}
+Chapter \ref{chap:Igniter} mentions the parameters which are important to size EAGLE's passive components. On top of those values, the switching voltage for the volume can be defined to the logic levels of the ESP32's digital GPIOs (in this case 3.3\,V). This means that the
 
 
 
@@ -1019,7 +1028,7 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 
 
 \chapter{Discussion}
-
+CONCERN: Transients between swithcing of DO and schmitt triggering allowing flow through MOSFET 2
 \newpage
 \printbibliography %Prints bibliography
 
@@ -1324,5 +1333,28 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 \subsection{Barometric Formula}
 TO BE ADDED
 
+\section{Datasheets}
+\subsection{MOSFET - DMG2302UKQ\cite{MOSFET_Component}}\label{ds:MOSFET}
+	\includegraphics[page = 2, scale = .7]{MOSFET.pdf}
+	\newpage
+	\includegraphics[page = 3, scale = .7]{MOSFET.pdf}
+	\newpage
+\subsection{Zener Diode - AQ4020\cite{Zener_Component}}\label{ds:Zener}
+\includegraphics[page = 2, scale = .7]{Zener.pdf}
+\newpage
+\subsection{Shottky Diode - 1N5819HW\cite{Shottky_Continuity_Component}}\label{ds:Shottky_Continuity}
+\includegraphics[page = 2, scale = .7]{Shottky_Continuity.pdf}
+\newpage
+\subsection{Shottky Diode - SSB44\cite{Shottky_Firing_Component}}\label{ds:Shottky_Firing}
+\includegraphics[page = 1, scale = .7]{Shottky_Firing.pdf}
+\newpage
+\includegraphics[page = 2, scale = .7]{Shottky_Firing.pdf}
+\newpage
+\subsection{Inverting Schmitt-Trigger - SN74AHC14BQAR\cite{Inverter_Component}}\label{ds:Inverter}
+\includegraphics[page = 4, scale = .7]{Inverter.pdf}
+\newpage
+\includegraphics[page = 5, scale = .7]{Inverter.pdf}
+\newpage
+\includegraphics[page = 6, scale = .7]{Inverter.pdf}
 
 \end{document}
