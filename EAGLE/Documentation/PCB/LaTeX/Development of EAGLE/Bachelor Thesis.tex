@@ -584,10 +584,10 @@ The competition awards multiple winners in different categories. Awards are deci
 It provides an ideal environment to prove skills under high stress environments for young and aspiring aerospace students whilst also connecting teams from across Europe. The aim is to strengthen Europe's aerospace sector by promoting a connected education program through friendly competitions.
 
 
+\chapter{Methodology}
+The first step of this project is to clearly understand and define the requirements both from an architecture and rules point of view. EAGLE has to follow certain rules set by the EuRoC organizers which guarantee safety and reliability of each team's technology and rules set by SPROG's team, which have been created based on past learnings. After clearly defining the requirements, it is important to understand the overall architecture and interfaces with other systems to implement required features for a safe operation during flight. Before committing to a final design, evaluation boards are to be used to find and investigate any obvious bugs in a preliminary design phase. During this phase, each part of EAGLE is still dynamic and adjustable should issues occur. Furthermore, this phase will be used to finalize the component selection of all of EAGLE's active components e.g. microcontroller and sensors. It is also used to establish and test base software implementations for hardware interactions such as reading data. Only afterwards will the actual PCB design take place by using the component datasheets to understand typical circuit schmatics and creating EAGLE's schematics and layouts. As a last step, unverified circuits\footnote{Circuits which have not been tested during the preliminary design phase} will be verified and tested using common simulation tools (such as LTspice).
+
 \newpage
-
-
-
 
 \chapter{Requirement Analysis} \label{chap:Requirements}
 With ASCENT being SPROG's main flight computer for in-flight decisions during EuRoC, it does not only have to comply with internal requirements, but also external requirements set within the official sytsem design rule book provided by the portugese space agency. Failing to comply with set rules will lead to either a failed launch readiness review ahead of the launch during competition days or exclude any chance of qualification.\\
@@ -875,6 +875,10 @@ The sensing line, can be switched off and on using the inverted signal using an 
 \subsection{Arming}
 Arming can be achieved similarly to ignition using a MOSFET to limit $V_\text{Py}$ from reaching the pyrotechnic channel circuit. As shown in the systems architecture, the arming signal is coming from the telemetry module and the supply voltage for the pyro channels is coming directly from the power supply. If the arming signal is set to LOW, the MOSFET would be closed, meaning that $V_\text{py}$ can not reach the pyro channels, meaning that even if the digital output was set to HIGH, there would be no supply to create the necessary ignition current. Therefore, an arming MOSFET can be used to electrically isolate the drain of the MOSFET\,1 of each pyro channel.
 
+\section{Pyrotechnic Igniter}
+The chosen pyrotechnic igniter by the company "NICO Europe" is an electric igniter, which was provided to SPROG by their launch provider "Space Rocket Technology" and did not undergo any further consideration other than a brief plausibility check regarding required ignition and test currents. This is common practice in amateur rocketry as EuRoC also provides igniters to participating teams.\\
+The technical data suggests a test current $I_\text{Test}$ of less than 0.1\,A and an ignition current of 1\,A or more\cite{Pyro_Igniter} with a bridge resistance of 1.1-1.6\,$\Omega$.
+
 \section{GPIO Budget}
 The GPIO (General-Purpose Input/Output) budget describes how many GPIO pins are required for each task the microcontroller will need to handle. It also describes which type of GPIO is needed and if potential expanding peripherals are required.\\
 In EAGLE's case, the following pins are required:
@@ -902,22 +906,15 @@ Since EAGLE will need to actuate servo motors, it also needs PWM signals. For fu
 Additionally, 2 analog inputs are required to read the continuity on the pyro channels and read the confirmation of parachute deployment by reading a current coming in from an light dependent resistor.\\
 Since programming the ESP32 is a manual process, the two reserved USB GPIOs are used to bring the technology of the USB to serial converted onto EAGLE itself, which makes programming easier and more streamlined.
 
-\subsection{GPIO Multiplexer - MCP23017T}
-The total number of pins required in GPIO list above adds up to 39 GPIOs. This number exceeds the ESP32-S3-Wroom-N4's 34 GPIOs. This means that an GPIO expander/multiplexer becomes necessary. It is designed to add more GPIOs, which can be addressed by a common communication protocol such as I$^2$C.\\
-The MCP23017T is a GPIO multiplexer made by the company "Microchip", which adds a total of up to 16 GPIOs, which can be addressed by reading from/writing to its respective registers using I$^2$C. Additionally, it is possible to configure interrupt logic which can be read and interpreted by the microcontroller. Its supply current is 1\,mA at a communication clock frequence of 1\,MHz.
-
-\section{Power Budget}
-The power budget describes the required power/current consumption of EAGLE. It calculates by adding up the consumption of each active component on the PCB such as sensors, microcontrollers etc.. This is done to ensure that the power supply can deliver the required current and wattage. To accurately size said supply, it is important to calculate the worst-case behaviour, which is why the maximum consumption is taken into account.\\
-In EAGLE's case, the total power consumption can be categorized by sensors, peripherals and microcontroller. The MS5611 consumes a peak current of 1.4\,mA, whilst the MPL3115 consumes 2\,mA at its peak. The ADXL375 consumes 140\,$\mu$A and the KX134 148\,$\mu$A in performance mode. Together with the ICM-42688-P's 0.88\,mA current draw, the worst-case current consumption of all sensors adds up to 4.568\,mA.\\
-Other peripherals such as the MCP23017T and the USB-Chip consume 1\,mA and 13.7\,mA respectively, bringing their total up to 14.7\,mA. The ESP32 consumes up to 40\,mA with both its built-in Bluetooth- and WiFi-module being active. However, this would never be the case for EAGLE.\\
-With the worst-case current consumption of EAGLE's components therefore totals to 59.268\,mA. With a saftey factor of 50\,\% it comes up to 88.9\,mA.
-
 \section{Design Evaluation and Revision}
 
 \subsection{Microcontroller}
 Testing with the AVR128DB64 has shown that it is easy to use for interaction with hardware and for flashing new software using its UPDI pin. Additionally, it grants easy access to its RAM and other internal memory structure, which, in theory, gives more freedom in software design. After connecting and testing multiple sensors to the microcontroller, it was discovered that the RAM overflowed with data during the first loop. This caused loss of data and slow processing. Doing a similar test with an ESP32 showed a different outcome. The ESP32 could much more easily handle the incoming traffic because of its bigger RAM and dual core. On the AVR, a single core has to run the operation system and the custom logic processes. On the ESP32, the operating system is run entirely on a seperate core (which can also be used for multi-threading). Additionally, it was discovered that the programming of the ESP32 is much more complicated, but not unreasonably difficult, which does not offset the issues regarding the RAM usage. On top of that, there is the prospect of using the USB interface for programming which would get rid of said problem entirely.\\
 For those reasons, the ESP32-S3-Wroom-N4 was selected as the microcontroller for EAGLE. Furthermore, since there was little to no use for WiFi, it was decided to use the "-1u" version, which replaces the antenna of the ESP32, with a coax connector to connect an external antenna should WiFi become necessary. This was done to safe space on the PCB, which would create more room for pyro-channels and other components.\\
-Lastly, it was discovered that the ESP32's 36 GPIOs (General Purpose Input/Output) do not suffice for all intended purposed. Therefore, it was decided to include a I/O expander called "MCP23017T-E/SO" that added additional digital IO's. The IO's of the expander can be set using I$^2$C communication and writing the respective data to the correct address space.
+
+\subsection{GPIO Multiplexer}
+The total number of pins required in GPIO list above adds up to 39 GPIOs. This number exceeds the ESP32-S3-Wroom-N4's 34 GPIOs. This means that an GPIO expander/multiplexer becomes necessary. It is designed to add more GPIOs, which can be addressed by a common communication protocol such as I$^2$C.\\
+The MCP23017T is a GPIO multiplexer made by the company "Microchip", which adds a total of up to 16 GPIOs, which can be addressed by reading from/writing to its respective registers using I$^2$C. Additionally, it is possible to configure interrupt logic which can be read and interpreted by the microcontroller. Its supply current is 1\,mA at a communication clock frequence of 1\,MHz.
 
 \subsection{IMU}
 Following the recommendation of TDK to not use the MPU6500 for new designs, it does not make sense to take it further into account and will therefore not be selected.\\
@@ -934,6 +931,12 @@ As already mentioned in the sub-chapter about the HSCMAND015PASA5, the datasheet
 Looking at almost all metrics, it becomes clear that the two sensors by the company TE Connectivity (MS5611 and MS5607) are the clear choice as they have superior resolution, accuracy, power consumption and noise. However, since it is a requirement that no two sensors are from the same product family for redundancy purposes, the MP3115 is selected as one of its pressure sensors. Whilst the MS5611 and MS5607 look superior, the MPL3115 is still a fitting sensor for EAGLE as it meets all requirements regarding the pressure envelope, which is the most important metric.\\
 For EAGLE's second pressure sensor, the MS5611 and MS5607 have to be compared to one another. They both meet the expectations when it comes to the pressure range. However, the MS5607 has a slightly higher range. This is not important as the maximum pressure that EAGLE will see at sea-level will not exceed 1012.5\,hPa (as per standard atmosphere). Therefore the LSB of the MS5611 allows for much smaller steps in the ADC. The MS5611 has a slightly worse accuracy, but a lower noise by a factor of two. The noise outweighs the accuracy, because a noisy reading will propagate into other calculations and make accurate processing more difficult. Both sensors are identical in all other metrics.\\
 Since the MS5611 outweighs the MS5607 in most key metrics, the MS5611 is chosen as the pressure sensor for EAGLE.
+
+\section{Power Budget}
+The power budget describes the required power/current consumption of EAGLE. It calculates by adding up the consumption of each active component on the PCB such as sensors, microcontrollers etc.. This is done to ensure that the power supply can deliver the required current and wattage. To accurately size said supply, it is important to calculate the worst-case behaviour, which is why the maximum consumption is taken into account.\\
+In EAGLE's case, the total power consumption can be categorized by sensors, peripherals and microcontroller. The MS5611 consumes a peak current of 1.4\,mA, whilst the MPL3115 consumes 2\,mA at its peak. The ADXL375 consumes 140\,$\mu$A and the KX134 148\,$\mu$A in performance mode. Together with the ICM-42688-P's 0.88\,mA current draw, the worst-case current consumption of all sensors adds up to 4.568\,mA.\\
+Other peripherals such as the MCP23017T and the USB-Chip consume 1\,mA and 13.7\,mA respectively, bringing their total up to 14.7\,mA. The ESP32 consumes up to 40\,mA with both its built-in Bluetooth- and WiFi-module being active. However, this would never be the case for EAGLE.\\
+With the worst-case current consumption of EAGLE's components therefore totals to 59.268\,mA. With a saftey factor of 50\,\% it comes up to 88.9\,mA.
 \newpage
 
 \chapter{Software Implementation}
@@ -1005,6 +1008,7 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 
 
 \chapter{PCB Design - ASCENT II}
+
 
 
 \newpage
@@ -1315,6 +1319,10 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 		\end{tabular}
 	\end{adjustbox}
 \end{sidewaystable}
+
+\section{Calculations}
+\subsection{Barometric Formula}
+TO BE ADDED
 
 
 \end{document}
