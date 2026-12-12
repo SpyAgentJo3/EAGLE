@@ -291,7 +291,7 @@ A Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET) is a type of voltag
 	\label{fig:MOSFET}
 \end{figure}
 
-MOSFETs can be split into N and P channel MOSFETS. An N channel MOSFET (NMOS) uses electrons to carry the current, which means that the gate-source-voltage $U_\text{GS}$ needs to be positive. A P channel MOSFET (PMOS) uses the holes of the semiconductor to carry current. It needs a negative gate-source-voltage to allow current flow. Because an NMOS uses the more mobile and fast moving electrons for transmitting current, the ON resistance is usually lower in an NMOS.\\
+MOSFETs can be split into N and P channel MOSFETS. An N channel MOSFET (NMOS) uses electrons to carry the current, which means that the gate-source-voltage $V_\text{GS}$ needs to be positive. A P channel MOSFET (PMOS) uses the holes of the semiconductor to carry current. It needs a negative gate-source-voltage to allow current flow. Because an NMOS uses the more mobile and fast moving electrons for transmitting current, the ON resistance is usually lower in an NMOS.\\
 A MOSFET can be split into even more categories. They can be used in Depletion- and Enhancement-Mode (only Enhancement-mode discussed). The Enhancement-mode can be used as an electrical switch because of its high OFF resistance and low ON resistance. The difference to Depletion-mode is that the MOSFET is nominally OFF, meaning that it does not allow current to flow without applying a positive gate-source-voltage as seen in graph \ref{fig:MOSFET_Enhancement}\cite{MOSFET}:
 
 \begin{figure}[H]
@@ -305,7 +305,7 @@ A MOSFET can be split into even more categories. They can be used in Depletion- 
 When not applying any voltage to the gate, the MOSFET cuts off the current flow entirely. When applying a high enough drain-source-voltage $V_\text{DS}$ it will go into the saturation curve of the MOSFET, meaning that it will essentially be On-Off-switch. The saturation curve is entirely component specific and needs to be considered when choosing a MOSFET.
 
 \subsection{Zener Diode}
-Zener diodes are a specific kind of diode, which have been made popular by the effect they have when applying a high reverse voltage. Usually diodes only let by a small leak current in the magnitude of nA to $\mu$A. Applying a reverse voltage that is greater then the so called "Breakdown voltage" $U_\text{Z}$ causes the blocking function of the diode to breakdown almost entirely as shown in the graph \ref{fig:Zener_diode}:
+Zener diodes are a specific kind of diode, which have been made popular by the effect they have when applying a high reverse voltage. Usually diodes only let by a small leak current in the magnitude of nA to $\mu$A. Applying a reverse voltage that is greater then the so called "Breakdown voltage" $V_\text{Z}$ causes the blocking function of the diode to breakdown almost entirely as shown in the graph \ref{fig:Zener_diode}:
 
 \begin{figure}[H]
 	\centering
@@ -858,7 +858,7 @@ An electric pyrotechnic igniter, which uses current and/or voltage to ignite a s
 A continuity measurement can be achieved through multiple ways. One way would be to send a sensing signal, a low voltage signal, which is low enough to not ignite a pyrotechnic charge. Using the internal resistance of the igniter, the sensing voltage can be chosen in such a way that the ignition current remains below the ignition threshold. Without the initiator connected, the circuit is discontinued and no current would reach the minus port of the pyro channel. If the igniter is connected, the current will flow through the initiator without igniting it, reaching the minus port of the connector where a sensing element can be placed. The sensing element can either be a current sensor, such as a shunt resistor or the resulting voltage at the sensing pin can be measured using the ADC of a microcontroller's analog input.
 
 \subsection{Firing Process}
-In order to ignite the charge, a pin on the microcontroller should only need to go HIGH, which would lead to the pyro voltage $V_\text{py}$ of 12\,V to reach the igniter and then setting light to the charge. One way to do this, would be to use a MOSFET as a voltage driven switch, which lets the pyro voltage $V_\text{py}$ pass through to the igniters by applying a HIGH signal from the digital output to the gate of the MOSFET (MOSFET\,1 in fig.: \ref{fig:pyro_channel_drawign}). Resistors can then be used to limit the current to an acceptable level, which the power supply can safely and stably supply. In EAGLE's case, the HIGH level used by the ESP32 is 3.3\,V and the maximum current $I_\text{py} = 3\,$A.
+In order to ignite the charge, a pin on the microcontroller should only need to go HIGH, which would lead to the pyro voltage $V_\text{py}$ of 12\,V to reach the igniter and then setting light to the charge. One way to do this, would be to use a MOSFET as a voltage driven switch, which lets the pyro voltage $V_\text{py}$ pass through to the igniters by applying a HIGH signal from the digital output to the gate of the MOSFET (MOSFET\,1 in fig.: \ref{fig:pyro_channel_drawign}). Resistors can then be used to limit the current to an acceptable level, which the power supply can safely and stably supply. In EAGLE's case, the HIGH level used by the ESP32 is 3.3\,V and the maximum current $I_\text{py} = 2\,$A.
 
 \subsection{Continuity and Firing with Single Pin} \label{chap:Continuity}
 To do both continuity and firing with the same digital output, it is necessary that the two behaviours are swapped using only the digital output's logic level. By using a Zener diode, the firing pin, which is essentially a short to ground, can be blocked off for the sensing voltage by using the break down voltage of the diode. The breakdown voltage then needs to be higher than the voltage that is supplied by the digital output.\\
@@ -881,7 +881,7 @@ The technical data suggests a test current $I_\text{Test}$ of less than 0.1\,A a
 
 \subsection{Passive components}
 As shown in figure \ref{fig:pyro_channel_drawing} each pyro channel requires certain passive components such as MOSFETS and Inverter i.e. an inverting Schmitt-Trigger, two diodes for reverse polarity protecting, a Zener diode to only allow current flow when the firing pin is active and a couple of resistors to limit current going into the igniter.\\
-Both MOSFETs have to be chosen such that the drain-source resistance $R_\text{DS}$ in minimal when the gate-source voltage $U_\text{GS}$ is on its HIGH logic level set by the ESP32's GPIO, which in this case would mean that $V_\text{GS(ON)}=3.3\,$V. The resistance value in this case is commonly referred to as $R_\text{DS(ON)}$. Doing so reduces the voltage drop across the MOSFET to be minimal and therefore maximizing the ignition current into the igniter. For EAGLE the n-channel enhancement mode MOSFET DMG2302UKQ by "Diodes Incorporated" provides the desired characteristics. Figures 2 and 4 in the datasheet shown in appendix \ref{ds:MOSFET} show the desired characteristics at 3.3\,V.\\
+Both MOSFETs have to be chosen such that the drain-source resistance $R_\text{DS}$ in minimal when the gate-source voltage $V_\text{GS}$ is on its HIGH logic level set by the ESP32's GPIO, which in this case would mean that $V_\text{GS(ON)}=3.3\,$V. The resistance value in this case is commonly referred to as $R_\text{DS(ON)}$. Doing so reduces the voltage drop across the MOSFET to be minimal and therefore maximizing the ignition current into the igniter. For EAGLE the n-channel enhancement mode MOSFET DMG2302UKQ by "Diodes Incorporated" provides the desired characteristics. Figures 2 and 4 in the datasheet shown in appendix \ref{ds:MOSFET} show the desired characteristics at 3.3\,V.\\
 The Zener Diode chosen needs to breakdown below the ignition voltage $V_\text{Py}=12\,$V to allow almost uninterrupted current flow on the actual firing pin and can not breakdown at a the GPIOs logic level of 3.3\,V. The Diode AQ4020 by "Littlefuse" has a breakdown voltage $V_\text{BD}$ of 3.5\,V and is therefore capable of delivering the desired outcome with a maximum current of up to 30\,A. Its datasheet can be found in appendix \ref{ds:Zener}\\
 The shottky diodes needed for reverse voltage protecting have to resist a reverse voltage of the ignition voltage to protect the digital output pin from seeing 12\,V, which the ESP32's GPIO can not sustain. The 1N5819HW by Diode Incorporated can withstand a reverse voltage of 40\,V as seen in its datasheet in appendix \ref{ds:Shottky_Continuity} whilst only allowing a repetitive peak forward current of 1.5\,A. Non-repeptitive forward currents can reach up to 25\,A. However, this was deemed unsafe and not reliable enough which is why the SSB44-E3/52T by Vishay General Semiconductor has been selected for the actual firing pin, which can sustain up to 4\,A of forward current with the same reverse breakdown voltage of 40\,V as seen in its datasheet in appendix \ref{ds:Shottky_Firing}.\\
 Lastly, the inverting Schmitt-Trigger needs to mirror the opposite of the digital output's state, meaning that it needs to put out 3.3\,V when the digital output is switching off and go to 0\,V when the firing output has been set to HIGH. This can be achieved with the SNx4AHC14 by Texas Insruments. Its output voltage depends on its supply voltage $V_\textbf{CC}$ with the recommended operating window being 0\,V to $V_\textbf{CC}$ and an input voltage operating voltage of 0 to 5.5\,V, as shown in its datasheet in appendix \ref{ds:Inverter}. This matches the exact requirements for EAGLE. It also has up to 6 channels, which means all of EAGLE's 4 channels can be dealt with on one IC chip instead of 4 individual inverters.
@@ -1016,9 +1016,64 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 This chapter takes the information from the components datasheets and chapter \ref{chap:PreliminaryDesign} and applies it to EAGLE's schematics. Additionally, the PCB layout will be discussed in detail, highlighting important decisions regarding component placement, trace size etc..
 
 \section{Pyrotechnic channels}
-Chapter \ref{chap:Igniter} mentions the parameters which are important to size EAGLE's passive components. On top of those values, the switching voltage for the volume can be defined to the logic levels of the ESP32's digital GPIOs (in this case 3.3\,V). This means that the
+Chapter \ref{chap:Igniter} mentions the parameters which are important to size EAGLE's remaining passive components, in this case the current limiting resistors which dictate both the test $I_\text{Test}$ and firing current $I_\text{Py}$. They are required to match the requirements of an ignition current of at least 2\,A and a test current of less than 100\,mA.
 
+\subsection{Firing Path}
+The firing path is described by the digital output being set to HIGH. Therefore, the gate-source-voltage $V_\text{DS}$ of MOSFET 1 from figure \ref{fig:pyro_channel_drawing} will be above the threshold voltage and current will be allowed to flow. MOSFET 2 will see the inverted signal of the digital output, which means it will see a gate-sourc-voltage of 0\,V and will therefore have a very high resistance. For simplicity, the resistance of MOSFET 2 will be assumed to be infinite to consider the continuity path as electrically cut off. Similarly, all diodes below the breakdown voltage will be assumed as a resistor of infinite resistance (i.e. an ideal diode). This is a valid assumption as the ratio of the zener diode's dynamic resistance and the MOSFETS closed resistance would be an order of multiple magnitudes. Using the equivalent circuit diagram of a zener diode, the following drawing can be assumed:
 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=.85\textwidth]{Pyro channel firing path equivalent circuit diagram.pdf}
+	\caption{Equivalent circuit diagram of firing path}
+	\label{fig:pyro_channel_firing_path}
+\end{figure}
+
+Using a combination of Kirchhoff's voltage law also known as Kirchhoff's second law and Ohm's law the following equation can be derived to calculate the current limiting resistor $R_\text{Lim}$:
+
+\begin{align}
+	0 &= \sum V_\text{i} \\
+	&= - V_\text{Py} + I_\text{Py}\cdot R_\text{DS(ON)} + V_\text{D} + I_\text{Py}\cdot R_\text{Py} + V_\text{Z0} + I_\text{Py}\cdot R_\text{Z} + I_\text{Py}\cdot R_\text{Lim} \\
+	R_\text{Lim} &= \frac{V_\text{Py} - V_\text{D} - V_\text{Z0}}{I_\text{Py}} - R_\text{DS(ON)} - R_\text{Py} - R_\text{Z} \label{eqn:R_Limit}
+\end{align}
+
+The following values can be assumed for equation \ref{eqn:R_Limit}:\\
+$V_\text{Py} = 12\,$V, $V_\text{D} = 0.26\,$V, $V_\text{Z0} = 3.5\,$V, $I_\text{Py} = 2\,$A, $R_\text{DS(ON)} = 0.049\,\Omega$, $R_\text{Py} = 1.6\,\Omega$ and $R_\text{Z} = 0.4\,\Omega$
+
+\begin{align*}
+	R_\text{Lim} &= \frac{12\,\text{V} - 0.25\,\text{V} - 3.5\,\text{V}}{2\,\text{A}} - 0.049\,\Omega - 1.6\,\Omega - 0.4\,\Omega \\
+	R_\text{Lim} &\approx 2.071\,\Omega
+\end{align*}
+
+The resulting value of the limiting resistor on the firing path is around 2\,$\Omega$. However, it is reasonable to select a resistor that is slightly higher to account for factory variance and accuracy. Additionally, EAGLE has a lot of margin when it comes to the ignition current, the power supply, however, has a limited supply current. Whilst it may be possible to go higher than 2\,A as power supplies should generally be sized with a lot of power margin in mind, it is bad practice to assume this for a system design. Therefore, it makes more sense to assume a higher resistor and therefore a lower load on the source. 
+
+\subsection{Continuity Path}
+Contrary to the firing path, the digital output is set to LOW to "access" the continuity path. By doing so, the inverter will output a positive 3.3\,V signal ($V_\text{DO}$). This will result in MOSFET 1 being "closed", electrically isolating $V_\text{Py}$. Furthermore, MOSFET 2 will be "open" and allow current flow. Similarly to the firing path, the resistance of a "closed" MOSFET and diodes are assumed to be infinite in order to consider the path electrically isolated. The equivalent circuit diagram, which applies to this part of the schematic is depicted in figure \ref{fig:pyro_channel_continuity_path} below:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=.85\textwidth]{Pyro channel continuity equivalent circuit diagram.pdf}
+	\caption{Equivalent circuit diagram of continuity path}
+	\label{fig:pyro_channel_continuity_path}
+\end{figure}
+
+Using Kirchhoff's second and Ohm's law leads to the following equation for $R_\text{Test}$:
+
+\begin{align}
+	0 &= \sum V_\text{i} \\
+	 &= - V_\text{DO} + V_\text{D} + I_\text{Test}\cdot R_\text{Py} + I_\text{Test}\cdot R_\text{DS(ON)} + I_\text{Test}\cdot R_\text{Test} \\
+	 R_\text{Test} &= \frac{V_\text{DO} - V_\text{D}}{I_\text{Test}} - R_\text{Py} - R_\text{DS(ON)} \label{eqn:R_Test}
+\end{align}
+
+Using the requirements set in chapter \ref{chap:PreliminaryDesign} and values from the data sheets, the following values can be assumed for equation \ref{eqn:R_Test}:\\
+
+$V_\text{DO} = 3.3\,$V, $V_\text{D} = 0.26\,$V, $I_\text{Test} < 0.1\,$A, $R_\text{Py} = 1.6\,\Omega$ and $R_\text{DS(ON)} = 0.049\,\Omega$
+
+\begin{align*}
+	R_\text{Test} &< \frac{3.3\,\text{V} - 0.26\,\text{V}}{0.1\,\text{A}} - 1.6\,\Omega - 0.049\,\Omega \\
+	R_\text{Test} &< 28.75\,\Omega
+\end{align*}
+
+Since the electrical igniter demands a test current of less than 0.1\,A, the calculation is no longer and equation, but an inequation, meaning that $R_\text{Test}$ can be any value above 28.75\,$\Omega$. However, its reasonable to use a resistance that is slightly higher than 28.75\,$\Omega$ e.g. 35\,$\Omega$. This ensures a certain margin to the maximum test current, which will account for factory variance. It is also important to note that it needs to limit the current draw from the digital output pin, since it can only supply a small limited amount of current. Overstepping that limit could potentially harm the pin or cause a small power-off of the microcontroller.
 
 \newpage
 
