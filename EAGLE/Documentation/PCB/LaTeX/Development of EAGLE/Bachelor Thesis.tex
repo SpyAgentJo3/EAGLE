@@ -356,7 +356,9 @@ State machines do not need to follow a linear stream of states. It is common tha
 
 \section{PCB Design}
 
-\section{Communication Protocols}
+\subsection{Trace Thickness}
+
+\section{Communication Protocols}\label{chap:protocols}
 Embedded use various different common communication protocols such as I$^2$C, SPI, UART and CAN (not discussed within this thesis). To evaluate the use-case and best fit for EAGLE, it is important to understand the complexity, advantages and disadvantages of each protocol. To achieve said comparison, the protocols I$^2$C, SPI and UART will be discussed in more detail and lastly compared within this chapter.
 
 \subsection{Inter-Integrated Circuit (I$^2$C)\footnote{The information contained within this chapter on I$^2$C has been taken from the document "I2C-Bus" by Ramesh Sathiyamoorthy\cite{I2C}, which was uploaded to the online forum mikrocontroller.net}}
@@ -1013,7 +1015,45 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 	In order to be able to process data within each case, sensor data has to be retrieved. This is done, before calling the switch-case statement, because every state needs the sensor data and it therefore makes the code more readable. In this sensor reading function, all 5 sensors are called and read. Afterwards, the data gotten from these sensors is processed using common data filters to narrow down the error in data calculations. On top of that, multiple sources of the same data will be calculated into one single data point, so that the case only has to call the processed data and does not have to do any advanced arithmetics.
 
 \chapter{PCB Design - ASCENT II}
-This chapter takes the information from the components datasheets and chapter \ref{chap:PreliminaryDesign} and applies it to EAGLE's schematics. Additionally, the PCB layout will be discussed in detail, highlighting important decisions regarding component placement, trace size etc..
+This chapter takes the information from the components datasheets and chapter \ref{chap:PreliminaryDesign} and applies it to EAGLE's schematics. Additionally, the PCB layout will be discussed in detail, highlighting important decisions regarding component placement, trace size, etc..
+
+\section{Layers}
+
+\section{ESP32-S3}
+The ESP32 is a versatile microcontroller, which requires certain specific inputs in order to e.g. flash program code onto its memory. ESPRESSIF, the company behind the ESP32, provides a very thorough overview about how to connect the ESP32 with peripherals such as the power supply or a serial programmer in the data sheet\cite[p.~41, fig.~9--1]{ESP32} (also found in appendix \ref{ds:ESP32}). The full circuit according to the data sheet and additional needs can be found in the figure \ref{fig:ESP32} below:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{ESP32 Circuit schematic.png}
+	\caption{Equivalent circuit diagram of firing path}
+	\label{fig:ESP32}
+\end{figure}
+
+\subsection{Voltage Supply}
+The ESP32-S3's typical supply voltage $V_\text{DD}$ is 3.3\,V. On top of that, ESPRESSIF recommends a RC delay circuit to the EN pin to ensure a stable and reliable supply during transient power-up cycles. The recommended values for the resistor are 10\,k$\Omega$ and 1\,$\mu$C for the capacitor. However, this can be adjusted for specialized power-up timings. In this case, a specialized power-up timing is not necessary as there is no need for an accelerated or delayed boot-up. Additionally, it is recommended to connect two parallel decoupling capacitors to the VDD pin, to ensure a stable supply should the ESP32 require an excess of power, which the source can not instantly provide e.g. toggling multiple GPIOs at once. The capacitors are charged by the power supply and will serve as a "power bank" if there are fluctuations in power needs by the ESP32 until the supply can adjust its output.\\
+The passive elements are placed near the pins to avoid unnecessarily long traces, which could serve as antennas next to fast switching signals like communication lines and cause cross-talk between traces or external wires.
+
+\subsection{Serial Programming}
+The ESP32 can be programmed using USB to serial converters. In EAGLE's case, there is an external connector, which can be used for an external programmer and a USB-to-serial converter on the PCB according to one of ESPRESSIF's development board designs.\\
+For the first option to work, the user is required to set certain values to the EN and IO1 pin at the right timing on power-on to trigger the ESP32 to boot into programming mode, which requires some additional circuits, which is also described in the data sheet\cite[p.~41, fig.~9--1]{ESP32}.\\
+Before power-on the IO0 pin can either be pulled high to boot into operational mode or connected to ground to boot into programming mode. This can be achieved by either using a jumper, a push button, which is pressed down or a binary switch (switch with two positions) that is connected to IO0 on one side and to GND on the other. In this case, both a switch and push button are chosen to explore both options in EAGLE's first version. If either does not work, it can be removed for later revisions.\\
+Additionally, the EN pin needs to be pulled to ground briefly before flashing the software to send an RTS (Ready to send) signal to the UART0 bus. For this, ESPRESSIF's data sheet suggests a push button, with an additional parallel capacitor attached on top of the one that connects VCC and EN. The data sheet also depicts a 0\,$\Omega$ resistor to the button of the EN pin. This was left out of this design to safe space, since a 0\,$\Omega$ resistor does not make any difference electrically, but is an easy way to disconnect two traces from one another.\\
+Additionally, an external pin connector (seen in the top right corner of fig. \ref{fig:ESP32}) was implemented to which the IO0 pin and the UART0 pins are connected to. This serves as a connection point for the serial programmer and the PCB. The pins are set in a way that they match the exact pin layout of the programmer (with inverted RX and TX) so it can be plugged in and work without having to used jumper cables. The programmers 3.3\,V supply is used as the ESP32's supply during programming to ease operations. The IO0 pin features a 0\,$\Omega$ jumper resistor, which can be used to disconnect the connector from the IO0 pin. This was done, because there is a USB-C programming interface on the PCB itself. To avoid interference of two IO0 signals, this jumper was added to disconnect one of the two sources.\\
+Whilst the components are not as crucial as the decoupling capacitors on the voltage supply, the components are also placed as close to their respective pin as possible to avoid possible cross talk.
+
+\subsection{USB Connector}
+As an alternative to the external connector, a USB-C interface was added. The design was copied over from ESPRESSIF's public documentation on their development boards\cite{ESP32-USB} (shown in appendix \ref{ds:ESP32-USB}). The design enables an automated software flashing without user input and was therefore added as a trial for future revisions.\\
+The USB-C connector connects both directly to the D+ and D- pins of the ESP32 and to the USB to UART converter "CP2102N-A02-GQFN28". The converter is then connected to the UART0 interface of the ESP32. Additionally, two transitor circuits have been added to set the EN and IO0 (CHIP\_PU and GPIO0 in schematic) automatically based on the DTR (Data Terminal Ready) and RTS (Ready to Send) pins of the USB converter. When the DTR and RTS pins are prepared for data transfer, they send out the correct signals to the IO0 and EN pins to trigger programming mode and flashing of the chips memory. The components for the entire interface have been copied over from the schematic in appendix \ref{ds:ESP32-USB} except for the transistors, since they were not available for online purchase. Instead a transistor IC with four internal BJT transistors with similar specs has been selected. Since USB-C is an international standard any conventional USB-C connector can be chosen.\\
+The components of the interface are placed near an edge so that the USB-C connector can be easily plugged into. Furthermore, any components having to do with data integrity are also place close to their respective components. 
+
+\subsection{Communication Buses}
+One of EAGLE's most important aspects are its communication buses. They are used to communicate with other ASCENT modules (UART1 and I$^2$C0) and its peripherals. As discussed in chapter \ref{chap:protocols}, I$^2$C and SPI require a pull-up resistor to transmit data. When sending data, the logic level is used to determine the bit state. For this, the pin may never be floating. For EAGLE, commonly used 10\,k$\Omega$ resistors are used for that. Some peripherals recommend a certain value. However, for EAGLE it was not possible to accommodate all individual recommended values. Therefore, a single common value was used. The I$^2$C1 bus is used for communication with ASCENT's telemetry module. For testing, some pull-up resistors were installed on the PCB, in case certain peripherals are to be tested by connecting them to its pin connector. For flight, these pull-up resistors would need to be disconnected, because the telemetry module would provide the pull-up resistors. This is not the case for the I$^2$C0 bus, as that is used internally for communication with peripherals. The pull-ups of the I$^2$C buses are kept close to the pins for the above mentioned reason\\
+SPI also requires pull-up resistors. Since SPI is not used for ASCENT II, it was routed to empty pins on the pin connector in case there was testing to be done with SPI. However, in that case, the pull-up resistors would be implemented externally to save space and unnecessary complexity.
+
+\subsection{Miscellaneous}
+In addition to the above mentioned features, EAGLE also requires six PWM signals as discussed in chapter \ref{chap:Requirements}. Since the ESP32 already has GPIOs which natively support PWM, no additional elements are required. Therefore, the signals of GPIO35\,-\,39 can be wired straight to a 6 pin connector, where a servo can be connected to.\\
+Furthermore, it is reasonable to used LEDs to represent the status of the ESP32. One LED is purely used for debugging purposes. This can be done by turning the LED on in code to show a certain part of the software correctly executes. The LED is connected to a series resistor of 56\,$\Omega$ to protect the LED from overvoltage and -current.\\
+Lastly, there are a total of five GPIOs allocated for the pyro channels. Four for sending the signal and one for continuity checks. Additional GPIOs are used for e.g. alternative address pins to change the I$^2$C addresses. Spare GPIOs are connected to a pin connector in case they become necessary later on for e.g. a parachute deployment confirmation using i.e. the analog value of a LDR.
 
 \section{Pyrotechnic channels}
 Chapter \ref{chap:Igniter} mentions the parameters which are important to size EAGLE's remaining passive components, in this case the current limiting resistors which dictate both the test $I_\text{Test}$ and firing current $I_\text{Py}$. They are required to match the requirements of an ignition current of at least 2\,A and a test current of less than 100\,mA.
@@ -1073,7 +1113,11 @@ $V_\text{DO} = 3.3\,$V, $V_\text{D} = 0.26\,$V, $I_\text{Test} < 0.1\,$A, $R_\te
 	R_\text{Test} &< 28.75\,\Omega
 \end{align*}
 
-Since the electrical igniter demands a test current of less than 0.1\,A, the calculation is no longer and equation, but an inequation, meaning that $R_\text{Test}$ can be any value above 28.75\,$\Omega$. However, its reasonable to use a resistance that is slightly higher than 28.75\,$\Omega$ e.g. 35\,$\Omega$. This ensures a certain margin to the maximum test current, which will account for factory variance. It is also important to note that it needs to limit the current draw from the digital output pin, since it can only supply a small limited amount of current. Overstepping that limit could potentially harm the pin or cause a small power-off of the microcontroller.
+Since the electrical igniter demands a test current of less than 0.1\,A, the calculation is no longer and equation, but an inequation, meaning that $R_\text{Test}$ can be any value above 28.75\,$\Omega$. However, its reasonable to use a resistance that is slightly higher than 28.75\,$\Omega$ e.g. 35\,$\Omega$. This ensures a certain margin to the maximum test current, which will account for factory variance. It is also important to note that it needs to limit the current draw from the digital output pin, since it can only supply a small limited amount of current. Overstepping that limit could potentially harm the pin or cause a small power-off of the microcontroller. The voltage between $R_\text{Py}$ and $R_\text{Test}$ can then be measured using GPIO1 of the ESP32 to determine continuity.
+
+\subsection{Trace Thickness}
+Different currents require different trace thicknesses, because of the heat that higher current creates. By widening the copper trace, heat can more easily be exchanged, through which is protects the trace from overheating and potentially burning out. The thickness can be calculated based on equation \ref{eqn:Trace_thickness}.
+
 
 \newpage
 
@@ -1083,7 +1127,17 @@ Since the electrical igniter demands a test current of less than 0.1\,A, the cal
 
 
 \chapter{Discussion}
-CONCERN: Transients between swithcing of DO and schmitt triggering allowing flow through MOSFET 2
+- CONCERN: Transients between swithcing of DO and schmitt triggering allowing flow through MOSFET 2\\
+
+- Simulation shows, continuity can be measures using digital signals\\
+- Continuity can not be differentiated between channels\\
+
+- Layers should have been reversed (GND in middle, signal outside)\\
+- Isolated GND plane islands are bad\\
+- Diode for reverse voltage protection of TTL when main supply is connected\\
+- Different transistors than ESPRESSIF for USB interface\\
+
+
 \newpage
 \printbibliography %Prints bibliography
 
@@ -1394,22 +1448,36 @@ TO BE ADDED
 	\newpage
 	\includegraphics[page = 3, scale = .7]{MOSFET.pdf}
 	\newpage
+	
 \subsection{Zener Diode - AQ4020\cite{Zener_Component}}\label{ds:Zener}
-\includegraphics[page = 2, scale = .7]{Zener.pdf}
-\newpage
+	\includegraphics[page = 2, scale = .7]{Zener.pdf}
+	\newpage
+	
 \subsection{Shottky Diode - 1N5819HW\cite{Shottky_Continuity_Component}}\label{ds:Shottky_Continuity}
-\includegraphics[page = 2, scale = .7]{Shottky_Continuity.pdf}
-\newpage
+	\includegraphics[page = 2, scale = .7]{Shottky_Continuity.pdf}
+	\newpage
+	
 \subsection{Shottky Diode - SSB44\cite{Shottky_Firing_Component}}\label{ds:Shottky_Firing}
-\includegraphics[page = 1, scale = .7]{Shottky_Firing.pdf}
-\newpage
-\includegraphics[page = 2, scale = .7]{Shottky_Firing.pdf}
-\newpage
+	\includegraphics[page = 1, scale = .7]{Shottky_Firing.pdf}
+	\newpage
+	\includegraphics[page = 2, scale = .7]{Shottky_Firing.pdf}
+	\newpage
+	
 \subsection{Inverting Schmitt-Trigger - SN74AHC14BQAR\cite{Inverter_Component}}\label{ds:Inverter}
-\includegraphics[page = 4, scale = .7]{Inverter.pdf}
-\newpage
-\includegraphics[page = 5, scale = .7]{Inverter.pdf}
-\newpage
-\includegraphics[page = 6, scale = .7]{Inverter.pdf}
+	\includegraphics[page = 4, scale = .7]{Inverter.pdf}
+	\newpage
+	\includegraphics[page = 5, scale = .7]{Inverter.pdf}
+	\newpage
+	\includegraphics[page = 6, scale = .7]{Inverter.pdf}
+	\newpage
+	
+\subsection{Microcontroller - ESP32-S3-Wroom-1U\cite{ESP32}}\label{ds:ESP32}
+	\includegraphics[page = 27, scale = .7]{esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf}
+	\newpage
+	\includegraphics[page = 41, scale = .7]{esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf}
+	\newpage
+	
+\subsection{USB-Interface - ESP32-S3\cite{ESP32-USB}}\label{ds:ESP32-USB}
+\includegraphics[page = 2, scale = .7]{SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf}
 
 \end{document}
