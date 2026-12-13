@@ -31143,7 +31143,7 @@
 		(uuid "cc0cfb21-6d07-4173-ad86-04e8adf443fe")
 		(at 180.4 89.9668)
 		(tags "ADXL375BCCZ ")
-		(property "Reference" "ADXL375"
+		(property "Reference" "ADXL345"
 			(at -0.25 4 0)
 			(unlocked yes)
 			(layer "F.SilkS")
