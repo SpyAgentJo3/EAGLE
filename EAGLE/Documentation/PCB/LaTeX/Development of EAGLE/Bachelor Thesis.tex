@@ -1017,7 +1017,9 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 \chapter{PCB Design - ASCENT II}
 This chapter takes the information from the components datasheets and chapter \ref{chap:PreliminaryDesign} and applies it to EAGLE's schematics. Additionally, the PCB layout will be discussed in detail, highlighting important decisions regarding component placement, trace size, etc..
 
-\section{Layers}
+\section{PCB Design Choices}
+\subsection{Layers}
+\subsection{Copper Zones}
 
 \section{ESP32-S3}
 The ESP32 is a versatile microcontroller, which requires certain specific inputs in order to e.g. flash program code onto its memory. ESPRESSIF, the company behind the ESP32, provides a very thorough overview about how to connect the ESP32 with peripherals such as the power supply or a serial programmer in the data sheet\cite[p.~41, fig.~9--1]{ESP32} (also found in appendix \ref{ds:ESP32}). The full circuit according to the data sheet and additional needs can be found in the figure \ref{fig:ESP32} below:
@@ -1053,9 +1055,18 @@ SPI also requires pull-up resistors. Since SPI is not used for ASCENT II, it was
 \subsection{Miscellaneous}
 In addition to the above mentioned features, EAGLE also requires six PWM signals as discussed in chapter \ref{chap:Requirements}. Since the ESP32 already has GPIOs which natively support PWM, no additional elements are required. Therefore, the signals of GPIO35\,-\,39 can be wired straight to a 6 pin connector, where a servo can be connected to.\\
 Furthermore, it is reasonable to used LEDs to represent the status of the ESP32. One LED is purely used for debugging purposes. This can be done by turning the LED on in code to show a certain part of the software correctly executes. The LED is connected to a series resistor of 56\,$\Omega$ to protect the LED from overvoltage and -current.\\
-Lastly, there are a total of five GPIOs allocated for the pyro channels. Four for sending the signal and one for continuity checks. Additional GPIOs are used for e.g. alternative address pins to change the I$^2$C addresses. Spare GPIOs are connected to a pin connector in case they become necessary later on for e.g. a parachute deployment confirmation using i.e. the analog value of a LDR.
+Lastly, there are a total of five GPIOs allocated for the pyro channels. Four for sending the signal and one for continuity checks (discussed in more detail in chapter \ref{chap:pyro_channels}). Additional GPIOs are used for e.g. alternative address pins to change the I$^2$C addresses. Spare GPIOs are connected to a pin connector in case they become necessary later on for e.g. a parachute deployment confirmation using i.e. the analog value of an LDR.
 
-\section{Pyrotechnic channels}
+\section{Peripherals}
+The peripherals are the backbones of EAGLE, because they provide all of the data necessary to estimate the state of the vehicle. Similarly to ESP32, the designs of all peripherals is largely influenced by the typical application diagrams within their data sheets. Since EAGLE is both test article and flight hardware, it is important to stay simple and therefore not deviate to much off of the recommended layouts and designs of components. The designs themselves will be discussed in detail in this subchapter.\\
+One thing that all peripherals have in common is a 0\,$\Omega$ resistor on all pins that go to the ESP32. This is especially important if one or more I$^2$C slaves die. By connecting them to jumper resistors, they can be electrically disconnected from the rest of the I$^2$C line, should they become damaged to avoid sacrificing the integrity of the communication bus. Same applies to pins like interrupts or alternate address pins.\\
+
+\subsection{ICM-42688-P}
+The circuit design is copied from the data sheet of the ICM-42688-P, which is shown in appendix \ref{ds:ICM}. Page 21 shows the typical operating circuit of both a connection to a I$^2$C master (fig. 6) as well as connection to an SPI master (fig 7). To change between configuration the IO voltage $V_\text{DDIO}$ needs to be connected to pin 12 on the ICM. This changes the internal behaviour to I$^2$C. It is specifically required to use 10\,k$\Omega$ pull-ups for the I$^2$C bus.\\
+Similarly to the ESP32, the ICM-42688-P features decoupling capacitors for a stable power supply. The values of the capacitors on the supply pin $V_\text{DD}$ are 0.1\,$\mu$F and 2.2\,$\mu$F as well as 10\,nF on the $V_\text{DDIO}$ pin. All of the other pins are connected straight to the ESP32 and do not require additional components (aside from the 0\,$\Omega$ resistors).\\
+The passive components are place close to the ICM-42688-P. The placement of the IMU itself on the PCB however is unimportant. This is because an IMU can detect acceleration and angular velocities in whatever rotation it is positioned. With that being said, it is important to align the measurement axis with other similar sensors such as the accelerometers so that they all output roughly the same value on the same axis.
+
+\section{Pyrotechnic channels}\label{chap:pyro_channels}
 Chapter \ref{chap:Igniter} mentions the parameters which are important to size EAGLE's remaining passive components, in this case the current limiting resistors which dictate both the test $I_\text{Test}$ and firing current $I_\text{Py}$. They are required to match the requirements of an ignition current of at least 2\,A and a test current of less than 100\,mA.
 
 \subsection{Firing Path}
@@ -1136,6 +1147,11 @@ Different currents require different trace thicknesses, because of the heat that
 - Isolated GND plane islands are bad\\
 - Diode for reverse voltage protection of TTL when main supply is connected\\
 - Different transistors than ESPRESSIF for USB interface\\
+- Long parallel communication lines\\
+
+OPEN:\\
+- Deployment confirmation\\
+- Hardware testing
 
 
 \newpage
@@ -1478,6 +1494,19 @@ TO BE ADDED
 	\newpage
 	
 \subsection{USB-Interface - ESP32-S3\cite{ESP32-USB}}\label{ds:ESP32-USB}
-\includegraphics[page = 2, scale = .7]{SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf}
+	\includegraphics[page = 2, scale = .7]{SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf}
+	\newpage
+
+\subsection{IMU - ICM-42688-P\cite{ICM}}\label{ds:ICM}
+	\includegraphics[page = 11, scale = .7]{icm-42688-p-v1.6.pdf}
+	\newpage
+	\includegraphics[page = 12, scale = .7]{icm-42688-p-v1.6.pdf}
+	\newpage
+	\includegraphics[page = 13, scale = .7]{icm-42688-p-v1.6.pdf}
+	\newpage
+	\includegraphics[page = 20, scale = .7]{icm-42688-p-v1.6.pdf}
+	\newpage
+	\includegraphics[page = 21, scale = .7]{icm-42688-p-v1.6.pdf}
+	\newpage
 
 \end{document}
