@@ -941,6 +941,8 @@ Looking at almost all metrics, it becomes clear that the two sensors by the comp
 For EAGLE's second pressure sensor, the MS5611 and MS5607 have to be compared to one another. They both meet the expectations when it comes to the pressure range. However, the MS5607 has a slightly higher range. This is not important as the maximum pressure that EAGLE will see at sea-level will not exceed 1012.5\,hPa (as per standard atmosphere). Therefore the LSB of the MS5611 allows for much smaller steps in the ADC. The MS5611 has a slightly worse accuracy, but a lower noise by a factor of two. The noise outweighs the accuracy, because a noisy reading will propagate into other calculations and make accurate processing more difficult. Both sensors are identical in all other metrics.\\
 Since the MS5611 outweighs the MS5607 in most key metrics, the MS5611 is chosen as the pressure sensor for EAGLE.
 
+\subsection{Pyrotechnic Channels}
+
 \section{Power Budget}
 The power budget describes the required power/current consumption of EAGLE. It calculates by adding up the consumption of each active component on the PCB such as sensors, microcontrollers etc.. This is done to ensure that the power supply can deliver the required current and wattage. To accurately size said supply, it is important to calculate the worst-case behaviour, which is why the maximum consumption is taken into account.\\
 In EAGLE's case, the total power consumption can be categorized by sensors, peripherals and microcontroller. The MS5611 consumes a peak current of 1.4\,mA, whilst the MPL3115 consumes 2\,mA at its peak. The ADXL375 consumes 140\,$\mu$A and the KX134 148\,$\mu$A in performance mode. Together with the ICM-42688-P's 0.88\,mA current draw, the worst-case current consumption of all sensors adds up to 4.568\,mA.\\
@@ -1065,6 +1067,9 @@ One thing that all peripherals have in common is a 0\,$\Omega$ resistor on all p
 The circuit design is copied from the data sheet of the ICM-42688-P, which is shown in appendix \ref{ds:ICM}. Page 21 shows the typical operating circuit of both a connection to a I$^2$C master (fig. 6) as well as connection to an SPI master (fig 7). To change between configuration the IO voltage $V_\text{DDIO}$ needs to be connected to pin 12 on the ICM. This changes the internal behaviour to I$^2$C. It is specifically required to use 10\,k$\Omega$ pull-ups for the I$^2$C bus.\\
 Similarly to the ESP32, the ICM-42688-P features decoupling capacitors for a stable power supply. The values of the capacitors on the supply pin $V_\text{DD}$ are 0.1\,$\mu$F and 2.2\,$\mu$F as well as 10\,nF on the $V_\text{DDIO}$ pin. All of the other pins are connected straight to the ESP32 and do not require additional components (aside from the 0\,$\Omega$ resistors).\\
 The passive components are place close to the ICM-42688-P. The placement of the IMU itself on the PCB however is unimportant. This is because an IMU can detect acceleration and angular velocities in whatever rotation it is positioned. With that being said, it is important to align the measurement axis with other similar sensors such as the accelerometers so that they all output roughly the same value on the same axis.
+
+\subsection{ADXL345}
+
 
 \section{Pyrotechnic channels}\label{chap:pyro_channels}
 Chapter \ref{chap:Igniter} mentions the parameters which are important to size EAGLE's remaining passive components, in this case the current limiting resistors which dictate both the test $I_\text{Test}$ and firing current $I_\text{Py}$. They are required to match the requirements of an ignition current of at least 2\,A and a test current of less than 100\,mA.
@@ -1230,7 +1235,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 \subsection{Sensor characteristics}
 
 \begin{center}
-	\captionof{table}{Inertial Measurement Unit(IMU) characteristics Nr.1}	
+	\captionof{table}{Inertial Measurement Unit(IMU) characteristics Nr.1\cite{MPU6500, BMI160}}	
 	\label{tab:sensor_imu1}
 	\begin{adjustbox}{width=\textwidth}		 
 		\begin{tabular}{|r||c|c|c|c|c||c|c|c|c|} \hline		
@@ -1288,7 +1293,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 
 \begin{sidewaystable}
-	\captionof{table}{Inertial Measurement Unit(IMU) characteristics Nr.2}	
+	\captionof{table}{Inertial Measurement Unit(IMU) characteristics Nr.2\cite{ICM-42688-P, ICM-42686}}	
 	\label{tab:sensor_imu2}
 	\begin{adjustbox}{width=1.05\textwidth}		 
 		\begin{tabular}{|r||c|c|c|c|c|c|c|c||c|c|c|c|c|c|c|c|c|} \hline		
@@ -1348,7 +1353,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 
 \begin{sidewaystable}
-	\captionof{table}{Accelerometer characteristics}	
+	\captionof{table}{Accelerometer characteristics\cite{ADXL345, ADXL343, KX134}}	
 	\label{tab:sensor_acc}
 	\begin{adjustbox}{width=1.05\textwidth}
 		\begin{tabular}{|r||c|c|c|c||c|c|c|c||c|c|c|c|} \hline		
@@ -1396,7 +1401,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 
 \begin{sidewaystable}
-	\captionof{table}{Pressure sensor characteristics}\footnote{psi values are rounded to a precision of one tenth}	
+	\captionof{table}{Pressure sensor characteristics\cite{MS5611, MS560702, MPL}}\footnote{psi values are rounded to a precision of one tenth}	
 	\label{tab:sensor_pss}
 	\begin{adjustbox}{width=1.05\textwidth}
 		\begin{tabular}{|r||c|c|c||c|c|c||c|c|c||c|c|c|} \hline		
@@ -1458,7 +1463,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 \subsection{Barometric Formula}
 TO BE ADDED
 
-\section{Datasheets}
+\section{Datasheets\footnote{Only shows components used in the design to minimize the appendix size. Other data sheets are listed in references.}}
 \subsection{MOSFET - DMG2302UKQ\cite{MOSFET_Component}}\label{ds:MOSFET}
 	\includegraphics[page = 2, scale = .7]{MOSFET.pdf}
 	\newpage
@@ -1497,7 +1502,7 @@ TO BE ADDED
 	\includegraphics[page = 2, scale = .7]{SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf}
 	\newpage
 
-\subsection{IMU - ICM-42688-P\cite{ICM}}\label{ds:ICM}
+\subsection{IMU - ICM-42688-P\cite{ICM-42688-P}}\label{ds:ICM}
 	\includegraphics[page = 11, scale = .7]{icm-42688-p-v1.6.pdf}
 	\newpage
 	\includegraphics[page = 12, scale = .7]{icm-42688-p-v1.6.pdf}
@@ -1508,5 +1513,45 @@ TO BE ADDED
 	\newpage
 	\includegraphics[page = 21, scale = .7]{icm-42688-p-v1.6.pdf}
 	\newpage
+	
+\subsection{Accelerometer - ADXL345\cite{ADXL345}}\label{ds:ADXL345}
+	\includegraphics[page = 3, scale = .7]{adxl345.pdf}
+	\newpage
+	\includegraphics[page = 4, scale = .7]{adxl345.pdf}
+	\newpage
+	\includegraphics[page = 5, scale = .7]{adxl345.pdf}
+	\newpage
+	\includegraphics[page = 29, scale = .7]{adxl345.pdf}
+	\newpage
+
+\subsection{Accelerometer - KX1345\cite{KX134}}\label{ds:KX134}
+	\includegraphics[page = 5, scale = .7]{kx134.pdf}
+	\newpage
+	\includegraphics[page = 6, scale = .7]{kx134.pdf}
+	\newpage
+	\includegraphics[page = 12, scale = .7]{kx134.pdf}
+	\newpage
+	
+\subsection{Pressure Sensor - MS5611\cite{MS5611}}\label{ds:MS5611}
+	\includegraphics[page = 2, scale = .7]{MS5611.pdf}
+	\newpage
+	\includegraphics[page = 3, scale = .7]{MS5611.pdf}
+	\newpage
+	\includegraphics[page = 4, scale = .7]{MS5611.pdf}
+	\newpage
+	\includegraphics[page = 14, scale = .7]{MS5611.pdf}
+	\newpage
+	
+\subsection{Pressure Sensor - MS5611\cite{MPL}}\label{ds:MPL}
+	\includegraphics[page = 4, scale = .7]{MPL3115A2.pdf}
+	\newpage
+	\includegraphics[page = 8, scale = .7]{MPL3115A2.pdf}
+	\newpage
+	\includegraphics[page = 9, scale = .7]{MPL3115A2.pdf}
+	\newpage
+
+	
+
+
 
 \end{document}
