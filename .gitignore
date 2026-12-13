@@ -25,5 +25,10 @@
 *.snm
 *.vrb
 
+# KiCAD build files
+*.lck
+*.kicad_prl
+*backups*
+
 # Optional: Ignore the final PDF output if you only want to track source files
 # *.pdf
