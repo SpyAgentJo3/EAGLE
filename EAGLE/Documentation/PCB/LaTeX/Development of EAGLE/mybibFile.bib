@@ -54,34 +54,44 @@
 % Diese Liste kann beliebig erweitert werden. Man kann auch jeden Eintrag für Journalabkürzung manuell eintragen, kann
 % bei großen Literaturverzeichnissen zu Fehlern führen.
 
-@article{Scholze2008,
-    author       = {Scholze,F.  and Tartz,M.  and Neumann,H. },
-    title        = {Inductive coupled radio frequency plasma bridge neutralizer},
-    journal      = {Review of Scientific Instruments},
-    shortjournal = {\rsi},
-    volume       = {79},
-    number       = {2},
-    pages        = {02B724},
-    year         = {2008},
-    doi          = {10.1063/1.2802587},
-    URL          = {https://aip.scitation.org/doi/abs/10.1063/1.2802587},
-    eprint       = {https://aip.scitation.org/doi/pdf/10.1063/1.2802587}
-    }
-    
-@book{EurocRules,
-	author		= {In\^{e}s d'\'{A}vila},
-	title		= {System Requirement Document},
-	publisher	= {Portuguese Space Agency},
-	year		= {2025},
-	note		= {Ref.: PTS\_EDU\_EuRoC\_ST\_001928}
+@online{LowPassFilterConsiderations,
+	author = {Microchip Technology Inc.},	
+	title = {AN5603: Power Supply Decoupling and Layout Considerations},
+	year = {2024},
+	url =  {https://www.microchip.com/en-us/application-notes/an5603},
+	urldate = {2026-10-28}
 }
 
-@online{UnderstandingSchmittTriggers,
+@online{LowPassFilterPerformance,
 	author = {Texas Instruments},	
-	title = {Understanding Schmitt Triggers},
-	year = {2025},
-	url =  {https://www.ti.com/document-viewer/lit/html/scea046},
+	title = {AN-1261: Power Supply Effects on Noise Performance},
+	year = {2015},
+	url =  {https://www.ti.com/lit/an/snaa022c/snaa022c.pdf},
 	urldate = {2026-10-28}
+}
+
+@online{LowPassFilter,
+	author = {UNIKEYIC ELECTRONICS},	
+	title = {Fundamentals of Passive Filters and Passive Low-Pass Filters in Circuit Design},
+	year = {2025},
+	url = {https://www.unikeyic.com/blog/passive-filters-and-passive-low-pass-filters.html},
+	urldate = {2026-10-28}
+}
+
+@book{FundamentalsElectricalCircuits,
+	author		= {C. K. Alexander and M. N. O. Sadiku},
+	title		= {Fundamentals of Electric Circuits},
+	publisher	= {McGraw-Hill},
+	year		= {2021},
+	edition		= 7
+}
+
+@online{MOSFET,
+	author = {ElectronicsTutorials},	
+	title = {The MOSFET},
+	year = {Unkown},
+	url = {https://www.electronics-tutorials.ws/transistor/tran_6.html},
+	urldate = {2026-11-04}
 }
 
 @online{ZenerDiodePicture,
@@ -93,6 +103,14 @@
 	note = {Published in an article on LEIFIphysik}
 }
 
+@online{UnderstandingSchmittTriggers,
+	author = {Texas Instruments},	
+	title = {Understanding Schmitt Triggers},
+	year = {2025},
+	url =  {https://www.ti.com/document-viewer/lit/html/scea046},
+	urldate = {2026-10-28}
+}
+
 @online{I2C,
 	author = {Ramesh Sathiyamoorthy},	
 	title = {I2C Bus},
@@ -101,12 +119,98 @@
 	urldate = {2026-10-21}
 }
 
-@online{MOSFET,
-	author = {ElectronicsTutorials},	
-	title = {The MOSFET},
-	year = {Unkown},
-	url = {https://www.electronics-tutorials.ws/transistor/tran_6.html},
-	urldate = {2026-11-04}
+@online{UART,
+	author = {Rhode \& Schwarz},	
+	title = {Understanding UART},
+	year = {N/A},
+	url = {https://www.rohde-schwarz.com/uk/products/test-and-measurement/essentials-test-equipment/rs-essentials-digital-oscilloscopes/understanding-uart_254524.html?change_c=GB},
+	urldate = {2026-10-27}
+}
+
+@online{SPI,
+	author = {Art Pini},	
+	title = {Why and How to Use the Serial Peripheral Interface to Simplify Connections Between Multiple Devices },
+	year = {2019},
+	url = {https://www.digikey.de/en/articles/why-how-to-use-serial-peripheral-interface-simplify-connections-between-multiple-devices?srsltid=AYCX9vKBxDtWGIJ43NI93qSCq9rTY4minwFCzgOA2ra_FM8T_IulzrZI},
+	urldate = {2026-10-27}
+}
+
+@inbook{DLRsoundingRockets,
+	author     	= {Dr. Rainer Kirchhartz and Marcus Hörschgen-Eggers and Wolfgang Jung},
+	title      	= {Sounding Rockets are unique Experimental Platforms},
+	chapter 	= {Typical Applications of Sounding Rockets in Europe},
+	pages   	= {3},
+	month		= {9},
+	year		= {2018},
+	url			= {https://elib.dlr.de/125360/}
+}
+
+@inbook{DelftParachute,
+	author     = {Pepermans and Rozemeijer and Menting and Suard and Khurana},
+	title      = {Systematic Design of a Parachute Recovery System for
+	the Stratos III Student Built Sounding Rocket},
+	chapter 	= {Detailed Design},
+	pages   	= {7-11},
+	month		= {6},
+	year		= {2018},
+	url			= {https://www.researchgate.net/publication/325964775_Systematic_Design_of_a_Parachute_Recovery_System_for_the_Stratos_III_Student_Built_Sounding_Rocket}
+}
+
+@thesis{EAGLE,
+	author      = {Gläser, Jason},
+	title       = {Mechanical Design of Electronic Actuation \& Guidance for Landing and Elevation (EAGLE) system},
+	chapter		= {Flight trajectory},
+	pages		= {3},
+	type        = {Student project},
+	institution = {University of applied sciences Giessen},
+	year        = {2026}
+}
+
+@misc{HydrostaticFigure,
+	author = {Michael Protogerakis},
+	title = { Druckkräftegleichgewicht am infinitesimalen Volumenelement in y-Richtung},
+	year = {2005},
+	url = {https://commons.wikimedia.org/wiki/File:P_gl_gew_y.gif}
+}
+
+@book{StandardAtmosphere,
+	author		= {International Civil Aviation Organization},
+	title		= {Manual of the ICAO standard atmosphere},
+	publisher	= {Secretary General of International Civil Aviation Organization},
+	year		= {1993},
+	note		= {Doc.: 7488}
+}
+
+@online{MORABA,
+	author = {Deutsches Zentrum für Luft- und Raumfahrt},	
+	title = {MORABA – Suborbital Space Flight with Research Rockets},
+	year = {2026},
+	url = {https://moraba.de/en/moraba/},
+	urldate = {2026-09-28}
+}
+
+@online{IsarAerospace,
+	author = {Prof. Chiara Manfletti},	
+	title = {Spectacular Success for TUM Spin-off Isar Aerospace},
+	year = {2026},
+	url = {https://www.tum.de/en/news-and-events/all-news/press-releases/details/spectacular-success-for-tum-spin-off-isar-aerospace},
+	urldate = {2026-09-29}
+}
+
+@online{BVSR,
+	author = {Bundesverband Studentischer Raumfahrt e.V.},	
+	title = {Raumfahrt. Studentisch. Gestalten.},
+	year = {2026},
+	url = {https://bvsr.space/},
+	urldate = {2026-09-29}
+}	
+
+@book{EurocRules,
+	author		= {In\^{e}s d'\'{A}vila},
+	title		= {System Requirement Document},
+	publisher	= {Portuguese Space Agency},
+	year		= {2025},
+	note		= {Ref.: PTS\_EDU\_EuRoC\_ST\_001928}
 }
 
 @online{Pyro_Igniter,
@@ -115,66 +219,6 @@
 	year = {Unkown},
 	url = {https://www.spacerockettechnology-shop.de/en/50x-electric-igniter-30cm.html},
 	urldate = {2026-12-05}
-}
-
-@manual{MOSFET_Component,
-	author       = {Diodes Incorporated},
-	title        = {N-CHANNEL ENHANCEMENT MODE MOSFET},
-	number       = {DMG2302UKQ},
-	version      = {Rev. 2-2},
-	year         = {2018},
-	month        = {5},
-	organization = {Diodes Incorporated},
-	url          = {https://www.diodes.com/assets/Datasheets/DMG2302UKQ.pdf},
-	urldate      = {2026-12-05}
-}
-
-@manual{Zener_Component,
-	author       = {Littelfuse},
-	title        = {Lightning Surge Protection- AQ4020 Series},
-	number       = {AQ4020},
-	version      = {Rev. 12/16/20},
-	year         = {2020},
-	month        = {12},
-	organization = {Littelfuse},
-	url          = {https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-arrays-aq4020-datasheet?assetguid=3ef990b4-7381-4ee5-94dd-6674e502ab1d},
-	urldate      = {2026-12-05}
-}
-
-@manual{Shottky_Continuity_Component,
-	author       = {Diodes Incorporated},
-	title        = {1.0A SURFACE-MOUNT SCHOTTKY BARRIER RECTIFIER},
-	number       = {1N5819HW},
-	version      = {Rev. 23-2},
-	year         = {2026},
-	month        = {10},
-	organization = {Diodes Incorporated},
-	url          = {https://www.diodes.com/assets/Datasheets/1N5819HW.pdf},
-	urldate      = {2026-12-05}
-}
-
-@manual{Shottky_Firing_Component,
-	author       = {Vishay General Semiconductor},
-	title        = {High Current Density Surface-Mount Schottky Rectifier},
-	number       = {SSB44},
-	version      = {Rev. 23-Apr-2020},
-	year         = {2020},
-	month        = {4},
-	organization = {Visahy General Semicondutor},
-	url          = {https://www.vishay.com/docs/88884/ssb43l.pdf},
-	urldate      = {2026-12-05}
-}
-
-@manual{Inverter_Component,
-	author       = {Texas Instruments},
-	title        = {SNx4AHC14 Hex Schmitt-Trigger Inverters},
-	number       = {SN74AHC14BQAR},
-	version      = {Rev. Feburary 2024},
-	year         = {2024},
-	month        = {2},
-	organization = {Texas Instruments},
-	url          = {https://www.ti.com/lit/ds/symlink/sn74ahc14.pdf?ts=1698651454091&ref_url=https%253A%252F%252Fwww.google.com%252F},
-	urldate      = {2026-12-05}
 }
 
 @manual{ESP32,
@@ -188,16 +232,28 @@
 	urldate      = {2026-12-12}
 }
 
-@manual{ESP32-USB,
-	author       = {Espressif Systems},
-	title        = {ESP32-S3-DevKitC-1},
-	number       = {02\_ESP32-S3-DevKitC-1},
+@manual{MPU6500,
+	author       = {InvenSense},
+	title        = {MPU6500 Product Specification},
+	number       = {PS-MPU-6500A-01},
 	version      = {1.1},
-	year         = {2022},
-	month        = {4},
-	organization = {Espressif Systems},
-	url          = {https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf},
-	urldate      = {2026-12-12}
+	year         = {2014},
+	month        = {5},
+	organization = {InvenSense Inc.},
+	url          = {https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/mpu-6500-datasheet2.pdf},
+	urldate      = {2026-12-13}
+}
+
+@manual{BMI160,
+	author       = {Bosch Sensortec},
+	title        = {Data sheet BMI160 Small, low power inertial measurement unit},
+	number       = {BST-BMI160-DS000-09},
+	version      = {1.0},
+	year         = {2020},
+	month        = {11},
+	organization = {Bosch Sensortec},
+	url          = {https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi160-ds000.pdf},
+	urldate      = {2026-12-13}
 }
 
 @manual{ICM-42688-P,
@@ -221,30 +277,6 @@
 	month        = {7},
 	organization = {InvenSense Inc.},
 	url          = {https://www.mouser.com/catalog/specsheets/TDK_DS_000577_ICM_45686.pdf},
-	urldate      = {2026-12-13}
-}
-
-@manual{BMI160,
-	author       = {Bosch Sensortec},
-	title        = {Data sheet BMI160 Small, low power inertial measurement unit},
-	number       = {BST-BMI160-DS000-09},
-	version      = {1.0},
-	year         = {2020},
-	month        = {11},
-	organization = {Bosch Sensortec},
-	url          = {https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi160-ds000.pdf},
-	urldate      = {2026-12-13}
-}
-
-@manual{MPU6500,
-	author       = {InvenSense},
-	title        = {MPU6500 Product Specification},
-	number       = {PS-MPU-6500A-01},
-	version      = {1.1},
-	year         = {2014},
-	month        = {5},
-	organization = {InvenSense Inc.},
-	url          = {https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/mpu-6500-datasheet2.pdf},
 	urldate      = {2026-12-13}
 }
 
@@ -307,6 +339,78 @@
 	urldate      = {2026-12-13}
 }
 
+@manual{MOSFET_Component,
+	author       = {Diodes Incorporated},
+	title        = {N-CHANNEL ENHANCEMENT MODE MOSFET},
+	number       = {DMG2302UKQ},
+	version      = {Rev. 2-2},
+	year         = {2018},
+	month        = {5},
+	organization = {Diodes Incorporated},
+	url          = {https://www.diodes.com/assets/Datasheets/DMG2302UKQ.pdf},
+	urldate      = {2026-12-05}
+}
+
+@manual{Zener_Component,
+	author       = {Littelfuse},
+	title        = {Lightning Surge Protection- AQ4020 Series},
+	number       = {AQ4020},
+	version      = {Rev. 12/16/20},
+	year         = {2020},
+	month        = {12},
+	organization = {Littelfuse},
+	url          = {https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-arrays-aq4020-datasheet?assetguid=3ef990b4-7381-4ee5-94dd-6674e502ab1d},
+	urldate      = {2026-12-05}
+}
+
+@manual{Shottky_Continuity_Component,
+	author       = {Diodes Incorporated},
+	title        = {1.0A SURFACE-MOUNT SCHOTTKY BARRIER RECTIFIER},
+	number       = {1N5819HW},
+	version      = {Rev. 23-2},
+	year         = {2026},
+	month        = {10},
+	organization = {Diodes Incorporated},
+	url          = {https://www.diodes.com/assets/Datasheets/1N5819HW.pdf},
+	urldate      = {2026-12-05}
+}
+
+@manual{Shottky_Firing_Component,
+	author       = {Vishay General Semiconductor},
+	title        = {High Current Density Surface-Mount Schottky Rectifier},
+	number       = {SSB44},
+	version      = {Rev. 23-Apr-2020},
+	year         = {2020},
+	month        = {4},
+	organization = {Visahy General Semicondutor},
+	url          = {https://www.vishay.com/docs/88884/ssb43l.pdf},
+	urldate      = {2026-12-05}
+}
+
+@manual{Inverter_Component,
+	author       = {Texas Instruments},
+	title        = {SNx4AHC14 Hex Schmitt-Trigger Inverters},
+	number       = {SN74AHC14BQAR},
+	version      = {Rev. Feburary 2024},
+	year         = {2024},
+	month        = {2},
+	organization = {Texas Instruments},
+	url          = {https://www.ti.com/lit/ds/symlink/sn74ahc14.pdf?ts=1698651454091&ref_url=https%253A%252F%252Fwww.google.com%252F},
+	urldate      = {2026-12-05}
+}
+
+@manual{ESP32-USB,
+	author       = {Espressif Systems},
+	title        = {ESP32-S3-DevKitC-1},
+	number       = {02\_ESP32-S3-DevKitC-1},
+	version      = {1.1},
+	year         = {2022},
+	month        = {4},
+	organization = {Espressif Systems},
+	url          = {https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf},
+	urldate      = {2026-12-12}
+}
+
 @manual{MPL,
 	author       = {NXP Semiconductors},
 	title        = {MPL3115A2 I2C precision pressure sensor with altimetry},
@@ -331,126 +435,20 @@
 	urldate      = {2026-12-13}
 }
 
-@online{UART,
-	author = {Rhode \& Schwarz},	
-	title = {Understanding UART},
-	year = {N/A},
-	url = {https://www.rohde-schwarz.com/uk/products/test-and-measurement/essentials-test-equipment/rs-essentials-digital-oscilloscopes/understanding-uart_254524.html?change_c=GB},
-	urldate = {2026-10-27}
-}
-
-@online{SPI,
-	author = {Art Pini},	
-	title = {Why and How to Use the Serial Peripheral Interface to Simplify Connections Between Multiple Devices },
-	year = {2019},
-	url = {https://www.digikey.de/en/articles/why-how-to-use-serial-peripheral-interface-simplify-connections-between-multiple-devices?srsltid=AYCX9vKBxDtWGIJ43NI93qSCq9rTY4minwFCzgOA2ra_FM8T_IulzrZI},
-	urldate = {2026-10-27}
-}
-
-@online{LowPassFilter,
-	author = {UNIKEYIC ELECTRONICS},	
-	title = {Fundamentals of Passive Filters and Passive Low-Pass Filters in Circuit Design},
-	year = {2025},
-	url = {https://www.unikeyic.com/blog/passive-filters-and-passive-low-pass-filters.html},
-	urldate = {2026-10-28}
-}
-
-@book{FundamentalsElectricalCircuits,
-	author		= {C. K. Alexander and M. N. O. Sadiku},
-	title		= {Fundamentals of Electric Circuits},
-	publisher	= {McGraw-Hill},
-	year		= {2021},
-	edition		= 7
-}
-
-@online{LowPassFilterConsiderations,
-	author = {Microchip Technology Inc.},	
-	title = {AN5603: Power Supply Decoupling and Layout Considerations},
-	year = {2024},
-	url =  {https://www.microchip.com/en-us/application-notes/an5603},
-	urldate = {2026-10-28}
-}
-
-@online{LowPassFilterPerformance,
-	author = {Texas Instruments},	
-	title = {AN-1261: Power Supply Effects on Noise Performance},
-	year = {2015},
-	url =  {https://www.ti.com/lit/an/snaa022c/snaa022c.pdf},
-	urldate = {2026-10-28}
-}
-
-
-
-@thesis{EAGLE,
-	author      = {Gläser, Jason},
-	title       = {Mechanical Design of Electronic Actuation \& Guidance for Landing and Elevation (EAGLE) system},
-	chapter		= {Flight trajectory},
-	pages		= {3},
-	type        = {Student project},
-	institution = {University of applied sciences Giessen},
-	year        = {2026}
-}
-
-@inbook{DLRsoundingRockets,
-    author     	= {Dr. Rainer Kirchhartz and Marcus Hörschgen-Eggers and Wolfgang Jung},
-    title      	= {Sounding Rockets are unique Experimental Platforms},
-    chapter 	= {Typical Applications of Sounding Rockets in Europe},
-    pages   	= {3},
-    month		= {9},
-    year		= {2018},
-    url			= {https://elib.dlr.de/125360/}
+@article{Scholze2008,
+    author       = {Scholze,F.  and Tartz,M.  and Neumann,H. },
+    title        = {Inductive coupled radio frequency plasma bridge neutralizer},
+    journal      = {Review of Scientific Instruments},
+    shortjournal = {\rsi},
+    volume       = {79},
+    number       = {2},
+    pages        = {02B724},
+    year         = {2008},
+    doi          = {10.1063/1.2802587},
+    URL          = {https://aip.scitation.org/doi/abs/10.1063/1.2802587},
+    eprint       = {https://aip.scitation.org/doi/pdf/10.1063/1.2802587}
     }
     
-@inbook{DelftParachute,
-	author     = {Pepermans and Rozemeijer and Menting and Suard and Khurana},
-	title      = {Systematic Design of a Parachute Recovery System for
-	the Stratos III Student Built Sounding Rocket},
-	chapter 	= {Detailed Design},
-	pages   	= {7-11},
-	month		= {6},
-	year		= {2018},
-	url			= {https://www.researchgate.net/publication/325964775_Systematic_Design_of_a_Parachute_Recovery_System_for_the_Stratos_III_Student_Built_Sounding_Rocket}
-}
-
-@online{MORABA,
-	author = {Deutsches Zentrum für Luft- und Raumfahrt},	
-	title = {MORABA – Suborbital Space Flight with Research Rockets},
-	year = {2026},
-	url = {https://moraba.de/en/moraba/},
-	urldate = {2026-09-28}
-	}
-	
-@online{IsarAerospace,
-	author = {Prof. Chiara Manfletti},	
-	title = {Spectacular Success for TUM Spin-off Isar Aerospace},
-	year = {2026},
-	url = {https://www.tum.de/en/news-and-events/all-news/press-releases/details/spectacular-success-for-tum-spin-off-isar-aerospace},
-	urldate = {2026-09-29}
-}
-
-@online{BVSR,
-	author = {Bundesverband Studentischer Raumfahrt e.V.},	
-	title = {Raumfahrt. Studentisch. Gestalten.},
-	year = {2026},
-	url = {https://bvsr.space/},
-	urldate = {2026-09-29}
-}		
-
-@book{StandardAtmosphere,
-	author		= {International Civil Aviation Organization},
-	title		= {Manual of the ICAO standard atmosphere},
-	publisher	= {Secretary General of International Civil Aviation Organization},
-	year		= {1993},
-	note		= {Doc.: 7488}
-}
-
-@misc{HydrostaticFigure,
-	author = {Michael Protogerakis},
-	title = { Druckkräftegleichgewicht am infinitesimalen Volumenelement in y-Richtung},
-	year = {2005},
-	url = {https://commons.wikimedia.org/wiki/File:P_gl_gew_y.gif}
-}
-
 @incollection{Maskin1985,
     author       = {Maskin, Eric S.},
     year         = {1985},
