@@ -229,13 +229,13 @@ Stable supply voltages are essential for the reliable operation of integrated ci
 A first-order RC low-pass filter consists of a resistor (R) connected in series with the supply and a capacitor (C) connected between the output and ground. Its behavior can be described using Kirchhoff's current law:
 
 \begin{align}
-	\frac{v_{\mathrm{in}}(t)-v_{\mathrm{out}}(t)}{R} = C\frac{\text{d}v_{\mathrm{out}}(t)}{\text{d}t}
+	\frac{v_{\text{in}}(t)-v_{\text{out}}(t)}{R} = C\frac{\text{d}v_{\text{out}}(t)}{\text{d}t}
 \end{align}
 
 Applying the Laplace transform under zero initial conditions yields the transfer function:
 
 \begin{align}
-	H(s)=\frac{V_{\mathrm{out}}(s)}{V_{\mathrm{in}}(s)} = \frac{1}{1+sRC}
+	H(s)=\frac{V_{\text{out}}(s)}{V_{\text{in}}(s)} = \frac{1}{1+sRC}
 \end{align}
 
 The cutoff frequency $f_c$, at which the output amplitude decreases by approximately 3 dB, is given by
@@ -248,7 +248,7 @@ The cutoff frequency $f_c$, at which the output amplitude decreases by approxima
 	\centering
 	\captionsetup{font=footnotesize}
 	\includegraphics[width=\textwidth]{Low-Pass-Filters.jpg}
-	\caption[figure]{Typical Low-Pass-Filter circuit and frequency response\cite{LowPassFilter}}
+	\caption{Typical Low-Pass-Filter Circuit and Frequency response\cite{LowPassFilter}}
 	\label{fig:Low-Pass-Filter}
 \end{figure}
 
@@ -298,7 +298,7 @@ A MOSFET can be split into even more categories. They can be used in Depletion- 
 	\centering
 	\captionsetup{font=footnotesize}
 	\includegraphics[width=.5\textwidth]{eMOSFET.png}
-	\caption{Typical MOSFET behaviour in Enhancement-mode\cite{MOSFET}}
+	\caption{Typical MOSFET Behaviour in Enhancement-Mode\cite{MOSFET}}
 	\label{fig:MOSFET_Enhancement}
 \end{figure}
 
@@ -311,7 +311,7 @@ Zener diodes are a specific kind of diode, which have been made popular by the e
 	\centering
 	\captionsetup{font=footnotesize}
 	\includegraphics[width=.6\textwidth]{Zener diode.png}
-	\caption{Typical I-U-graph of a Zener diode\cite{ZenerDiodePicture}}
+	\caption{Typical I-U-graph of a Zener Diode\cite{ZenerDiodePicture}}
 	\label{fig:Zener_diode}
 \end{figure}
 
@@ -324,7 +324,7 @@ Inverting Schmitt triggers are electronic circuits used to convert slowly varyin
 	\centering
 	\captionsetup{font=footnotesize}
 	\includegraphics[width=\textwidth]{Inverting-Schmitt-Trigger.jpg}
-	\caption{Typical functionality of inverting Schmitt-Triggers\cite{UnderstandingSchmittTriggers}}
+	\caption{Typical Functionality of Inverting Schmitt-Triggers\cite{UnderstandingSchmittTriggers}}
 	\label{fig:Schmitt-Trigger}
 \end{figure}
 
@@ -340,7 +340,58 @@ In IC applications, Schmitt-trigger inputs are particularly useful for signal co
 
 Although inverting Schmitt triggers improve noise immunity and switching reliability, their threshold voltages and hysteresis characteristics depend on the selected device. Therefore, the manufacturer's datasheet should be consulted when selecting component values or determining timing behavior. Schmitt triggers do not eliminate all noise; disturbances large enough to cross the relevant switching threshold can still change the output state.
 
+\subsection{Trace Thickness}
+The width of a PCB trace follows from the current it must carry, the permissible temperature rise, and the copper thickness of the layer. The copper thickness t is fixed by the copper weight of the board. One ounce per square foot corresponds to about 35 µm (1.37 mil) [1]. The cross-sectional area $A = w\cdot t$ of a trace limits both its DC resistance and the heat it can dissipate.\\
+The relationship between current and cross-section is described empirically by IPC-2221 \cite{IPC2221}:
 
+\begin{align*}
+	I &= k\Delta T^{0.44}A^{0.725}
+\end{align*}
+
+Here $I$ is the maximum current in $A$, $\Delta T$ is the permissible temperature rise in °C, and $A$ is the cross-sectional area in mil$^2$. The constant $k$ is 0.048 for external layers and 0.024 for internal layers, which dissipate heat less well. Solving for $A$ gives the required cross-sectional area:
+
+\begin{align*}
+	A &= \left(\frac{I}{k\Delta T^{0.44}}\right)^{\frac{1}{0.725}}
+\end{align*}
+
+Dividing by the copper thickness t gives the required trace width:
+
+\begin{align}
+	w &= \frac{A}{t} = \frac{1}{t}\left(\frac{I}{k\Delta T^{0.44}}\right)^{\frac{1}{0.725}} \label{eqn:trace_width}
+\end{align}
+
+With t in mil, the width w is also obtained in mil. For t in mm, the width in mm follows from
+
+\begin{align*}
+	w\text{[mm]} &= \frac{6.4516\cdot 10^{-4}\cdot A\text{[mm]}^2}{t\text{[mm]}} 
+\end{align*}
+
+The resulting width should be checked against the voltage drop $\Delta U = I \cdot R$, with
+
+\begin{align*}
+	R &= \rho_\text{Cu} \frac{l}{wt}[1+\alpha(T-T_\text{0})]
+\end{align*}
+
+where $\rho_\text{Cu} \approx 1.68\cdot 10^{-8}\,\Omega\cdot$m and $\alpha \approx 0.0039\,\text{K}^{-1}$ \cite{PCBHandbook}. For long traces or low supply voltages, this condition may require a larger width than the thermal limit.
+
+\subsection{Via Diameter Sizing}
+The required via diameter follows from the same IPC-2221 relation as the trace width \cite{IPC2221}. First, the cross-sectional area $A_\text{req}$ that the current $I$ needs at the permissible temperature rise $\Delta T$ is calculated, using the conservative constant $k = 0.024$ for internal layers:
+
+\begin{align}
+	A_\text{req} &= \left( \frac{I}{k\,\Delta T^{0.44}} \right)^{\frac{1}{0.725}}
+	\label{eq:via_area_req}
+\end{align}
+
+Only the plated barrel carries current, so its cross-sectional area is $A_\text{via} = \pi\,t_\text{p}\,(d + t_\text{p})$, where $t_\text{p}$ is the plating thickness and $d$ the finished hole diameter. Setting $n \cdot A_\text{via} = A_\text{req}$ and solving for $d$ gives the required diameter:
+
+\begin{align}
+	d &= \frac{A_\text{req}}{n\,\pi\,t_\text{p}} - t_\text{p}
+	\label{eq:via_diameter}
+\end{align}
+
+If $A_\text{req}$ is given in mil$^2$, it is first converted using $1\,\text{mil}^2 = 6.4516\cdot 10^{-4}\,\text{mm}^2$. The plating thickness $t_\text{p}$ is a manufacturer parameter, typically about 20\,-\,25\,\textmu m, and $n$ is the chosen number of parallel vias.\\
+As an example, a current of $I = 3\,\text{A}$ at $\Delta T = 10\,$°C requires $A_\text{req} \approx 193\,\text{mil}^2 \approx 0.124\,\text{mm}^2$. With $t_\text{p} = 25\,\mu\text{m}$, a single via ($n = 1$) would need $d \approx 1.56\,\text{mm}$, whereas five vias ($n = 5$) need only $d \approx 0.29\,\text{mm}$ each.\\
+In practice, the diameter is therefore not chosen as large as possible. Instead, the number of vias $n$ is increased until the diameter lies within the limits of the manufacturer. Two constraints apply: the finished diameter must stay above the minimum drill size, and the aspect ratio $h/d$ of board thickness to hole diameter is limited, commonly to roughly $8{:}1$ to $10{:}1$. A 1.6\,mm board therefore allows hole diameters down to about 0.2\,mm. Several small vias also lower the total resistance and distribute the heat better than a single large via.
 
 \section{Software Concepts} 
 Any software on potentially dangerous systems has to be maintainable, easily understandable and above all reliable. In order to achieve this, it is important to utilize commonly used software concepts, which have proven to be reliable. Such concepts will be discussed within this chapter.
@@ -352,14 +403,8 @@ By only having one state be active at a time, it makes both troubleshooting and 
 The way state machines are typically implemented is by the use of switch-case statements, where each case is representative of a state. Typically, each case or state has its own running loop that executes a certain function, which is executed when its in the right state, e.g. playing the video. Within a loop there would be a breaking condition, e.g. a pause button press event, which would both end the loop and also set the next state, which would then start a different loop.\\
 State machines do not need to follow a linear stream of states. It is common that certain conditions or transitions can cause jumps in the state machine leaving entire states behind. Similarly, it can be possible to go back to a former state instead of moving forward.
 
-\subsection{PID Controllers}
-
-\section{PCB Design}
-
-\subsection{Trace Thickness}
-
 \section{Communication Protocols}\label{chap:protocols}
-Embedded use various different common communication protocols such as I$^2$C, SPI, UART and CAN (not discussed within this thesis). To evaluate the use-case and best fit for EAGLE, it is important to understand the complexity, advantages and disadvantages of each protocol. To achieve said comparison, the protocols I$^2$C, SPI and UART will be discussed in more detail and lastly compared within this chapter.
+Embedded devices use various different common communication protocols such as I$^2$C, SPI, UART and CAN (not discussed within this thesis). To evaluate the use-case and best fit for EAGLE, it is important to understand the complexity, advantages and disadvantages of each protocol. To achieve said comparison, the protocols I$^2$C, SPI and UART will be discussed in more detail and lastly compared within this chapter.
 
 \subsection{Inter-Integrated Circuit (I$^2$C)\footnote{The information contained within this chapter on I$^2$C has been taken from the document "I2C-Bus" by Ramesh Sathiyamoorthy\cite{I2C}, which was uploaded to the online forum mikrocontroller.net}}
 I$^2$C is a communcation protocol developed by Philips semiconductors in 1982. The acronym, standing for "Inter-Integrated-Circuit" refers to the use case of I$^2$C, which is to communicate between two or more integrated circuits (ICs) such as a microcontroller and its peripherals such as sensors.\\
@@ -378,7 +423,7 @@ Since the transmitter and receiver do not share a common clock signal, both devi
 	\centering
 	\captionsetup{font=footnotesize}
 	\includegraphics[width=11cm]{UART.jpg}
-	\caption[figure]{Typical UART data frame structure\cite{UART}}
+	\caption{Typical UART Data Drame Structure\cite{UART}}
 	\label{fig:UART}
 \end{figure}
 
@@ -395,14 +440,16 @@ I$^2$C, UART and SPI are among the most commonly used communication protocols in
 
 \begin{table}[htbp]
 	\centering
-	\caption{Comparison of communication protocols}
+	\caption{Comparison of Communication Protocols}
 	\label{tab:communication_protocols}
-	\begin{tabular}{|c|c|c|c|c|} \hline
-		\textbf{Protocol} & \textbf{Available modes} & \textbf{Number of pins needed} & \textbf{Devices per interface\tablefootnote{Only including peripherals}} & \textbf{Max. frequency} \\ \hline\hline
-		I$^2$C & Half-Duplex & 2 & 128 & 3.4\,MBit/s \\ \hline
-		UART & \makecell{Simplex\\Half-Duplex\\Full-Duplex} & 2 & 1 & N/A\tablefootnote{Hardware reliant, 115.2\,kBaud standard} \\ \hline
-		SPI & \makecell{Simplex\\Half-Duplex\\Full-Duplex} & Min. 4 & $\infty$\tablefootnote{Limited by amount of digital outputs available as CS pins} & 10\,MHz \\ \hline
-	\end{tabular}
+	\begin{adjustbox}{width=\textwidth}	
+		\begin{tabular}{|c|c|c|c|c|} \hline
+			\textbf{Protocol} & \textbf{Available modes} & \textbf{Number of pins needed} & \textbf{Devices per interface\tablefootnote{Only including peripherals}} & \textbf{Max. frequency} \\ \hline\hline
+			I$^2$C & Half-Duplex & 2 & 128 & 3.4\,MBit/s \\ \hline
+			UART & \makecell{Simplex\\Half-Duplex\\Full-Duplex} & 2 & 1 & N/A\tablefootnote{Hardware reliant, 115.2\,kBaud standard} \\ \hline
+			SPI & \makecell{Simplex\\Half-Duplex\\Full-Duplex} & Min. 4 & $\infty$\tablefootnote{Limited by amount of digital outputs available as CS pins} & 10\,MHz \\ \hline
+		\end{tabular}
+	\end{adjustbox}
 \end{table}
 
 As seen in table \ref{tab:communication_protocols} I$^2$C only allows half-duplex, whereas the other devices allow for every communication mode. However, it does allow up to 128 devices on just two pins (given that every device has an individual address), which is very cheap when considering the amount of peripherals could exceed ten. For that reason, UART is only really reasonable for communication that does not require a master and slave, such as the communication between two microcontrollers. Additionally, SPI quickly becomes a hardware bottleneck as the amount of digital outputs needed for CS might exceed the available or needed pins for other tasks. On the other hand, SPI can be used for higher polling speeds, if the required rate exceeds I$^2$C's maximum frequency of 3.4\,MBit/s.
@@ -421,7 +468,7 @@ When the drogue is deployed, it is usually still attached to a piece of rope tha
 	\centering
 	\captionsetup{font=footnotesize}
 	\includegraphics[height=8cm]{Trajectory.png}
-	\caption[figure]{Idealized trajectory of a sounding rocket}
+	\caption{Idealized Trajectory of a Sounding Rocket}
 	\label{fig:trajectory}
 \end{figure}
 
@@ -468,7 +515,7 @@ Based on equation \ref{eqn:Hydrostatic_pressure}, it is possible to calculate th
 	\centering
 	\captionsetup{font=footnotesize}
 	\includegraphics[height=5cm]{Hydrostatische grundgleichung.png}
-	\caption[figure]{Volume element in hydrostatic system\cite{HydrostaticFigure}}
+	\caption{Volume Element in Hydrostatic System\cite{HydrostaticFigure}}
 	\label{fig:hydrostat_formula}
 \end{figure}
 
@@ -563,7 +610,7 @@ MORABA employs a typical flight profile of a two-staged sounding rocket as shown
 	\centering
 	\captionsetup{font=footnotesize}
 	\includegraphics[height=8cm]{Microgravity-1008x1024.jpg}
-	\caption[figure]{Trajectory of typical two-staged sounding rocket\cite{MORABA}}
+	\caption{Trajectory of Typical Two-Staged Sounding Rocket\cite{MORABA}}
 	\label{fig:MORABA_trajectory}
 \end{figure}
 
@@ -649,7 +696,7 @@ ASCENT II consists of four modules: Telemetry, sensor systems, EAGLE/Recovery an
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=.7\textwidth]{ASCENT II Architecture.pdf}
-	\caption{ASCENT II architecture}
+	\caption{ASCENT II Architecture}
 	\label{fig:ASCENT_architecture}
 \end{figure}
 
@@ -670,7 +717,7 @@ All of these standard features were either proven during or a learning of SPROG'
 	\subfigure[Top view]{\includegraphics[width=0.48\textwidth]{PCB-conccept-top.pdf}}
 	\hfill
 	\subfigure[Bottom view]{\includegraphics[width=0.48\textwidth]{PCB-conccept-bottom.pdf}}
-	\caption{PCB concept}
+	\caption{PCB Concept}
 	\label{fig:PCB_concept}
 \end{figure}
 
@@ -683,7 +730,7 @@ There are also some external connections. These include the before mentioned I2C
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=.7\textwidth]{EAGLE Architecture.pdf}
-	\caption{EAGLE architecture}
+	\caption{EAGLE Architecture}
 	\label{fig:EAGLE_architecture}
 \end{figure}
 
@@ -699,7 +746,7 @@ EAGLE's software is based on the concept of a state machine which was introduced
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{software architecture.pdf}
-	\caption{Software architecture}
+	\caption{Software Architecture}
 	\label{fig:Software_architecture}
 \end{figure}
 
@@ -754,7 +801,7 @@ The main loop, which continuously runs ones the setup has been completed, is the
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{Main loop.png}
-	\caption{Software architecture}
+	\caption{Main Loop Architecture}
 	\label{fig:Main_Loop_architecture}
 \end{figure}
 
@@ -870,7 +917,7 @@ The sensing line, can be switched off and on using the inverted signal using an 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=.85\textwidth]{Pyro channel circuit drawing.pdf}
-	\caption{Schematic drawing of pyrotechnic channel circuit}
+	\caption{Schematic Drawing of Pyrotechnic Channel Circuit}
 	\label{fig:pyro_channel_drawing}
 \end{figure}
 
@@ -941,7 +988,7 @@ Looking at almost all metrics, it becomes clear that the two sensors by the comp
 For EAGLE's second pressure sensor, the MS5611 and MS5607 have to be compared to one another. They both meet the expectations when it comes to the pressure range. However, the MS5607 has a slightly higher range. This is not important as the maximum pressure that EAGLE will see at sea-level will not exceed 1012.5\,hPa (as per standard atmosphere). Therefore the LSB of the MS5611 allows for much smaller steps in the ADC. The MS5611 has a slightly worse accuracy, but a lower noise by a factor of two. The noise outweighs the accuracy, because a noisy reading will propagate into other calculations and make accurate processing more difficult. Both sensors are identical in all other metrics.\\
 Since the MS5611 outweighs the MS5607 in most key metrics, the MS5611 is chosen as the pressure sensor for EAGLE.
 
-\subsection{Pyrotechnic Channels}
+\subsection{Pyrotechnic Channels (Simulation)}
 
 \section{Power Budget}
 The power budget describes the required power/current consumption of EAGLE. It calculates by adding up the consumption of each active component on the PCB such as sensors, microcontrollers etc.. This is done to ensure that the power supply can deliver the required current and wattage. To accurately size said supply, it is important to calculate the worst-case behaviour, which is why the maximum consumption is taken into account.\\
@@ -1029,7 +1076,7 @@ The ESP32 is a versatile microcontroller, which requires certain specific inputs
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{ESP32 Circuit schematic.png}
-	\caption{Equivalent circuit diagram of firing path}
+	\caption{ESP32 Circuit Schematic}
 	\label{fig:ESP32}
 \end{figure}
 
@@ -1101,7 +1148,7 @@ The firing path is described by the digital output being set to HIGH. Therefore,
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=.85\textwidth]{Pyro channel firing path equivalent circuit diagram.pdf}
-	\caption{Equivalent circuit diagram of firing path}
+	\caption{Equivalent Circuit Diagram of Firing Path}
 	\label{fig:pyro_channel_firing_path}
 \end{figure}
 
@@ -1129,7 +1176,7 @@ Contrary to the firing path, the digital output is set to LOW to "access" the co
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=.85\textwidth]{Pyro channel continuity equivalent circuit diagram.pdf}
-	\caption{Equivalent circuit diagram of continuity path}
+	\caption{Equivalent Circuit Diagram of Continuity Path}
 	\label{fig:pyro_channel_continuity_path}
 \end{figure}
 
@@ -1152,20 +1199,19 @@ $V_\text{DO} = 3.3\,$V, $V_\text{D} = 0.26\,$V, $I_\text{Test} < 0.1\,$A, $R_\te
 
 Since the electrical igniter demands a test current of less than 0.1\,A, the calculation is no longer and equation, but an inequation, meaning that $R_\text{Test}$ can be any value above 28.75\,$\Omega$. However, its reasonable to use a resistance that is slightly higher than 28.75\,$\Omega$ e.g. 35\,$\Omega$. This ensures a certain margin to the maximum test current, which will account for factory variance. It is also important to note that it needs to limit the current draw from the digital output pin, since it can only supply a small limited amount of current. Overstepping that limit could potentially harm the pin or cause a small power-off of the microcontroller. The voltage between $R_\text{Py}$ and $R_\text{Test}$ can then be measured using GPIO1 of the ESP32 to determine continuity.
 
-\subsection{Trace Thickness}
-Different currents require different trace thicknesses, because of the heat that higher current creates. By widening the copper trace, heat can more easily be exchanged, through which is protects the trace from overheating and potentially burning out. The thickness can be calculated based on equation \ref{eqn:Trace_thickness}.
+\subsection{Trace and Via Dimensioning}
+Different currents require different trace thicknesses, because of the heat that higher current creates. By widening the copper trace, heat can more easily be exchanged, through which is protects the trace from overheating and potentially burning out. The thickness can be calculated based on equation \ref{eqn:trace_width}. Since the 
 
 \subsection{Placement}
 Since the connectors to external devices require a large amount of space and need easy access even if EAGLE is mounted in the stack, it is place in the "top" third of the PCB (both the pyro channel connector and PWM connector). The pyro channel connector itself is a 10 pin connector with push terminals. This means that once no force is applied to the terminal, the cable gets squished by the conducting contacts of the connector. Each pyro channel has one positive and one negative connector, which connect to either side of the igniter. Additionally, two pins are used for GND and the ignition voltage $V_\text{Py}$.
 
 \newpage
 
-\chapter{Verification and Testing}
+\chapter{Result and Discussion}
 
-\newpage
+\section{EAGLE - Printed Circuit Board}
 
-
-\chapter{Discussion}
+\section{Discussion}
 - CONCERN: Transients between swithcing of DO and schmitt triggering allowing flow through MOSFET 2\\
 
 - Simulation shows, continuity can be measures using digital signals\\
@@ -1177,11 +1223,13 @@ Since the connectors to external devices require a large amount of space and nee
 - Diode for reverse voltage protection of TTL when main supply is connected\\
 - Different transistors than ESPRESSIF for USB interface\\
 - Long parallel communication lines\\
+- Grounding and short return paths not considered\\
 
 OPEN:\\
 - Deployment confirmation\\
 - Hardware testing
 
+\section{Outlook}
 
 \newpage
 \printbibliography %Prints bibliography
@@ -1191,31 +1239,31 @@ OPEN:\\
 \chapter{Appendix}
 
 \section{Artificial Intelligence}\label{sec:AI}
-Some (sub-)chapters have been rewritten, reworked or corrected using generative AI tools such as ChatGPT and Claude. The used models and affected chapters will be noted in this Appendix chapter. The below mentioned models have only been used for writing and researching. No AI agents have been used in the design of EAGLE or its software architecture.
+Some (sub-)chapters have been rewritten, reworked or corrected using generative AI tools such as OpenAI's ChatGPT and Anthropic's Claude. The used models and affected chapters will be noted in this Appendix chapter. The below mentioned models have only been used for writing and researching. No AI agents have been used in the design of EAGLE or its software architecture.
 
-
-\begin{center}
-	\captionof{table}{AI usage within this thesis}	
+\begin{center}	
 	\label{tab:AI}
-	\begin{adjustbox}{width=\textwidth}	
-		\begin{tabular}{|c|c|c|} \hline		
-			\textbf{Model} & \textbf{Affected chapter} & \textbf{Type of use} \\ \hline\hline
-			Claude Sonnet 5.5 & \makecell{Subchapter \ref{sec:MORABA} (MORABA) and\\Introduction text of chapter \ref{sec:Student_Rocketry} (European Student Rocketry)} & Text generation and optimization \\ \hline
-			Claude Sonnet 5.5 & Every chapter & \makecell{Proofreading and correction of \\grammatical and spelling mistakes} \\ \hline
-			GPT-5.6 Luna & Every chapter & \makecell{Proofreading and correction of \\grammatical and spelling mistakes}  \\ \hline			
-		\end{tabular}
-	\end{adjustbox}
+		\begin{table}[htbp]
+			\caption{AI Usage}		
+			\begin{adjustbox}{width=\textwidth}	
+				\begin{tabular}{|c|c|c|} \hline		
+					\textbf{Model} & \textbf{Affected chapter} & \textbf{Type of use} \\ \hline\hline
+					Claude Sonnet 5.5  \& GPT-5.6 Luna & Chapter "Theoretical Basics" & Text generation and optimization \\ \hline
+					Claude Sonnet 5.5 & Every chapter & \makecell{Proofreading and correction of \\grammatical and spelling mistakes} \\ \hline
+					GPT-5.6 Luna & Every chapter & \makecell{Proofreading and correction of \\grammatical and spelling mistakes}  \\ \hline			
+				\end{tabular}
+			\end{adjustbox}
+	\end{table}
 \end{center}
-
 
 \newpage
 
 \section{Tables}
 
-\subsection{State transition truth tables} \label{adx:State_transitions}
+\subsection{State Transition Truth Tables} \label{adx:State_transitions}
 
-\begin{table}[H]
-	\captionof{table}{EAGLE setup state transitions}	
+\begin{table}[htbp]
+	\caption{EAGLE Setup State Transitions}	
 	\label{tab:setup_state_transitions}
 	\centering
 	\begin{tabular}{|c|l||c|c|c|c|} \hline		
@@ -1233,7 +1281,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 \end{table}
 	
 \begin{sidewaystable}
-	\captionof{table}{EAGLE flight state transitions}	
+	\caption{EAGLE Flight State Transitions}	
 	\label{tab:flight_state_transitions}
 	\centering
 		\begin{tabular}{|c|l||c|c|c|c|c|} \hline
@@ -1256,68 +1304,70 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 \newpage
 
-\subsection{Sensor characteristics}
+\subsection{Sensor Characteristics}
 
 \begin{center}
-	\captionof{table}{Inertial Measurement Unit(IMU) characteristics Nr.1\cite{MPU6500, BMI160}}	
-	\label{tab:sensor_imu1}
-	\begin{adjustbox}{width=\textwidth}		 
-		\begin{tabular}{|r||c|c|c|c|c||c|c|c|c|} \hline		
-			& \multicolumn{5}{c||}{\textbf{BMI160}} & \multicolumn{4}{c|}{\textbf{MPU6500}}\\ \hline
-			
-			\rowcolor{light grey} $Accelerometer Specs$ & \multicolumn{5}{c}{} & \multicolumn{4}{c}{} \\ \hline \hline
-			
-			\textbf{Measurement Range} & 2\,g & 4\,g & 8\,g & \multicolumn{2}{c||}{16\,g}& 2\,g & 4\,g & 8\,g & 16\,g\\ \hline
-			
-			\textbf{Output Resolution} & \multicolumn{5}{c||}{16\,bits} & \multicolumn{4}{c|}{16\,bits}\\ \hline
-			
-			\textbf{Sensitivity} (Typical) & 16384\,$\frac{\text{LSB}}{\text{g}}$ & 8912\,$\frac{\text{LSB}}{\text{g}}$ & 4096\,$\frac{\text{LSB}}{\text{g}}$ & \multicolumn{2}{c||}{2048\,$\frac{\text{LSB}}{\text{g}}$} & 16384\,$\frac{\text{LSB}}{\text{g}}$ & 8192\,$\frac{\text{LSB}}{\text{g}}$ & 4096\,$\frac{\text{LSB}}{\text{g}}$ & 2048\,$\frac{\text{LSB}}{\text{g}}$\\ \hline
-			
-			\multirowcell{2}{\shortstack[r]{\textbf{Sensitivity change}\\ \textbf{due to temperature}}} & \textbf{x} & \multicolumn{2}{c|}{\textbf{y}} & \multicolumn{2}{c||}{\textbf{z}} & \textbf{x} & \multicolumn{2}{c|}{\textbf{y}} & \textbf{z}\\ \cline{2-10}
-			
-			& \multicolumn{5}{c||}{$\pm0.03\,\frac{\%}{\text{°\text{C}}}$} & \multicolumn{4}{c|}{$\pm0.026\,\frac{\%}{\text{°\text{C}}}$}\\ \hline
-			
-			\textbf{0g Offset} & \multicolumn{5}{c||}{$\pm0.04\,\text{g}$} & \multicolumn{4}{c|}{$\pm0.06\,\text{g}$}\\ \hline
-			
-			\textbf{Noise} & \multicolumn{5}{c||}{$\pm1.8\,\text{mg-rms}$} & \multicolumn{4}{c|}{$\pm300\,\frac{\text{\textmu g}}{\sqrt{\textbf{Hz}}}$}\\ \hline
-			\multirowcell{2}{\textbf{Operating Voltage} $V_\text{s}$/$V_\text{DD}$} & \textbf{Min} & \multicolumn{3}{c|}{\textbf{Typical}} & \textbf{Max} & \textbf{Min} & \multicolumn{2}{c|}{\textbf{Typical}} & \textbf{Max}\\ \cline{2-10}
-			
-			& 1.71\,V & \multicolumn{3}{c|}{3.0\,V} & 3.6\,V & 1.71\,V & \multicolumn{2}{c|}{1.8\,V} & 3.45\,V\\ \hline
-			
-			\textbf{Interface Voltage} $V_\textbf{DDIO}$ & 1.2\,V & \multicolumn{3}{c|}{2.4\,V} & 3.6\,V & 1.71\,V & \multicolumn{2}{c|}{1.8\,V} & 3.45\,V\\ \hline
-			
-			\multirowcell{2}{\textbf{Output Data Rate} (ODR)} & \multicolumn{2}{c|}{\textbf{Min}}& \multicolumn{3}{c||}{\textbf{Max}} & \multicolumn{2}{c|}{\textbf{Min}}& \multicolumn{2}{c|}{\textbf{Max}}\\ \cline{2-10}
-			
-			& \multicolumn{2}{c|}{12.5\,Hz} & \multicolumn{3}{c||}{1600\,Hz} & \multicolumn{2}{c|}{4\,Hz} & \multicolumn{2}{c|}{4000\,Hz}\\ \hline
-			
-			\multirowcell{2}{\textbf{Current Consumption}} & \multicolumn{2}{c|}{\textbf{Accelerometer}} & \textbf{Gyroscope} & \textbf{Both}(On) & \textbf{None}(Stby) & \textbf{Accelerometer} & \textbf{Gyroscope} & \textbf{Both}(On) & \textbf{None}(Stby)\\ \cline{2-10}
-			
-			& \multicolumn{2}{c|}{300\,\textmu A} & 900\,\textmu A & 990\,\textmu A & 10\,\textmu A & 0.45\,mA & 3.2\,mA & 3.4\,mA & 1.6\,mA\\ \hline
-			
-			\multirowcell{2}{\textbf{Power Consumption}} & \multicolumn{5}{c||}{\textbf{For Typical $V_\text{DD}=3.0\,$V}} & \multicolumn{4}{c|}{\textbf{For Typical $V_\text{DD}=1.88\,$V}}\\ \cline{2-10}
-			
-			& \multicolumn{2}{c|}{0.90\,mW} & 2.70\,mW & 2.97\,mW & 0.03\,mW & 0.81\,mW & 5.76\,mW & 6.12\,mW & 2.88\,mW\\ \hline
-			
-			\textbf{Temperature Range} & \multicolumn{5}{c||}{-40\,...\,+85\,°C} & \multicolumn{4}{c||}{-40\,...\,+85\,°C}\\ \hline\hline 
-			
-			\rowcolor{light grey} $Gyro Specs$ & \multicolumn{9}{c||}{}\\ \hline\hline
-			
-			\textbf{Measurement Range} & 125\,$\frac{\text{deg}}{\text{s}}$ & 250\,$\frac{\text{deg}}{\text{s}}$ & 500\,$\frac{\text{deg}}{\text{s}}$ & 1000\,$\frac{\text{deg}}{\text{s}}$ & 2000\,$\frac{\text{deg}}{\text{s}}$ & 250\,$\frac{\text{deg}}{\text{s}}$ & 500\,$\frac{\text{deg}}{\text{s}}$ & 1000\,$\frac{\text{deg}}{\text{s}}$ & 2000\,$\frac{\text{deg}}{\text{s}}$\\ \hline
-			
-			\textbf{Sensitivity} & 262.4\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 131.2\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 65.6\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 32.8\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 16.4\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 131\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 65.5\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 32.4\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 16.4\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$\\ \hline
-			
-			\makecell{\textbf{Sensitivity Change}\\\textbf{Due to temperature}} & \multicolumn{5}{c||}{$\pm0.02\,\frac{\%}{°\text{C}}$} & \multicolumn{4}{c|}{$\pm3\,\%$\tablefootnote[1]{maximum absolute offset}} \\ \hline
-			
-			\textbf{Zero-rate Offset} & \multicolumn{5}{c||}{$\pm3\frac{\text{deg}}{\text{s}}$} & \multicolumn{4}{c|}{$\pm5\frac{\text{deg}}{\text{s}}$} \\ \hline
-			
-			\textbf{Noise} & \multicolumn{5}{c||}{$0.07\frac{\text{deg}}{\text{s}}$-rms} & \multicolumn{4}{c|}{$\pm0.01\frac{\text{deg}}{\text{s}}/\sqrt{\text{Hz}}$} \\ \hline
-		\end{tabular}
-	\end{adjustbox}
+	\begin{table}[htpb]
+		\caption{Inertial Measurement Unit(IMU) Characteristics Nr.1\cite{MPU6500, BMI160}}	
+		\label{tab:sensor_imu1}	
+		\begin{adjustbox}{width=\textwidth}		 
+			\begin{tabular}{|r||c|c|c|c|c||c|c|c|c|} \hline		
+				& \multicolumn{5}{c||}{\textbf{BMI160}} & \multicolumn{4}{c|}{\textbf{MPU6500}}\\ \hline
+				
+				\rowcolor{light grey} $Accelerometer Specs$ & \multicolumn{5}{c}{} & \multicolumn{4}{c}{} \\ \hline \hline
+				
+				\textbf{Measurement Range} & 2\,g & 4\,g & 8\,g & \multicolumn{2}{c||}{16\,g}& 2\,g & 4\,g & 8\,g & 16\,g\\ \hline
+				
+				\textbf{Output Resolution} & \multicolumn{5}{c||}{16\,bits} & \multicolumn{4}{c|}{16\,bits}\\ \hline
+				
+				\textbf{Sensitivity} (Typical) & 16384\,$\frac{\text{LSB}}{\text{g}}$ & 8912\,$\frac{\text{LSB}}{\text{g}}$ & 4096\,$\frac{\text{LSB}}{\text{g}}$ & \multicolumn{2}{c||}{2048\,$\frac{\text{LSB}}{\text{g}}$} & 16384\,$\frac{\text{LSB}}{\text{g}}$ & 8192\,$\frac{\text{LSB}}{\text{g}}$ & 4096\,$\frac{\text{LSB}}{\text{g}}$ & 2048\,$\frac{\text{LSB}}{\text{g}}$\\ \hline
+				
+				\multirowcell{2}{\shortstack[r]{\textbf{Sensitivity change}\\ \textbf{due to temperature}}} & \textbf{x} & \multicolumn{2}{c|}{\textbf{y}} & \multicolumn{2}{c||}{\textbf{z}} & \textbf{x} & \multicolumn{2}{c|}{\textbf{y}} & \textbf{z}\\ \cline{2-10}
+				
+				& \multicolumn{5}{c||}{$\pm0.03\,\frac{\%}{\text{°\text{C}}}$} & \multicolumn{4}{c|}{$\pm0.026\,\frac{\%}{\text{°\text{C}}}$}\\ \hline
+				
+				\textbf{0g Offset} & \multicolumn{5}{c||}{$\pm0.04\,\text{g}$} & \multicolumn{4}{c|}{$\pm0.06\,\text{g}$}\\ \hline
+				
+				\textbf{Noise} & \multicolumn{5}{c||}{$\pm1.8\,\text{mg-rms}$} & \multicolumn{4}{c|}{$\pm300\,\frac{\text{\textmu g}}{\sqrt{\textbf{Hz}}}$}\\ \hline
+				\multirowcell{2}{\textbf{Operating Voltage} $V_\text{s}$/$V_\text{DD}$} & \textbf{Min} & \multicolumn{3}{c|}{\textbf{Typical}} & \textbf{Max} & \textbf{Min} & \multicolumn{2}{c|}{\textbf{Typical}} & \textbf{Max}\\ \cline{2-10}
+				
+				& 1.71\,V & \multicolumn{3}{c|}{3.0\,V} & 3.6\,V & 1.71\,V & \multicolumn{2}{c|}{1.8\,V} & 3.45\,V\\ \hline
+				
+				\textbf{Interface Voltage} $V_\textbf{DDIO}$ & 1.2\,V & \multicolumn{3}{c|}{2.4\,V} & 3.6\,V & 1.71\,V & \multicolumn{2}{c|}{1.8\,V} & 3.45\,V\\ \hline
+				
+				\multirowcell{2}{\textbf{Output Data Rate} (ODR)} & \multicolumn{2}{c|}{\textbf{Min}}& \multicolumn{3}{c||}{\textbf{Max}} & \multicolumn{2}{c|}{\textbf{Min}}& \multicolumn{2}{c|}{\textbf{Max}}\\ \cline{2-10}
+				
+				& \multicolumn{2}{c|}{12.5\,Hz} & \multicolumn{3}{c||}{1600\,Hz} & \multicolumn{2}{c|}{4\,Hz} & \multicolumn{2}{c|}{4000\,Hz}\\ \hline
+				
+				\multirowcell{2}{\textbf{Current Consumption}} & \multicolumn{2}{c|}{\textbf{Accelerometer}} & \textbf{Gyroscope} & \textbf{Both}(On) & \textbf{None}(Stby) & \textbf{Accelerometer} & \textbf{Gyroscope} & \textbf{Both}(On) & \textbf{None}(Stby)\\ \cline{2-10}
+				
+				& \multicolumn{2}{c|}{300\,\textmu A} & 900\,\textmu A & 990\,\textmu A & 10\,\textmu A & 0.45\,mA & 3.2\,mA & 3.4\,mA & 1.6\,mA\\ \hline
+				
+				\multirowcell{2}{\textbf{Power Consumption}} & \multicolumn{5}{c||}{\textbf{For Typical $V_\text{DD}=3.0\,$V}} & \multicolumn{4}{c|}{\textbf{For Typical $V_\text{DD}=1.88\,$V}}\\ \cline{2-10}
+				
+				& \multicolumn{2}{c|}{0.90\,mW} & 2.70\,mW & 2.97\,mW & 0.03\,mW & 0.81\,mW & 5.76\,mW & 6.12\,mW & 2.88\,mW\\ \hline
+				
+				\textbf{Temperature Range} & \multicolumn{5}{c||}{-40\,...\,+85\,°C} & \multicolumn{4}{c||}{-40\,...\,+85\,°C}\\ \hline\hline 
+				
+				\rowcolor{light grey} $Gyro Specs$ & \multicolumn{9}{c||}{}\\ \hline\hline
+				
+				\textbf{Measurement Range} & 125\,$\frac{\text{deg}}{\text{s}}$ & 250\,$\frac{\text{deg}}{\text{s}}$ & 500\,$\frac{\text{deg}}{\text{s}}$ & 1000\,$\frac{\text{deg}}{\text{s}}$ & 2000\,$\frac{\text{deg}}{\text{s}}$ & 250\,$\frac{\text{deg}}{\text{s}}$ & 500\,$\frac{\text{deg}}{\text{s}}$ & 1000\,$\frac{\text{deg}}{\text{s}}$ & 2000\,$\frac{\text{deg}}{\text{s}}$\\ \hline
+				
+				\textbf{Sensitivity} & 262.4\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 131.2\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 65.6\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 32.8\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 16.4\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 131\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 65.5\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 32.4\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$ & 16.4\,$\frac{\text{LSB}}{\frac{\text{deg}}{\text{s}}}$\\ \hline
+				
+				\makecell{\textbf{Sensitivity Change}\\\textbf{Due to temperature}} & \multicolumn{5}{c||}{$\pm0.02\,\frac{\%}{°\text{C}}$} & \multicolumn{4}{c|}{$\pm3\,\%$\tablefootnote[1]{maximum absolute offset}} \\ \hline
+				
+				\textbf{Zero-rate Offset} & \multicolumn{5}{c||}{$\pm3\frac{\text{deg}}{\text{s}}$} & \multicolumn{4}{c|}{$\pm5\frac{\text{deg}}{\text{s}}$} \\ \hline
+				
+				\textbf{Noise} & \multicolumn{5}{c||}{$0.07\frac{\text{deg}}{\text{s}}$-rms} & \multicolumn{4}{c|}{$\pm0.01\frac{\text{deg}}{\text{s}}/\sqrt{\text{Hz}}$} \\ \hline
+			\end{tabular}
+		\end{adjustbox}
+	\end{table}
 \end{center}
 
 
 \begin{sidewaystable}
-	\captionof{table}{Inertial Measurement Unit(IMU) characteristics Nr.2\cite{ICM-42688-P, ICM-42686}}	
+	\caption{Inertial Measurement Unit(IMU) Characteristics Nr.2\cite{ICM-42688-P, ICM-42686}}	
 	\label{tab:sensor_imu2}
 	\begin{adjustbox}{width=1.05\textwidth}		 
 		\begin{tabular}{|r||c|c|c|c|c|c|c|c||c|c|c|c|c|c|c|c|c|} \hline		
@@ -1377,7 +1427,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 
 \begin{sidewaystable}
-	\captionof{table}{Accelerometer characteristics\cite{ADXL345, ADXL343, KX134}}	
+	\caption{Accelerometer Characteristics\cite{ADXL345, ADXL343, KX134}}	
 	\label{tab:sensor_acc}
 	\begin{adjustbox}{width=1.05\textwidth}
 		\begin{tabular}{|r||c|c|c|c||c|c|c|c||c|c|c|c|} \hline		
@@ -1425,7 +1475,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 
 \begin{sidewaystable}
-	\captionof{table}{Pressure sensor characteristics\cite{MS5611, MS560702, MPL}}\footnote{psi values are rounded to a precision of one tenth}	
+	\caption{Pressure Sensor Characteristics\cite{MS5611, MS560702, MPL}}\footnote{psi values are rounded to a precision of one tenth}	
 	\label{tab:sensor_pss}
 	\begin{adjustbox}{width=1.05\textwidth}
 		\begin{tabular}{|r||c|c|c||c|c|c||c|c|c||c|c|c|} \hline		
@@ -1482,6 +1532,8 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 		\end{tabular}
 	\end{adjustbox}
 \end{sidewaystable}
+
+\newpage
 
 \section{Calculations}
 \subsection{Barometric Formula}
