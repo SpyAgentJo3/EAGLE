@@ -340,8 +340,8 @@ In IC applications, Schmitt-trigger inputs are particularly useful for signal co
 
 Although inverting Schmitt triggers improve noise immunity and switching reliability, their threshold voltages and hysteresis characteristics depend on the selected device. Therefore, the manufacturer's datasheet should be consulted when selecting component values or determining timing behavior. Schmitt triggers do not eliminate all noise; disturbances large enough to cross the relevant switching threshold can still change the output state.
 
-\subsection{Trace Thickness}
-The width of a PCB trace follows from the current it must carry, the permissible temperature rise, and the copper thickness of the layer. The copper thickness t is fixed by the copper weight of the board. One ounce per square foot corresponds to about 35 µm (1.37 mil) [1]. The cross-sectional area $A = w\cdot t$ of a trace limits both its DC resistance and the heat it can dissipate.\\
+\subsection{Trace Thickness} \label{chap:Trace}
+The width of a PCB trace follows from the current it must carry, the permissible temperature rise, and the copper thickness of the layer. The copper thickness t is fixed by the copper weight of the board. One ounce per square foot corresponds to about 35 µm (1.37 mil) [1]. The cross-sectional area $A = w\cdot 1.378 t$ of a trace limits both its DC resistance and the heat it can dissipate.\\
 The relationship between current and cross-section is described empirically by IPC-2221 \cite{IPC2221}:
 
 \begin{align*}
@@ -357,7 +357,7 @@ Here $I$ is the maximum current in $A$, $\Delta T$ is the permissible temperatur
 Dividing by the copper thickness t gives the required trace width:
 
 \begin{align}
-	w &= \frac{A}{t} = \frac{1}{t}\left(\frac{I}{k\Delta T^{0.44}}\right)^{\frac{1}{0.725}} \label{eqn:trace_width}
+	w &= \frac{A}{1.378 t} = \frac{1}{1.378 t}\left(\frac{I}{k\Delta T^{0.44}}\right)^{\frac{1}{0.725}} \label{eqn:trace_width}
 \end{align}
 
 With t in mil, the width w is also obtained in mil. For t in mm, the width in mm follows from
@@ -374,19 +374,19 @@ The resulting width should be checked against the voltage drop $\Delta U = I \cd
 
 where $\rho_\text{Cu} \approx 1.68\cdot 10^{-8}\,\Omega\cdot$m and $\alpha \approx 0.0039\,\text{K}^{-1}$ \cite{PCBHandbook}. For long traces or low supply voltages, this condition may require a larger width than the thermal limit.
 
-\subsection{Via Diameter Sizing}
+\subsection{Via Diameter Sizing} \label{chap:Via}
 The required via diameter follows from the same IPC-2221 relation as the trace width \cite{IPC2221}. First, the cross-sectional area $A_\text{req}$ that the current $I$ needs at the permissible temperature rise $\Delta T$ is calculated, using the conservative constant $k = 0.024$ for internal layers:
 
 \begin{align}
 	A_\text{req} &= \left( \frac{I}{k\,\Delta T^{0.44}} \right)^{\frac{1}{0.725}}
-	\label{eq:via_area_req}
+	\label{eqn:via_area_req}
 \end{align}
 
 Only the plated barrel carries current, so its cross-sectional area is $A_\text{via} = \pi\,t_\text{p}\,(d + t_\text{p})$, where $t_\text{p}$ is the plating thickness and $d$ the finished hole diameter. Setting $n \cdot A_\text{via} = A_\text{req}$ and solving for $d$ gives the required diameter:
 
 \begin{align}
 	d &= \frac{A_\text{req}}{n\,\pi\,t_\text{p}} - t_\text{p}
-	\label{eq:via_diameter}
+	\label{eqn:via_diameter}
 \end{align}
 
 If $A_\text{req}$ is given in mil$^2$, it is first converted using $1\,\text{mil}^2 = 6.4516\cdot 10^{-4}\,\text{mm}^2$. The plating thickness $t_\text{p}$ is a manufacturer parameter, typically about 20\,-\,25\,\textmu m, and $n$ is the chosen number of parallel vias.\\
@@ -1067,8 +1067,16 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 This chapter takes the information from the components datasheets and chapter \ref{chap:PreliminaryDesign} and applies it to EAGLE's schematics. Additionally, the PCB layout will be discussed in detail, highlighting important decisions regarding component placement, trace size, etc..
 
 \section{PCB Design Choices}
-\subsection{Layers}
+This chapter highlights important setup and design decisions in regards to the PCB such as the amount of copper layers and zones, which affect the overall routing of the PCB later on.
+
+\subsection{Trace Routing}
+EAGLE has over 40 different components which all need to fit on a circular PCB with a diameter of 16\,mm. Additionally, each component has at least two connections that need to be connected. With the limited space and amount of components, tracing all the connections on just two layers becomes challenging without adding multiple vias on the same line, which could affect signal integrity, since each via adds a certain impedance. Therefore, it was decided to add 4 layers, with each layer serving a seperate purpose.\\
+The forward facing layer includes high priority connections such as communication buses, which are essential and more sensitive to impedance changes, because of their higher signal frequencies. It also includes the main power supply of 3.3\,V. These were routed first without compromise for other traces so that the most important traces match the necessary requirement. This is done, because a majority of the components is mounted on the forward facing layer.\\
+The backward facing layer includes remaining power lines, which could not be included on the forward layer. The power supply traces are carrying a majority of the currents and benefit from direct to contact to air such that they can discipate the heat better.\\
+Any remaining non-power or primary communication traces, which do not fit on the outside layers are routed to the two middle layers if necessary. This includes, but is not limited to GPIO connections to the ESP32, backup or unused communication buses (such as SPI) or routing to the unused pins of the pin connectors.
+
 \subsection{Copper Zones}
+Most components have at least one connection to GND. To avoid having to trace all of the GND lines, it was decided to create copper zones on the forward and backward facing layer so that the peripherals can connect straight to the copper zone. Additionally, the holes reserved for conducting spacers are connected to said GND zones so that all PCBs share a common GND as soon as they are connected to each other. Generally, choosing copper zones for GND connections minimizes the amount of necessary traces and simplifies the connection to GND.
 
 \section{ESP32-S3}
 The ESP32 is a versatile microcontroller, which requires certain specific inputs in order to e.g. flash program code onto its memory. ESPRESSIF, the company behind the ESP32, provides a very thorough overview about how to connect the ESP32 with peripherals such as the power supply or a serial programmer in the data sheet\cite[p.~41, fig.~9--1]{ESP32} (also found in appendix \ref{ds:ESP32}). The full circuit according to the data sheet and additional needs can be found in the figure \ref{fig:ESP32} below:
@@ -1200,10 +1208,27 @@ $V_\text{DO} = 3.3\,$V, $V_\text{D} = 0.26\,$V, $I_\text{Test} < 0.1\,$A, $R_\te
 Since the electrical igniter demands a test current of less than 0.1\,A, the calculation is no longer and equation, but an inequation, meaning that $R_\text{Test}$ can be any value above 28.75\,$\Omega$. However, its reasonable to use a resistance that is slightly higher than 28.75\,$\Omega$ e.g. 35\,$\Omega$. This ensures a certain margin to the maximum test current, which will account for factory variance. It is also important to note that it needs to limit the current draw from the digital output pin, since it can only supply a small limited amount of current. Overstepping that limit could potentially harm the pin or cause a small power-off of the microcontroller. The voltage between $R_\text{Py}$ and $R_\text{Test}$ can then be measured using GPIO1 of the ESP32 to determine continuity.
 
 \subsection{Trace and Via Dimensioning}
-Different currents require different trace thicknesses, because of the heat that higher current creates. By widening the copper trace, heat can more easily be exchanged, through which is protects the trace from overheating and potentially burning out. The thickness can be calculated based on equation \ref{eqn:trace_width}. Since the 
+As discussed in chapters \ref{chap:Trace} and \ref{chap:Via}, the size of traces and vias depends on the amount of current and required temperature rise. The trace width was calculated based on equation \ref{eqn:trace_width} using standard or commonly used values for trace thickness and a temperature rise of 10\,°C. Furthermore, all pyrotechnic traces are exposed to air and none are routed in the inner to layers for heat discipation reasons. Therefore $k$ can be assumed to be 0.048. Parameters such as the thickness are defined as an IPC-2221 standard, however, they can vary based on manufacturing capabilities and quality. Since EAGLE's pyro channel are not meant to be permanently switched on, it reasonable to estimate the size, even if it may or may not briefly exceed the intended current.
+
+\begin{align*}
+	w &= \frac{1}{1.378 t}\left(\frac{I}{k\Delta T^{0.44}}\right)^{\frac{1}{0.725}}\\
+	&= \frac{1}{1.378\cdot 1\,\frac{\text{oz}}{\text{ft}^2}}\left(\frac{2\,\text{A}}{0.048\cdot 10\,\text{°C}^{0.44}}\right)^{\frac{1}{0.725}}\\
+	 w &= 0.78\,\text{mm}
+\end{align*}
+
+Since EAGLE's high power resistors are mounted on the back of the PCB for space restrictions, some of the traces have to jump between the forward and backward layer. For a reliable connection without running the risk of burning the trace or via, it needs to be properly sized according to equation \ref{eqn:via_diameter} using the same parameters as before and assuming that only one via ($n = 1$) is used:
+
+\begin{align*}
+	d &= \frac{1}{n\pi t_\text{p}}\left(\frac{I}{k\Delta T^{0.44}}\right)^{\frac{1}{0.725}} - t_\text{p}\\
+	&= \frac{1}{\pi 0.9843\,\text{mil}}\left(\frac{2\,\text{A}}{0.048\cdot 10\,\text{°C}^{0.44}}\right)^{\frac{1}{0.725}} - 0.9843\,\text{mil}
+	d &= 12.73\,\text{mil} = 0.323\,\text{mm}
+\end{align*}
+
+As shown above, the trace width for a 2\,A line needs to be 0.78\,mm on external layer with a through hole via diameter of 0.323\,mm. As a reference, the PCB and schematic editor KiCAD selects a 0.3\,mm default hole size for vias. Therefore, there is not necessarily a need to adjust the size from the standard, since the 2\,A are only for short durations.
 
 \subsection{Placement}
-Since the connectors to external devices require a large amount of space and need easy access even if EAGLE is mounted in the stack, it is place in the "top" third of the PCB (both the pyro channel connector and PWM connector). The pyro channel connector itself is a 10 pin connector with push terminals. This means that once no force is applied to the terminal, the cable gets squished by the conducting contacts of the connector. Each pyro channel has one positive and one negative connector, which connect to either side of the igniter. Additionally, two pins are used for GND and the ignition voltage $V_\text{Py}$.
+Since the connectors to external devices require a large amount of space and need easy access even if EAGLE is mounted in the stack, it is place in the "top" third of the PCB (both the pyro channel connector and PWM connector). The pyro channel connector itself is a 10 pin connector with push terminals. This means that once no force is applied to the terminal, the cable gets squished by the conducting contacts of the connector. Each pyro channel has one positive and one negative connector, which connect to either side of the igniter. Additionally, two pins are used for GND and the ignition voltage $V_\text{Py}$.\\
+Since EAGLE expects to reach a peak power of 24\,W, it was decided to add high power SMD resistors, which take up much more space than a regular SMD resistor. Therefore, they are placed on the back of the PCB.
 
 \newpage
 
@@ -1220,11 +1245,12 @@ Since the connectors to external devices require a large amount of space and nee
 
 - Layers should have been reversed (GND in middle, signal outside)\\
 - Isolated GND plane islands are bad\\
+- Big GND layer causes different GNDs\\
 - Diode for reverse voltage protection of TTL when main supply is connected\\
 - Different transistors than ESPRESSIF for USB interface\\
 - Long parallel communication lines\\
 - Grounding and short return paths not considered\\
-
+- Length matching\\
 OPEN:\\
 - Deployment confirmation\\
 - Hardware testing
