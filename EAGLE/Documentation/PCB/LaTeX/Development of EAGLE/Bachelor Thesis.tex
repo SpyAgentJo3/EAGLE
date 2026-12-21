@@ -894,7 +894,7 @@ The integrated temperature sensor only has a resolution of 12 bits and measures 
 \subsection{HSCMAND015PASA5}
 The HSCMAND015PASA5 is a temperature sensor by the company Honeywell, which was considered for EAGLE. However, it will only be briefly mentioned as its publicly available documentation did not provide all of the required data to make an educated decision. Therefore, it is mentioned for completeness, but not further discussed. An overview of the obtained information can be found in the table \ref{tab:sensor_pss} in the appendix.
 
-\section{Pyrotechnic Channels}
+\section{Pyrotechnic Channels}\label{chap:pyro_design}
 The pyrotechnic channels are the most crucial system of EAGLE. It is the analog circuit that turns a digital output of the micrcontroller into a signal strong enough to ignite the pyrotechnic charges of the recovery system. It is also used to detect if a pyro igniter has been installed or not by detecting continuity of the pyro channel. This chapter highlights the though and design process behind the pyro channels.
 
 \subsection{Expected Behaviour}
@@ -907,7 +907,7 @@ An electric pyrotechnic igniter, which uses current and/or voltage to ignite a s
 A continuity measurement can be achieved through multiple ways. One way would be to send a sensing signal, a low voltage signal, which is low enough to not ignite a pyrotechnic charge. Using the internal resistance of the igniter, the sensing voltage can be chosen in such a way that the ignition current remains below the ignition threshold. Without the initiator connected, the circuit is discontinued and no current would reach the minus port of the pyro channel. If the igniter is connected, the current will flow through the initiator without igniting it, reaching the minus port of the connector where a sensing element can be placed. The sensing element can either be a current sensor, such as a shunt resistor or the resulting voltage at the sensing pin can be measured using the ADC of a microcontroller's analog input.
 
 \subsection{Firing Process}
-In order to ignite the charge, a pin on the microcontroller should only need to go HIGH, which would lead to the pyro voltage $V_\text{py}$ of 12\,V to reach the igniter and then setting light to the charge. One way to do this, would be to use a MOSFET as a voltage driven switch, which lets the pyro voltage $V_\text{py}$ pass through to the igniters by applying a HIGH signal from the digital output to the gate of the MOSFET (MOSFET\,1 in fig.: \ref{fig:pyro_channel_drawign}). Resistors can then be used to limit the current to an acceptable level, which the power supply can safely and stably supply. In EAGLE's case, the HIGH level used by the ESP32 is 3.3\,V and the maximum current $I_\text{py} = 2\,$A.
+In order to ignite the charge, a pin on the microcontroller should only need to go HIGH, which would lead to the pyro voltage $V_\text{py}$ of 12\,V to reach the igniter and then setting light to the charge. One way to do this, would be to use a MOSFET as a voltage driven switch, which lets the pyro voltage $V_\text{py}$ pass through to the igniters by applying a HIGH signal from the digital output to the gate of the MOSFET (MOSFET\,1 in fig.: \ref{fig:pyro_channel_drawing}). Resistors can then be used to limit the current to an acceptable level, which the power supply can safely and stably supply. In EAGLE's case, the HIGH level used by the ESP32 is 3.3\,V and the maximum current $I_\text{py} = 2\,$A.
 
 \subsection{Continuity and Firing with Single Pin} \label{chap:Continuity}
 To do both continuity and firing with the same digital output, it is necessary that the two behaviours are swapped using only the digital output's logic level. By using a Zener diode, the firing pin, which is essentially a short to ground, can be blocked off for the sensing voltage by using the break down voltage of the diode. The breakdown voltage then needs to be higher than the voltage that is supplied by the digital output.\\
@@ -1230,11 +1230,19 @@ As shown above, the trace width for a 2\,A line needs to be 0.78\,mm on external
 Since the connectors to external devices require a large amount of space and need easy access even if EAGLE is mounted in the stack, it is place in the "top" third of the PCB (both the pyro channel connector and PWM connector). The pyro channel connector itself is a 10 pin connector with push terminals. This means that once no force is applied to the terminal, the cable gets squished by the conducting contacts of the connector. Each pyro channel has one positive and one negative connector, which connect to either side of the igniter. Additionally, two pins are used for GND and the ignition voltage $V_\text{Py}$.\\
 Since EAGLE expects to reach a peak power of 24\,W, it was decided to add high power SMD resistors, which take up much more space than a regular SMD resistor. Therefore, they are placed on the back of the PCB.
 
+\subsection{Simulation}
+To evaluate the performance of the pyro channels, a simulation is set up according to the specifications calculated and discussed in chapter \ref{chap:pyro_design}. More precisely, the simulation is meant to verify that the correct currents and voltages are sent to the pyro igniter according to the before mentioned specifications. Furthermore, it is only aimed to confirm steady-state performance and is not meant to simulate transient behaviours. This was done to minimize the scope of this project, because some of the chosen devices did not have a supported LTSpice model. This would have required an accurate reproduction of said components' behaviours in order to better understand e.g. transient behaviour.\\
+To simulate the steady-state behaviour, the simulation was set up to represent the equivalent circuit diagrams shown in figures \ref{fig:pyro_channel_firing_path} and \ref{fig:pyro_channel_continuity_path}. The MOSFETs which are seeing a gate-source-voltage $V_\text{GS}$ of 0\,V or diodes which are below their breakdown voltages are assumed to be ideal diodes with no leak currents. This can be assumed, because the current leaking through the diodes are either insignificant in comparison to the total current of the circuit or because, in case of continuity testing, further reduces the testing current, which improves margins to the recommended testing current. Additionally, the Shottky diodes are replaced by shottky diodes supported by LTSpice with similar dynamic resistances. Looking at the firing path, the measurement of interest is the firing current $I_\text{Py}$, whereas the voltage is also of interest on the continuity path, because it is the measurement which can be read by the microcontrollers analogue input pin. The point at which the continuity voltage is measured is located between the resistor $R_\text{Test}$ (shown in figure \ref{fig:pyro_channel_continuity_path}) and the equivalent resistor of the MOSFET ($R_\text{DS(ON)}$ in figure \ref{fig:pyro_channel_continuity_path}). This is done to protect the microcontrollers pin to ever see the 12\,V coming from $V_\text{Py}$ whilst also creating a voltage difference to GND such that there is a measurable voltage.\\
+The program chosen for this simulation is "LTSpice" an analogue electronics simulation tool made by "Analog Devices Ltd.". It enables to simulations of basic and more advanced analogue circuits using commonly used component types. Whilst it did not support all components used in the pyro channels (specifically the MOSFETs), it does support a wide range of components, which are of similar properties as the selected components. Additionally, it is a program that was previously known. These factors contributed to the selection of LTSpice as the simulation tool for the evaluation of the circuit performance.
+
+
 \newpage
 
 \chapter{Result and Discussion}
 
 \section{EAGLE - Printed Circuit Board}
+
+\section{Pyrotechnic Channels}
 
 \section{Discussion}
 - CONCERN: Transients between swithcing of DO and schmitt triggering allowing flow through MOSFET 2\\
@@ -1253,10 +1261,13 @@ Since EAGLE expects to reach a peak power of 24\,W, it was decided to add high p
 - Length matching\\
 OPEN:\\
 - Deployment confirmation\\
-- Hardware testing
+- Hardware testing\\
+- More pins for continuity measurement reasonable, but since all 4 channels are always used anyway, its not needed (in this case)
 
 \section{Outlook}
-
+- Transient simulations\\
+- Hardware production\\
+- Hardware testing
 \newpage
 \printbibliography %Prints bibliography
 
