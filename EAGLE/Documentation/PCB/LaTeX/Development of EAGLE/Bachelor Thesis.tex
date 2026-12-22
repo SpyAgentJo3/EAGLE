@@ -1201,8 +1201,8 @@ Using the requirements set in chapter \ref{chap:PreliminaryDesign} and values fr
 $V_\text{DO} = 3.3\,$V, $V_\text{D} = 0.26\,$V, $I_\text{Test} < 0.1\,$A, $R_\text{Py} = 1.6\,\Omega$ and $R_\text{DS(ON)} = 0.049\,\Omega$
 
 \begin{align*}
-	R_\text{Test} &< \frac{3.3\,\text{V} - 0.26\,\text{V}}{0.1\,\text{A}} - 1.6\,\Omega - 0.049\,\Omega \\
-	R_\text{Test} &< 28.75\,\Omega
+	R_\text{Test} &> \frac{3.3\,\text{V} - 0.26\,\text{V}}{0.1\,\text{A}} - 1.6\,\Omega - 0.049\,\Omega \\
+	R_\text{Test} &> 28.75\,\Omega
 \end{align*}
 
 Since the electrical igniter demands a test current of less than 0.1\,A, the calculation is no longer and equation, but an inequation, meaning that $R_\text{Test}$ can be any value above 28.75\,$\Omega$. However, its reasonable to use a resistance that is slightly higher than 28.75\,$\Omega$ e.g. 35\,$\Omega$. This ensures a certain margin to the maximum test current, which will account for factory variance. It is also important to note that it needs to limit the current draw from the digital output pin, since it can only supply a small limited amount of current. Overstepping that limit could potentially harm the pin or cause a small power-off of the microcontroller. The voltage between $R_\text{Py}$ and $R_\text{Test}$ can then be measured using GPIO1 of the ESP32 to determine continuity.
@@ -1230,26 +1230,63 @@ As shown above, the trace width for a 2\,A line needs to be 0.78\,mm on external
 Since the connectors to external devices require a large amount of space and need easy access even if EAGLE is mounted in the stack, it is place in the "top" third of the PCB (both the pyro channel connector and PWM connector). The pyro channel connector itself is a 10 pin connector with push terminals. This means that once no force is applied to the terminal, the cable gets squished by the conducting contacts of the connector. Each pyro channel has one positive and one negative connector, which connect to either side of the igniter. Additionally, two pins are used for GND and the ignition voltage $V_\text{Py}$.\\
 Since EAGLE expects to reach a peak power of 24\,W, it was decided to add high power SMD resistors, which take up much more space than a regular SMD resistor. Therefore, they are placed on the back of the PCB.
 
-\subsection{Simulation}
+\subsection{Simulation}\label{chap:Simulation}
 To evaluate the performance of the pyro channels, a simulation is set up according to the specifications calculated and discussed in chapter \ref{chap:pyro_design}. More precisely, the simulation is meant to verify that the correct currents and voltages are sent to the pyro igniter according to the before mentioned specifications. Furthermore, it is only aimed to confirm steady-state performance and is not meant to simulate transient behaviours. This was done to minimize the scope of this project, because some of the chosen devices did not have a supported LTSpice model. This would have required an accurate reproduction of said components' behaviours in order to better understand e.g. transient behaviour.\\
-To simulate the steady-state behaviour, the simulation was set up to represent the equivalent circuit diagrams shown in figures \ref{fig:pyro_channel_firing_path} and \ref{fig:pyro_channel_continuity_path}. The MOSFETs which are seeing a gate-source-voltage $V_\text{GS}$ of 0\,V or diodes which are below their breakdown voltages are assumed to be ideal diodes with no leak currents. This can be assumed, because the current leaking through the diodes are either insignificant in comparison to the total current of the circuit or because, in case of continuity testing, further reduces the testing current, which improves margins to the recommended testing current. Additionally, the Shottky diodes are replaced by shottky diodes supported by LTSpice with similar dynamic resistances. Looking at the firing path, the measurement of interest is the firing current $I_\text{Py}$, whereas the voltage is also of interest on the continuity path, because it is the measurement which can be read by the microcontrollers analogue input pin. The point at which the continuity voltage is measured is located between the resistor $R_\text{Test}$ (shown in figure \ref{fig:pyro_channel_continuity_path}) and the equivalent resistor of the MOSFET ($R_\text{DS(ON)}$ in figure \ref{fig:pyro_channel_continuity_path}). This is done to protect the microcontrollers pin to ever see the 12\,V coming from $V_\text{Py}$ whilst also creating a voltage difference to GND such that there is a measurable voltage.\\
+To simulate the steady-state behaviour, the simulation was set up to represent the equivalent circuit diagrams shown in figures \ref{fig:pyro_channel_firing_path} and \ref{fig:pyro_channel_continuity_path}. The MOSFETs which are seeing a gate-source-voltage $V_\text{GS}$ of 0\,V or diodes which are below their breakdown voltages are assumed to be ideal diodes with no leak currents. This can be assumed, because the current leaking through the diodes are either insignificant in comparison to the total current of the circuit or because, in case of continuity testing, further reduces the testing current, which improves margins to the recommended testing current. Additionally, the Shottky diodes are replaced by shottky diodes supported by LTSpice with similar dynamic resistances. Looking at the firing path, the measurement of interest is the firing current $I_\text{Py}$, whereas the voltage is also of interest on the continuity path, because it is the measurement which can be read by the microcontrollers analogue input pin. The point at which the continuity voltage is measured is located between the resistor $R_\text{Test}$ (shown in figure \ref{fig:pyro_channel_continuity_path}), which was chosen to be 35\,$\Omega$ for this simulation and the equivalent resistor of the MOSFET ($R_\text{DS(ON)}$ in figure \ref{fig:pyro_channel_continuity_path}). This is done to protect the microcontrollers pin to ever see the 12\,V coming from $V_\text{Py}$ whilst also creating a voltage difference to GND such that there is a measurable voltage.\\
 The program chosen for this simulation is "LTSpice" an analogue electronics simulation tool made by "Analog Devices Ltd.". It enables to simulations of basic and more advanced analogue circuits using commonly used component types. Whilst it did not support all components used in the pyro channels (specifically the MOSFETs), it does support a wide range of components, which are of similar properties as the selected components. Additionally, it is a program that was previously known. These factors contributed to the selection of LTSpice as the simulation tool for the evaluation of the circuit performance.
 
 
 \newpage
 
 \chapter{Result and Discussion}
+This chapter sums up the results i.e. the finished PCB layout and simulation results as well as highlight some of the issues and concerns encountered during the design process. Furthermore, it gives an outlook on further steps to be taken in order to get EAGLE to production and eventually flight ready.
 
 \section{EAGLE - Printed Circuit Board}
 
 \section{Pyrotechnic Channels}
+By simulating the continuity path i.e. the path used to detect a connected pyrotechnic igniter, the following plots for both the test current $I_\text{Test}$ and the detection voltage $V_\text{Test}$ (called V(n008) in the simulation) can be simulated:
 
-\section{Discussion}
-- CONCERN: Transients between swithcing of DO and schmitt triggering allowing flow through MOSFET 2\\
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Continuity plots.png}
+	\caption{Voltage and Current Plot of Continuity Path}
+	\label{fig:Simulation_Continuity}
+\end{figure}
 
-- Simulation shows, continuity can be measures using digital signals\\
-- Continuity can not be differentiated between channels\\
-- Pyro current can easily be adjusted by changing just the limiting resistor\\
+Noticeably, the measurement voltage V(n008) in figure \ref{fig:Simulation_Continuity} is simulated to be $\approx$2.77\,V, which according to the ESP32 S3 specification can be detected using a digital measurement rather than an analogue value. The digital threshold is defined by the IO supply voltage $V_\text{DDIO}$, which as most power supplies on EAGLE is 3.3\,V. The HIGH-threshold is defined as $0.75\cdot V_\text{DDIO}$, which in this case is 2.48\,V. Therefore, the continuity could be detected using digital pins with a margin of 11.6\,\%. Additionally, the current through the igniter (and the rest of the continuity path) is $\approx$79\,mA, which is 21\,mA less than the defined maximum test current. This gives a margin of 21\,\%.\\
+As discussed before, only the ignition current is of value in regards to the ignition circuit, because the igniter works by heating up a pyrotechnic charge using high currents of more than 1\,A. By using the before mentioned setup and calculations, the following plot ignition current $I_\text{Py}$ results from the simulation:
+ 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Firing plot.png}
+	\caption{Current Plot of Firing Path}
+	\label{fig:Simulation_Firing}
+\end{figure}
+
+Figure \ref{fig:Simulation_Firing} shows an ignition current of $\approx$2\,A, which is the defined value from chapter \ref{chap:pyro_design}.
+
+\section{Positives}
+
+\subsection{Pyrotechnic Channels}
+Both the error margins as well as the possibility to use digital pins to detect continuity, makes the continuity detection of the pyro channels much more robust than initially expected, since digital values are already boolean values, which can be used in the software without any translation or conversion. Whilst the limiting resistor $R_\text{Test}$ can be arbitrarily chosen according to the calculation of chapter \ref{chap:pyro_design} (as long as it remains larger than the calculated minimum resistance), it should not be lower than 35\,$\Omega$. The reason for this, is that this specific setting provides decent margins, which would only get better when using higher resistance. The higher the resistance, the lower is the current and therefore voltage drop across $R_\text{Test}$. It is therefore reasonable to assume a more commonly used resistance value such as 100\,$\Omega$.\\
+On top of the simulated performance of the continuity detection, the firing simulation also shows an ignition current close to the required 2\,A further proving the design. Additionally, should the supply voltage $V_\text{Py}$ change, the only value that would need to be adjusted is $R_\text{Lim}$ to account for the new voltage level\footnote{Only true if $V_\text{Py}$ stays above the breakdown voltage of the zener diode.}.
+
+\subsection{EuRoC Design Rules}
+EAGLE not only matches all of the necessary requirements for EuRoC, but also exceed them in some cases. As mentioned before, EAGLE features an additional MOSFET, which switches the supply current $V_\text{Py}$. The arming signal i.e. the gate-source-voltage for said MOSFET can only be sent by the telemetry module, which receives a manual ground command by one of the operators. This creates the required two actions for firing by first requiring a physical arming signal to be sent by the telemetry module and then also requiring a firing signal from EAGLE's microcontroller. Furthermore, the ignition system for both rocket motor and the parachute deployment are fully electrical as required by EuRoC.\\
+EAGLE also features the minimal required four pyro channels for redundancy purposes. this allows for fully redundant pyro channels per action (i.e. motor ignition or parachute deployment). Using the five on board sensors will also provide an accurate state and altitude estimation, which will allow for deployment close or around apogee as mentioned in the EuRoC rulebook.\\
+Lastly, EAGLE provides a total of six PWM channels, which means that the air brake system can be up to six times redundant. Similarly, to the parachute deployment, the sensors will be able to provide an accurate estimation of the vehicle state and therefore allow the required software implementation of a dormant phase for the air brakes.
+
+\section{Concerns}
+
+\subsection{Pyrotechnic Channels}
+A major concern about the pyrotechnic channels is the transient behaviour of both the schmitt-trigger as well as the MOSFET switching. Whilst both a generally known for fast switching, it is possible that there is undesirable behaviour in the switching of the signals. This might be apparent by a MOSFET still allowing some slight current to flow, when it is not supposed to. Additionally, a minor concern is posed by the complexity of the system. Each pyro channel requires nine components, which cause major space restrictions on a small PCB like EAGLE.\\ 
+On top of that, there is currently only one pin allocated for the confirmation of continuity for all four channels. Since the continuity detection works when the output pin is set to LOW, which is the default state of the channel, there is no way of cycling through each channel. This causes interference of the detection voltages of each channel, meaning that the overall voltage will result in a different outcome than for an individual channel. The latter would poses a major problem and needs to result in a design revision.\\
+
+- CONCERN: Transients between swithcing of DO and schmitt triggering allowing flow through MOSFET 2 -> Done\\
+
+- Simulation shows, continuity can be measures using digital signals -> Done\\
+- Continuity can not be differentiated between channels -> Done\\
+- Pyro current can easily be adjusted by changing just the limiting resistor -> Done\\
 
 - Layers should have been reversed (GND in middle, signal outside)\\
 - Isolated GND plane islands are bad\\
@@ -1259,15 +1296,18 @@ The program chosen for this simulation is "LTSpice" an analogue electronics simu
 - Long parallel communication lines\\
 - Grounding and short return paths not considered\\
 - Length matching\\
-OPEN:\\
-- Deployment confirmation\\
-- Hardware testing\\
-- More pins for continuity measurement reasonable, but since all 4 channels are always used anyway, its not needed (in this case)
+
+\section{Learnings}
+
 
 \section{Outlook}
 - Transient simulations\\
 - Hardware production\\
-- Hardware testing
+- Hardware testing\\
+OPEN:\\
+- Deployment confirmation\\
+- Hardware testing\\
+- More pins for continuity measurement reasonable, but since all 4 channels are always used anyway, its not needed (in this case)
 \newpage
 \printbibliography %Prints bibliography
 
