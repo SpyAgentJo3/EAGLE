@@ -22,6 +22,7 @@ listof        = notnumbered]{scrreprt}
 \pagestyle{scrheadings}
 \clearpairofpagestyles
 \ohead{\headmark}          % Kapitelname außen [0.7.5]
+\ofoot*{\pagemark}
 \KOMAoptions{headsepline=0.5pt}
 \sisetup{per-mode=fraction}
 \usepackage{graphicx}                               %Bilder einfügen
@@ -998,72 +999,6 @@ Other peripherals such as the MCP23017T and the USB-Chip consume 1\,mA and 13.7\
 With the worst-case current consumption of EAGLE's components therefore totals to 59.268\,mA. With a saftey factor of 50\,\% it comes up to 88.9\,mA.
 \newpage
 
-\chapter{Software Implementation}
-This chapter describes the discrete implementation of the software architecture using pseudo-code snippets. It is meant to highlight the challenges and design decisions made during the development of the software.
-
-\section{Internal Data Processing}
-EAGLE collects a lot of data, which it has to process every single loop cycle. For example, all altitude readings are derived from other physical units such as the barometric pressure and acceleration. However, the conversion from these values to useful data that can be processed an used by controllers and other parts of the software, it has to go through a series of conversion steps. These steps will be highlighted in this subchapter.
-
-\subsection{Integration of IMU data}
-
-
-
-\section{State machine}
-The implementation of the state machine is done by using an enumeration, a list of string values that are assigned to numbers, for abstracting the states, which in turn makes the code more readable. In the main loop, a switch-case statement, essentially a large number of if-else-statements, is executed in every iteration (as shown in code example \ref{code:state_machine}). The main loop only starts executing logic, once the setup process is complete, liftoff was detected and the state has been changed to "boost". The switch-case statement checks which state is currently active and only executes that specific state's logic.
-
-\begin{lstlisting}[caption={States enumeration}, label={code:enum}]
-	enum States {
-		pad_idle = 0,
-		initialized = 1,
-		armed = 2,
-		boost = 3,
-		coast = 4,
-		apogee = 5,
-		main_deploy = 6,
-		landed = 8
-	};
-\end{lstlisting}
-
-\begin{lstlisting}[caption={Flight state machine}, label={code:state_machine}]
-	while(state != landed){
-		getSensorData(); //retrievs sensor data
-		switch(state) {
-			case boost:
-			//execute burnout monitoring
-			break;
-			case coast:
-			//execute airbrake and staging logic
-			break;
-			case apogee:
-			//execute drogue deployment logic
-			break;
-			case main_deploy:
-			//execute main deployment logic
-			break;
-			case landed:
-			//execute post-touchdown/inerting logic
-			break;
-			default:
-			//do nothing until a known state is set by the setup state 
-			//machine
-		}
-	}
-\end{lstlisting}
-
-In each state, outputs are set and the state transition triggers are evaluated. If a transition trigger is detected, the global state variable "state" (can be changed and accessed by all functions) is changed and the respective case is executed. A check for a state transition trigger can look like the following:
-
-\begin{lstlisting}[caption={State transition logic}, label={code:state_transition}]
-	switch(state) {
-		case boost:
-		//boost state logic
-		if(burnout detected)
-		state = burnout;
-		break;
-	\end{lstlisting}
-	
-	Because of the break statement, the switch-case statement finishes for this iteration and will assume the burnout state in the next iteration.\\
-	In order to be able to process data within each case, sensor data has to be retrieved. This is done, before calling the switch-case statement, because every state needs the sensor data and it therefore makes the code more readable. In this sensor reading function, all 5 sensors are called and read. Afterwards, the data gotten from these sensors is processed using common data filters to narrow down the error in data calculations. On top of that, multiple sources of the same data will be calculated into one single data point, so that the case only has to call the processed data and does not have to do any advanced arithmetics.
-
 \chapter{PCB Design - ASCENT II}\label{chap:PCB_Design}
 This chapter takes the information from the components datasheets and chapter \ref{chap:PreliminaryDesign} and applies it to EAGLE's schematics. Additionally, the PCB layout will be discussed in detail, highlighting important decisions regarding component placement, trace size, etc..
 
@@ -1345,10 +1280,11 @@ Thirdly, the next iteration of EAGLE needs to be simulated more thoroughly. More
 Lastly, after iteratively improving EAGLE, it needs to be built and tested. Testing includes, software testing e.g. state transition detection and subsequent parachute deployment and hardware testing e.g. firing an electric igniter using the pyro channels and actuating the air brakes. An additional final test, could be a vibe test of the whole avionics stack following a fully integrated ground test of all avionics systems.
 
 \newpage
-\printbibliography %Prints bibliography
-
 \setcounter{page}{1}
 \pagenumbering{Roman}
+\printbibliography %Prints bibliography
+\newpage
+
 \chapter{Appendix}
 
 \section*{Artificial Intelligence}\label{sec:AI}
