@@ -473,6 +473,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -746,7 +747,7 @@
         }
       ],
       "filter_string": "",
-      "group_symbols": true,
+      "group_symbols": false,
       "include_excluded_from_bom": true,
       "name": "",
       "sort_asc": true,
@@ -801,7 +802,7 @@
         "uuid": "00aae17d-75fd-44e1-a1b2-2f5515da0915"
       }
     ],
-    "used_designators": "C17-18,#PWR12",
+    "used_designators": "#PWR12,C17-18",
     "variants": []
   },
   "sheets": [

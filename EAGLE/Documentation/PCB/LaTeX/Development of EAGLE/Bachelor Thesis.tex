@@ -399,10 +399,8 @@ If $A_\text{req}$ is given in mil$^2$, it is first converted using $1\,\text{mil
 As an example, a current of $I = 3\,\text{A}$ at $\Delta T = 10\,$°C requires $A_\text{req} \approx 193\,\text{mil}^2 \approx 0.124\,\text{mm}^2$. With $t_\text{p} = 25\,\mu\text{m}$, a single via ($n = 1$) would need $d \approx 1.56\,\text{mm}$, whereas five vias ($n = 5$) need only $d \approx 0.29\,\text{mm}$ each.\\
 In practice, the diameter is therefore not chosen as large as possible. Instead, the number of vias $n$ is increased until the diameter lies within the limits of the manufacturer. Two constraints apply: the finished diameter must stay above the minimum drill size, and the aspect ratio $h/d$ of board thickness to hole diameter is limited, commonly to roughly $8{:}1$ to $10{:}1$. A 1.6\,mm board therefore allows hole diameters down to about 0.2\,mm. Several small vias also lower the total resistance and distribute the heat better than a single large via.
 
-\section{Software Concepts} 
-Any software on potentially dangerous systems has to be maintainable, easily understandable and above all reliable. In order to achieve this, it is important to utilize commonly used software concepts, which have proven to be reliable. Such concepts will be discussed within this chapter.
 
-\subsection{State Machines}\label{sec:state_machine}
+\section{State Machines}\label{sec:state_machine}
 State machines or Finite State Machine are a commonly used concept in software engineering and generally describes a system which can only be in one state of a finite number of state at a time. It is a event-driven and reactive system which can change its state based on certain events happening or conditions that are met.\\
 An example for a state machine would be a video, which can have multiple states such as: Paused, playing, stopped and so on. A possible transition between those states would be something like pressing the pause and play button. Pressing the pause button causes a transition from the state "Playing" to the state "Paused". However, while the video is playing it can not be paused or stopped at the same time.\\
 By only having one state be active at a time, it makes both troubleshooting and designing simpler. This is due to the modularization of the software. If a certain state is being executed, it means that if an issue occurs it can only be caused by this specific state. This instantly narrows down the amount of error sources. Additionally, each state can be developed independently as there are no dependencies between states other than the transition conditions. Each state behaves as if it was its own program that is called from a seperate program. It also makes the predictability of a system more reliable, because of the same reason. A smaller program is easier to predict in its behaviour by relying on less complexity and dependencies between systems.\\
@@ -778,9 +776,6 @@ When in the apogee state, the state machine has the nominal case of detecting ma
 If the vehicle does deploy the main parachute or at least enters state 6, it can only transition into landed as it is the last step in the flight sequence of events.\\
 The events "apogee detected", "main parachute altitude detected" and "landing detected" can each be redundantly triggered by a ground operator command or by timeout. When EAGLE detects liftoff it starts timers which evaluate if an event could have been reached based on timings from simulations. So even if EAGLE was to not detect apogee or main deployment and still managed to survive the impact, a timer would cause the rocket to inert itself. Similarly, this serves as backup for missed apogee detecting by the sensor values.\\
 
-\subsection{PID Controllers}
-TBD
-
 \subsection{High-Level Code Architecture}
 Similarly to the state machine, the software is split into a main function and a setup code. The key difference is that the setup code is only called once, whereas the main function is a loop as seen in the code example \ref{code:top_level} . This is part of the arduino framework which was chosen for this project because of its wide range of open-source libraries, which could be used for reading sensors or communicating via UART or I2C.\\
 
@@ -1069,7 +1064,7 @@ In each state, outputs are set and the state transition triggers are evaluated. 
 	Because of the break statement, the switch-case statement finishes for this iteration and will assume the burnout state in the next iteration.\\
 	In order to be able to process data within each case, sensor data has to be retrieved. This is done, before calling the switch-case statement, because every state needs the sensor data and it therefore makes the code more readable. In this sensor reading function, all 5 sensors are called and read. Afterwards, the data gotten from these sensors is processed using common data filters to narrow down the error in data calculations. On top of that, multiple sources of the same data will be calculated into one single data point, so that the case only has to call the processed data and does not have to do any advanced arithmetics.
 
-\chapter{PCB Design - ASCENT II}
+\chapter{PCB Design - ASCENT II}\label{chap:PCB_Design}
 This chapter takes the information from the components datasheets and chapter \ref{chap:PreliminaryDesign} and applies it to EAGLE's schematics. Additionally, the PCB layout will be discussed in detail, highlighting important decisions regarding component placement, trace size, etc..
 
 \section{PCB Design Choices}
@@ -1247,7 +1242,43 @@ The program chosen for this simulation is "LTSpice" an analogue electronics simu
 \chapter{Results}
 In order to evaluate the design and discuss future steps, the results have to be summed up. This will be done within this chapter. Both the finished PCB design as well as the outcome of the pyro channel simulations will be highlighted in this chapter.
 
-\section{EAGLE - Printed Circuit Board}
+\section{PCB Layout}
+The final PCB can be seen in figure \ref{fig:PCB_3D}. As discussed in chapter \ref{chap:PCB_Design}, it features the pyro channels and the connector on the top edge of the PCB, the ESP32 in the center, the two pressure sensors in the bottom right and left respectively with the IMU above the left pressure sensor and the accelerometers above the right hand pressure sensor. It is also apparent that the components belonging to a specific IC such as a sensor are placed as close to the IC as possible with capacitors being placed horizontally and each resistor being place vertically, making the distinction easier. The bottom right third is also occupied by the programming interfaces i.e. the USB interface and the external serial programmer connector. The high power resistors $R_\text{Lim}$ are located on the bottom side for space reasons. In comparison to the PCB concept from chapter \ref{sec:PCB_concept}, the bottom edge features a 6x1 horizontal pin connector as opposed to a 3x2 pin connector. This was done, because the ESP32 uses serial programming instead of UPDI programming like originally intended with the concept. However, this is within the before agreed boundaries of the internal standard.
+
+\begin{figure}[H]
+	\centering
+	\captionsetup{font=footnotesize}
+	\subfigure[Top view]{\includegraphics[width=0.48\textwidth]{EAGLE_PCB_Front.png}}
+	\hfill
+	\subfigure[Bottom view]{\includegraphics[width=0.48\textwidth]{EAGLE_PCB_Back.png}}
+	\caption{EAGLE 3D Model}
+	\label{fig:PCB_3D}
+\end{figure}
+
+Figure \ref{fig:PCB_layout} below features the tracing of the PCB. Noticeably, the width of the pyro channel traces is significantly larger than the default trace width as discussed and calculated in \ref{chap:pyro_design}. Furthermore, the inside layers were only used where necessary, with a majority of the traces being located on the outer layers. Primary signal lines such as the I$^2$C0 lines or the IO0 and EN lines are located on the top layer to avoid viases and potential impedance changes.
+
+\begin{figure}[H]
+	\centering
+	\captionsetup{font=footnotesize}
+	\includegraphics[width = .8\textwidth]{PCB layout.pdf}
+	\caption{EAGLE PCB Layout}
+	\label{fig:PCB_layout}
+\end{figure}
+
+Lastly, figure \ref{fig:PCB_layers} shows the layers discussed in chapter \ref{chap:PCB_Design}. Both layer 1 and 4 (outer layers) are connected to the GND net and therefore automatically connect to most components that require GND. This reduces the amount traces required for each IC. Additionally, it can be used to get GND signals to other layers more easily.
+
+\begin{figure}[H]
+	\centering
+	\captionsetup{font=footnotesize}
+	\subfigure[Layer 1 Copper Pour]{\includegraphics[width=0.48\textwidth]{PCB copper layer 1.pdf}}
+	\hfill
+	\subfigure[Layer 4 Copper Pour]{\includegraphics[width=0.48\textwidth]{PCB copper layer 4.pdf}}
+	\caption{EAGLE Copper Pour Layers}
+	\label{fig:PCB_layers}
+\end{figure}
+
+\section{Technical Data}
+The PCB consists of 4 layers with the two inner layers being allocated for lines that could not fit on outside layers. According to the standard discussed in chapter \ref{sec:PCB_concept}, it is a circle cutout with a width of 10\,mm and height of 8\,mm. Minimal trace width is set to 0.2\,mm with the widest trace being 0.78\,mm in the pyro channel area. It features a total of 113 components in total. This comes from 18 capacitors, 17 diodes (including LEDs), six connectors, eleven transistors, 51 resistors, three switches/buttons, seven sensors and other peripherals and one microcontroller. The selected copper thickness on which the calculations regarding the pyro trace thickness, is 35\,\textmu m or 1\,$\frac{\text{oz}}{\text{ft}^2}$. It also features 157 different electrical nets. However, a net constitutes a type of connection that can not be categorized with an already existing net. For example, each interrupt pin connection is considered a different net.
 
 \section{Pyrotechnic Channels}
 By simulating the continuity path i.e. the path used to detect a connected pyrotechnic igniter, the following plots for both the test current $I_\text{Test}$ and the detection voltage $V_\text{Test}$ (called V(n008) in the simulation) can be simulated:

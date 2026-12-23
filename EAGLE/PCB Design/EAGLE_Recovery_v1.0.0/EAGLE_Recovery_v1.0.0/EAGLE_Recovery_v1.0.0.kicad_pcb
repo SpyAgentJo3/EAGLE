@@ -70367,19 +70367,6 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "ARM must be put on 3V3 to arm Pyro channels\n"
-		(at 205.75 79.5 0)
-		(layer "F.SilkS")
-		(uuid "62241fd4-3c98-4576-b770-75c5ff6d7aeb")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-	)
 	(gr_text "01"
 		(locked yes)
 		(at 119.293 78.79 0)
