@@ -17,6 +17,12 @@ listof        = notnumbered]{scrreprt}
 \usepackage{amsmath}                                %Mathepacket
 \usepackage{siunitx}                                %Package für zwei nachfolgende Befehle
 \sisetup{locale=UK}
+\usepackage{scrlayer-scrpage} % [0.7.8]
+\automark[chapter]{chapter}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ohead{\headmark}          % Kapitelname außen [0.7.5]
+\KOMAoptions{headsepline=0.5pt}
 \sisetup{per-mode=fraction}
 \usepackage{graphicx}                               %Bilder einfügen
 \usepackage{subfigure}                              %Subfigures erstellen
@@ -109,7 +115,7 @@ sorting=none
     \vspace{.25cm}
     {\large\bfseries Entwicklung eines modularen elektronischen Landungs- und Steuerungs systems für subortbitale Raketen\par}
     \vspace{.3cm}
-	{\Large\scshape SoSe 2025\par}
+	{\Large\scshape WiSe 2026/27\par}
 	\vspace{1cm}
 	{\Large \textbf{vorgelegt von}\\ Jason Gläser\par}
 	\vfill
@@ -1238,8 +1244,8 @@ The program chosen for this simulation is "LTSpice" an analogue electronics simu
 
 \newpage
 
-\chapter{Result and Discussion}
-This chapter sums up the results i.e. the finished PCB layout and simulation results as well as highlight some of the issues and concerns encountered during the design process. Furthermore, it gives an outlook on further steps to be taken in order to get EAGLE to production and eventually flight ready.
+\chapter{Results}
+In order to evaluate the design and discuss future steps, the results have to be summed up. This will be done within this chapter. Both the finished PCB design as well as the outcome of the pyro channel simulations will be highlighted in this chapter.
 
 \section{EAGLE - Printed Circuit Board}
 
@@ -1255,7 +1261,7 @@ By simulating the continuity path i.e. the path used to detect a connected pyrot
 
 Noticeably, the measurement voltage V(n008) in figure \ref{fig:Simulation_Continuity} is simulated to be $\approx$2.77\,V, which according to the ESP32 S3 specification can be detected using a digital measurement rather than an analogue value. The digital threshold is defined by the IO supply voltage $V_\text{DDIO}$, which as most power supplies on EAGLE is 3.3\,V. The HIGH-threshold is defined as $0.75\cdot V_\text{DDIO}$, which in this case is 2.48\,V. Therefore, the continuity could be detected using digital pins with a margin of 11.6\,\%. Additionally, the current through the igniter (and the rest of the continuity path) is $\approx$79\,mA, which is 21\,mA less than the defined maximum test current. This gives a margin of 21\,\%.\\
 As discussed before, only the ignition current is of value in regards to the ignition circuit, because the igniter works by heating up a pyrotechnic charge using high currents of more than 1\,A. By using the before mentioned setup and calculations, the following plot ignition current $I_\text{Py}$ results from the simulation:
- 
+
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{Firing plot.png}
@@ -1265,11 +1271,15 @@ As discussed before, only the ignition current is of value in regards to the ign
 
 Figure \ref{fig:Simulation_Firing} shows an ignition current of $\approx$2\,A, which is the defined value from chapter \ref{chap:pyro_design}.
 
+\chapter{Discussion}
+This chapter discussed and interprets the results i.e. the finished PCB layout and simulations as well as highlight some of the issues and concerns encountered during the design process. Furthermore, it gives an outlook on further steps to be taken in order to get EAGLE to production and eventually flight ready.
+
 \section{Positives}
+To accurately discuss the results it is important to understand both positives and negatives of the system. This subchapter discusses positive results and evaluations.
 
 \subsection{Pyrotechnic Channels}
 Both the error margins as well as the possibility to use digital pins to detect continuity, makes the continuity detection of the pyro channels much more robust than initially expected, since digital values are already boolean values, which can be used in the software without any translation or conversion. Whilst the limiting resistor $R_\text{Test}$ can be arbitrarily chosen according to the calculation of chapter \ref{chap:pyro_design} (as long as it remains larger than the calculated minimum resistance), it should not be lower than 35\,$\Omega$. The reason for this, is that this specific setting provides decent margins, which would only get better when using higher resistance. The higher the resistance, the lower is the current and therefore voltage drop across $R_\text{Test}$. It is therefore reasonable to assume a more commonly used resistance value such as 100\,$\Omega$.\\
-On top of the simulated performance of the continuity detection, the firing simulation also shows an ignition current close to the required 2\,A further proving the design. Additionally, should the supply voltage $V_\text{Py}$ change, the only value that would need to be adjusted is $R_\text{Lim}$ to account for the new voltage level\footnote{Only true if $V_\text{Py}$ stays above the breakdown voltage of the zener diode.}.
+On top of the simulated performance of the continuity detection, the firing simulation also shows an ignition current close to the required 2\,A further proving the design. Additionally, should the supply voltage $V_\text{Py}$ change, the only value that would need to be adjusted is $R_\text{Lim}$ to account for the new voltage level\footnote{Only true if $V_\text{Py}$ stays above the breakdown voltage of the zener diode.}. The resistor is easily replaceable with a common soldering iron, which makes minor modifications significantly easier and the design more future-proof.
 
 \subsection{EuRoC Design Rules}
 EAGLE not only matches all of the necessary requirements for EuRoC, but also exceed them in some cases. As mentioned before, EAGLE features an additional MOSFET, which switches the supply current $V_\text{Py}$. The arming signal i.e. the gate-source-voltage for said MOSFET can only be sent by the telemetry module, which receives a manual ground command by one of the operators. This creates the required two actions for firing by first requiring a physical arming signal to be sent by the telemetry module and then also requiring a firing signal from EAGLE's microcontroller. Furthermore, the ignition system for both rocket motor and the parachute deployment are fully electrical as required by EuRoC.\\
@@ -1277,37 +1287,32 @@ EAGLE also features the minimal required four pyro channels for redundancy purpo
 Lastly, EAGLE provides a total of six PWM channels, which means that the air brake system can be up to six times redundant. Similarly, to the parachute deployment, the sensors will be able to provide an accurate estimation of the vehicle state and therefore allow the required software implementation of a dormant phase for the air brakes.
 
 \section{Concerns}
+Contrary to the previous subchapter, this section discusses the concerns that came up during the design and highlights potential action points required to improve the design.
 
 \subsection{Pyrotechnic Channels}
-A major concern about the pyrotechnic channels is the transient behaviour of both the schmitt-trigger as well as the MOSFET switching. Whilst both a generally known for fast switching, it is possible that there is undesirable behaviour in the switching of the signals. This might be apparent by a MOSFET still allowing some slight current to flow, when it is not supposed to. Additionally, a minor concern is posed by the complexity of the system. Each pyro channel requires nine components, which cause major space restrictions on a small PCB like EAGLE.\\ 
-On top of that, there is currently only one pin allocated for the confirmation of continuity for all four channels. Since the continuity detection works when the output pin is set to LOW, which is the default state of the channel, there is no way of cycling through each channel. This causes interference of the detection voltages of each channel, meaning that the overall voltage will result in a different outcome than for an individual channel. The latter would poses a major problem and needs to result in a design revision.\\
+A major concern about the pyrotechnic channels is the transient behaviour of both the schmitt-trigger as well as the MOSFET switching. Whilst both a generally known for fast switching, it is possible that there is undesirable behaviour in the switching of the signals. This might be apparent by a MOSFET still allowing some minor current to flow, when it is not supposed to. Additionally, a minor concern is posed by the complexity of the system. Each pyro channel requires nine components, which cause major space restrictions on a small PCB like EAGLE.\\ 
+On top of that, there is currently only one pin allocated for the confirmation of continuity for all four channels. Since the continuity detection works when the output pin is set to LOW, which is the default state of the channel, there is no way of cycling through each channel. This means that there will be no way of knowing which pyro channel is not showing continuity, because the reading voltage will be at the HIGH value as long as one channel has continuity, because they all connect to the same trace and pin.\\
+Specifically the last point requires re-routing of the signals such that each channel has its own continuity measurement. To achieve this, the amount of allocated PWM pins can be reduced as PWM will only be used for one servo on the airbreaks, which does not require six PWM signals. However, this would reduce future-proofness of the system. On top of that, it may be possible to remove the shottky diodes which protects the drain of MOSFET 1 from reverse voltage. It would be required for the drain of the MOSFET to sustain the testing current to reduce the amount of components and complexity slightly.
 
-- CONCERN: Transients between swithcing of DO and schmitt triggering allowing flow through MOSFET 2 -> Done\\
+\subsection{PCB Layers}
+The choice of PCB layers and more specifically copper pours raises concerns regarding signal integrity. Currently, the layers are set to GND\,+\,PWR/Signal/Signal/GND\,+\,PWR\,+\,Signal. Usually layers are set to be Signal/GND/PWR/Signal. This is done to allow an uninterrupted and direct return path for high-frequency signals, which would create high-energy electro-magentic radiation, which could cause electro-magnetic-interference (EMI) in other signal paths. Choosing the inner layer to be a solid GND plane provides said return path on an inner layer so that other signal traces remain unaffected. Additionally, the distance of the dielectric is constant between layers meaning that impedance can be more easily calculated and therefore controller. Additionally, choosing an internal PWR and GND layer creates a decoupling capacitance, which can potentially filter out signal noise similar to decoupling capacitors in IC circuits. Lastly, by moving GND and PWR to inner layers, more space is left for tracing and component positioning. The outer layers mainly serve for SMD pads and trace routing, which also reduces the amount of vias and layer jumping required which would further improve impedance control. When creating copper pours, it is important to make sure that is is one solid connection and there are no isolate copper pour islands, since they will act as antennas and parasitic capacitors if not connected to GND or there respective electrical net.\\
+Points regarding EMI might only partially apply in this case, since all signals are either of low frequency (kHz\,-\,MHz) or only short high-power signals far away from communication traces. However, it is good practice to always aim for highest signal integrity. On top of that, routing would have been easier and potentially cleaner if both outside layers were completely reserved for signals, since GND and PWR make up a majority of the traces given that each IC uses 3.3\,V and GND at least once. A potentially bigger problem, given the proximity to an RF module in the ASCENT II stack are the copper pour islands. As discussed above, they may act as unintended antennas and cause issues with signal integrity through EMI. Unfortunately, by using KiCADs (chosen PCB software) auto pour feature, EAGLE has some small copper pour islands. This was noticed too late in the design process and should be removed or connected to the GND net in future iterations before going into production. This would be a minor change and would not require a full redesign and re-routing of traces.
 
-- Simulation shows, continuity can be measures using digital signals -> Done\\
-- Continuity can not be differentiated between channels -> Done\\
-- Pyro current can easily be adjusted by changing just the limiting resistor -> Done\\
+\subsection{Communication Lines}
+Long parallel lines on high-frequency/-power buses support cross-talk between two traces. This means that the electro-magnetic radiation created by current through a conductor according to Maxwell's equation, may induce current in another inductor through a dielectric. This additional current being induces introduces noise to the system, which will appear irregularly and potentially change the communication bits leading to corrupted transmissions. Additionally, since I$^2$C is a synchronous protocol, both the clock (SCL) and data signal (SDA) have to match timing. To achieve this, both traces need to be of similar length so that the distance travelled and therefore the timing is similar. In this case, this was achieved by routing SCL and SDA right next to each other and in parallel, which leads to them being roughly the same length. It also introduces long parallel paths, which may benefit cross-talk. Similar to before, this might not be an issue since the power and frequency on the I$^2$C bus is relatively low and does not use a lot of power. For future iterations, it makes sense to use the gained space from moving PWR and GND to the inner layer for spacing the communication traces further apart and use the "length matching" feature of most PCB design tools. It lets you select two traces and create serpantine lines to match trace lengths between the selected traces.
 
-- Layers should have been reversed (GND in middle, signal outside)\\
-- Isolated GND plane islands are bad\\
-- Big GND layer causes different GNDs\\
-- Diode for reverse voltage protection of TTL when main supply is connected\\
-- Different transistors than ESPRESSIF for USB interface\\
-- Long parallel communication lines\\
-- Grounding and short return paths not considered\\
-- Length matching\\
+\subsection{Programming Interface}
+EAGLE features two programming interfaces and multiple voltage supply pins on the common pin header of the PCB. Therefore, EAGLE can be supplied by multiple sources at once, which can cause reverse voltage problems. Whilst a PC USB-Port can most likely handle a small reverse voltage, an external USB-to-Serial-converter might not and could burn through from reverse voltage. To avoid this, each voltage source should either have a reverse voltage protection in form of a diode or a circuit that shuts off any additional power supply, if one is already present. The latter would be a more complex solution, which makes the first solution more reasonable. Furthermore, having two programming interfaces may cause interference if both are used at the same time. However, this is something that only matters during the testing phase and does not require immediate attention.
 
 \section{Learnings}
-
+To conclude, some learnings can be taken from the positives and concerns of this design. The biggest learning is signal integrity. The PCB was designed without signal integrity or EMI in mind. Whilst this may not be an issue in this case, it should always be considered and addressed to avoid any parasitic effects. Additionally, some decisions that seemed like shortcuts at the time, came out to be major design flaws, such as the layering and a single continuity pin. At the time it seemed reasonable to only have one continuity pin, since all that was ever discussed and simulated have been individual channels, but never four channels as a whole, which obstructed the point of view.
 
 \section{Outlook}
-- Transient simulations\\
-- Hardware production\\
-- Hardware testing\\
-OPEN:\\
-- Deployment confirmation\\
-- Hardware testing\\
-- More pins for continuity measurement reasonable, but since all 4 channels are always used anyway, its not needed (in this case)
+As discussed before, there are some required points of action, before EAGLE is flight-ready. Firstly, the design needs to be iterated with signal integrity in mind and more allocated pins for continuity measurements.\\
+Secondly, there are still open points that were not discussed within this thesis such as the deployment confirmation. Its mentioned as a crucial step in the state machine, however, currently there is no way to detect the deployment. This was not done so far as the way of detection was undecided. EAGLE has an allocated pin for it, which can be externally connected to external hardware such as an LDR or distance sensor.\\
+Thirdly, the next iteration of EAGLE needs to be simulated more thoroughly. More precisely, the transient behaviour needs to be better simulated and understood to rule out any unexpected behaviour.\\
+Lastly, after iteratively improving EAGLE, it needs to be built and tested. Testing includes, software testing e.g. state transition detection and subsequent parachute deployment and hardware testing e.g. firing an electric igniter using the pyro channels and actuating the air brakes. An additional final test, could be a vibe test of the whole avionics stack following a fully integrated ground test of all avionics systems.
+
 \newpage
 \printbibliography %Prints bibliography
 
@@ -1315,7 +1320,7 @@ OPEN:\\
 \pagenumbering{Roman}
 \chapter{Appendix}
 
-\section{Artificial Intelligence}\label{sec:AI}
+\section*{Artificial Intelligence}\label{sec:AI}
 Some (sub-)chapters have been rewritten, reworked or corrected using generative AI tools such as OpenAI's ChatGPT and Anthropic's Claude. The used models and affected chapters will be noted in this Appendix chapter. The below mentioned models have only been used for writing and researching. No AI agents have been used in the design of EAGLE or its software architecture.
 
 \begin{center}	
@@ -1335,9 +1340,9 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 \newpage
 
-\section{Tables}
+\section*{Tables}
 
-\subsection{State Transition Truth Tables} \label{adx:State_transitions}
+\subsection*{State Transition Truth Tables} \label{adx:State_transitions}
 
 \begin{table}[htbp]
 	\caption{EAGLE Setup State Transitions}	
@@ -1381,7 +1386,7 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 \newpage
 
-\subsection{Sensor Characteristics}
+\subsection*{Sensor Characteristics}
 
 \begin{center}
 	\begin{table}[htpb]
@@ -1612,32 +1617,32 @@ Some (sub-)chapters have been rewritten, reworked or corrected using generative 
 
 \newpage
 
-\section{Calculations}
-\subsection{Barometric Formula}
+\section*{Calculations}
+\subsection*{Barometric Formula}
 TO BE ADDED
 
-\section{Datasheets\footnote{Only shows components used in the design to minimize the appendix size. Other data sheets are listed in references.}}
-\subsection{MOSFET - DMG2302UKQ\cite{MOSFET_Component}}\label{ds:MOSFET}
+\section*{Datasheets\footnote{Only shows components used in the design to minimize the appendix size. Other data sheets are listed in references.}}
+\subsection*{MOSFET - DMG2302UKQ\cite{MOSFET_Component}}\label{ds:MOSFET}
 	\includegraphics[page = 2, scale = .7]{MOSFET.pdf}
 	\newpage
 	\includegraphics[page = 3, scale = .7]{MOSFET.pdf}
 	\newpage
 	
-\subsection{Zener Diode - AQ4020\cite{Zener_Component}}\label{ds:Zener}
+\subsection*{Zener Diode - AQ4020\cite{Zener_Component}}\label{ds:Zener}
 	\includegraphics[page = 2, scale = .7]{Zener.pdf}
 	\newpage
 	
-\subsection{Shottky Diode - 1N5819HW\cite{Shottky_Continuity_Component}}\label{ds:Shottky_Continuity}
+\subsection*{Shottky Diode - 1N5819HW\cite{Shottky_Continuity_Component}}\label{ds:Shottky_Continuity}
 	\includegraphics[page = 2, scale = .7]{Shottky_Continuity.pdf}
 	\newpage
 	
-\subsection{Shottky Diode - SSB44\cite{Shottky_Firing_Component}}\label{ds:Shottky_Firing}
+\subsection*{Shottky Diode - SSB44\cite{Shottky_Firing_Component}}\label{ds:Shottky_Firing}
 	\includegraphics[page = 1, scale = .7]{Shottky_Firing.pdf}
 	\newpage
 	\includegraphics[page = 2, scale = .7]{Shottky_Firing.pdf}
 	\newpage
 	
-\subsection{Inverting Schmitt-Trigger - SN74AHC14BQAR\cite{Inverter_Component}}\label{ds:Inverter}
+\subsection*{Inverting Schmitt-Trigger - SN74AHC14BQAR\cite{Inverter_Component}}\label{ds:Inverter}
 	\includegraphics[page = 4, scale = .7]{Inverter.pdf}
 	\newpage
 	\includegraphics[page = 5, scale = .7]{Inverter.pdf}
@@ -1645,17 +1650,17 @@ TO BE ADDED
 	\includegraphics[page = 6, scale = .7]{Inverter.pdf}
 	\newpage
 	
-\subsection{Microcontroller - ESP32-S3-Wroom-1U\cite{ESP32}}\label{ds:ESP32}
+\subsection*{Microcontroller - ESP32-S3-Wroom-1U\cite{ESP32}}\label{ds:ESP32}
 	\includegraphics[page = 27, scale = .7]{esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf}
 	\newpage
 	\includegraphics[page = 41, scale = .7]{esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf}
 	\newpage
 	
-\subsection{USB-Interface - ESP32-S3\cite{ESP32-USB}}\label{ds:ESP32-USB}
+\subsection*{USB-Interface - ESP32-S3\cite{ESP32-USB}}\label{ds:ESP32-USB}
 	\includegraphics[page = 2, scale = .7]{SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf}
 	\newpage
 
-\subsection{IMU - ICM-42688-P\cite{ICM-42688-P}}\label{ds:ICM}
+\subsection*{IMU - ICM-42688-P\cite{ICM-42688-P}}\label{ds:ICM}
 	\includegraphics[page = 11, scale = .7]{icm-42688-p-v1.6.pdf}
 	\newpage
 	\includegraphics[page = 12, scale = .7]{icm-42688-p-v1.6.pdf}
@@ -1667,7 +1672,7 @@ TO BE ADDED
 	\includegraphics[page = 21, scale = .7]{icm-42688-p-v1.6.pdf}
 	\newpage
 	
-\subsection{Accelerometer - ADXL345\cite{ADXL345}}\label{ds:ADXL345}
+\subsection*{Accelerometer - ADXL345\cite{ADXL345}}\label{ds:ADXL345}
 	\includegraphics[page = 3, scale = .7]{adxl345.pdf}
 	\newpage
 	\includegraphics[page = 4, scale = .7]{adxl345.pdf}
@@ -1677,7 +1682,7 @@ TO BE ADDED
 	\includegraphics[page = 29, scale = .7]{adxl345.pdf}
 	\newpage
 
-\subsection{Accelerometer - KX1345\cite{KX134}}\label{ds:KX134}
+\subsection*{Accelerometer - KX1345\cite{KX134}}\label{ds:KX134}
 	\includegraphics[page = 5, scale = .7]{kx134.pdf}
 	\newpage
 	\includegraphics[page = 6, scale = .7]{kx134.pdf}
@@ -1685,7 +1690,7 @@ TO BE ADDED
 	\includegraphics[page = 12, scale = .7]{kx134.pdf}
 	\newpage
 	
-\subsection{Pressure Sensor - MS5611\cite{MS5611}}\label{ds:MS5611}
+\subsection*{Pressure Sensor - MS5611\cite{MS5611}}\label{ds:MS5611}
 	\includegraphics[page = 2, scale = .7]{MS5611.pdf}
 	\newpage
 	\includegraphics[page = 3, scale = .7]{MS5611.pdf}
@@ -1695,16 +1700,12 @@ TO BE ADDED
 	\includegraphics[page = 14, scale = .7]{MS5611.pdf}
 	\newpage
 	
-\subsection{Pressure Sensor - MS5611\cite{MPL}}\label{ds:MPL}
+\subsection*{Pressure Sensor - MS5611\cite{MPL}}\label{ds:MPL}
 	\includegraphics[page = 4, scale = .7]{MPL3115A2.pdf}
 	\newpage
 	\includegraphics[page = 8, scale = .7]{MPL3115A2.pdf}
 	\newpage
 	\includegraphics[page = 9, scale = .7]{MPL3115A2.pdf}
 	\newpage
-
-	
-
-
 
 \end{document}

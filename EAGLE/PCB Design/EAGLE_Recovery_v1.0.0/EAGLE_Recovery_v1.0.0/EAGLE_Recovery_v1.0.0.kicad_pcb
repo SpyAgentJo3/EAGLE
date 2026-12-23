@@ -847,7 +847,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SSB44-E3_52T.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SSB44-E3_52T.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1079,7 +1079,7 @@
 			(uuid "bc3b1a41-c40f-4855-b146-abe97211c9b2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1532,7 +1532,7 @@
 			(uuid "8e6c5ee3-4fee-4bbb-8cf8-0b81b3063b3b")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1734,7 +1734,7 @@
 			(uuid "9f55a4f6-b036-4e30-aa47-54429f704a1f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1934,7 +1934,7 @@
 			(uuid "26c9b5a3-4ec5-4084-b8bc-82858fd34a64")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2134,7 +2134,7 @@
 			(uuid "37e9559d-0ef4-4a8b-980c-17fc4a7f056c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2334,7 +2334,7 @@
 			(uuid "c1cb14e8-25ab-40e0-8a2a-57043c2c1a71")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2534,7 +2534,7 @@
 			(uuid "06371fac-09e9-4f28-b598-3752e053b377")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2865,7 +2865,7 @@
 			(uuid "5671f252-0755-42f8-9061-48e638085b14")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3563,7 +3563,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SSB44-E3_52T.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SSB44-E3_52T.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3763,7 +3763,7 @@
 			(uuid "1d4694e8-c58a-4609-b0c7-32edcbf1d9fc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3963,7 +3963,7 @@
 			(uuid "4a03eda0-7c40-4ecf-a9fe-d7d488465c5d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4292,7 +4292,7 @@
 			(uuid "a5b7dced-0ff8-4ac1-a930-2886d60d2fd1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4492,7 +4492,7 @@
 			(uuid "4a683d10-9e6b-460c-8a3e-c9cc16e6f20c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4692,7 +4692,7 @@
 			(uuid "48b2f308-84fa-4130-ad15-6765c59c32ab")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4894,7 +4894,7 @@
 			(uuid "12387c6f-2e21-4aea-9f45-ee79509f6400")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5094,7 +5094,7 @@
 			(uuid "42b67786-8b8c-4ff7-b803-12c1c0ce8a79")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5792,7 +5792,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SSB44-E3_52T.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SSB44-E3_52T.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5983,7 +5983,7 @@
 			(uuid "00827124-1e0d-4e54-82c6-af263b8f3713")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6365,7 +6365,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/MS561101BA03-50.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/MS561101BA03-50.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6565,7 +6565,7 @@
 			(uuid "c8ff3bec-4f75-469a-aaa5-48733bad3791")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6765,7 +6765,7 @@
 			(uuid "fa830380-b9e6-42ec-89a3-db8153536811")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7252,7 +7252,7 @@
 			(uuid "3d6f16b4-68b4-4a87-b6d4-c2a2b507e01a")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7452,7 +7452,7 @@
 			(uuid "5463ef3f-597f-40ae-bbf8-f5c9e78148b0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7939,7 +7939,7 @@
 			(uuid "190710ec-518e-45ca-84c9-464be0e5ecd6")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8139,7 +8139,7 @@
 			(uuid "87ed873f-5e98-4a23-acfd-10b8d66c6e20")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8339,7 +8339,7 @@
 			(uuid "20018170-b587-4d8e-9003-4782ff8d8045")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8583,7 +8583,7 @@
 			(uuid "ab9a06f5-824d-4012-8d75-5c3f17b82ad2")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PTS810_SJM_250_SMTR_LFS.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PTS810_SJM_250_SMTR_LFS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8793,7 +8793,7 @@
 			(uuid "24468933-f020-4391-ae91-9c1ca3d0a405")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9037,7 +9037,7 @@
 			(uuid "0b09e1f6-8eb9-4386-8e81-e814c9f1757c")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PTS810_SJM_250_SMTR_LFS.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PTS810_SJM_250_SMTR_LFS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9237,7 +9237,7 @@
 			(uuid "6bb71d6c-4ebb-43dc-8ea3-78419bd00c77")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9437,7 +9437,7 @@
 			(uuid "8c6ffa85-2357-4abb-a501-d68e10eb81cc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9637,7 +9637,7 @@
 			(uuid "4689bad8-326d-4383-b355-f1e98a027eca")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9837,7 +9837,7 @@
 			(uuid "7a95c026-a89a-45cc-89fa-e25a06c3dffc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10036,7 +10036,7 @@
 			(uuid "ff9f15cd-41f6-4dc1-a202-4b6ab38dbea9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10236,7 +10236,7 @@
 			(uuid "38d1cd91-7d4d-4d18-bec4-d62712c833c8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10424,7 +10424,7 @@
 			(uuid "e238f30e-340b-4191-bc9f-aae532da3121")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10624,7 +10624,7 @@
 			(uuid "9468f868-9b69-4a5e-9eff-42f7da746279")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11111,7 +11111,7 @@
 			(uuid "28702034-895c-4a6e-a570-defd5691dca1")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11311,7 +11311,7 @@
 			(uuid "6f4965d5-31f8-469d-8c06-83e24c39e952")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11775,7 +11775,7 @@
 			(uuid "6c86e8fa-c412-4aa4-9c07-dcfa584def10")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12090,7 +12090,7 @@
 			(uuid "3717b610-a393-433a-9894-ced0437c40d7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12290,7 +12290,7 @@
 			(uuid "29cc3a35-f7fe-4d6c-9eae-05cbd242f6b1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12490,7 +12490,7 @@
 			(uuid "3cac4ed7-19ea-41ca-86a1-1aad24c0f50f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12748,7 +12748,7 @@
 			(uuid "6cf80afc-e00d-4379-8651-694c5e6eadf1")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PLCC6_CLP6C-FKB_CRW.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PLCC6_CLP6C-FKB_CRW.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12995,9 +12995,9 @@
 			(uuid "4c483d48-d840-40da-b60a-d3460d2884e8")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/1N5819HW-7-F.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/1N5819HW-7-F.step"
 			(offset
-				(xyz 0 0 0.75)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -13195,7 +13195,7 @@
 			(uuid "64ffaff5-b6df-42e7-bd00-d312aaf1cc7f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13395,7 +13395,7 @@
 			(uuid "745fd100-e208-4a9f-a6f4-b4b37f76ef88")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13914,7 +13914,7 @@
 			(uuid "a754829d-a47b-49e8-8f04-5ead88b46237")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14799,6 +14799,17 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/ESP32-S3-WROOM-1U-N4.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "Footprint Library v1.1.0:SPROG_ICM-42688-P"
 		(layer "F.Cu")
@@ -15639,7 +15650,7 @@
 			(uuid "e46f744a-4676-4f1c-aaf2-5dc9a01a5771")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/ICM-42688-P.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/ICM-42688-P.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16023,7 +16034,7 @@
 			(uuid "15aa6aa5-fe3e-490d-b1de-de8dd0653c77")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SN74AHC14BQAR.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SN74AHC14BQAR.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16223,7 +16234,7 @@
 			(uuid "3a3d9c73-993c-40c1-8d0b-f6f722cb23ef")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17261,7 +17272,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SSB44-E3_52T.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SSB44-E3_52T.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17720,7 +17731,7 @@
 			(uuid "e66eb36f-179f-4470-af5a-da19caadf884")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/AQ4020-01FTG-C.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/AQ4020-01FTG-C.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17920,7 +17931,7 @@
 			(uuid "dc08e39f-a846-4477-b14b-391ff7689c5f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18271,7 +18282,7 @@
 			(uuid "61510dd2-f84f-450c-9b75-01d7aa772a4e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18471,7 +18482,7 @@
 			(uuid "553e6a3a-ae8a-4a6f-b13d-6e0c63a19dd1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18712,7 +18723,7 @@
 			(uuid "63110ca0-b9f5-4666-ad75-a5b246111189")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/MPL3115A2.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/MPL3115A2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19171,7 +19182,7 @@
 			(uuid "43e0acce-ddfd-4f70-9259-efb16322d10e")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/AQ4020-01FTG-C.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/AQ4020-01FTG-C.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19371,7 +19382,7 @@
 			(uuid "1a270b40-330d-499c-88f7-038a8868ccf4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19971,7 +19982,7 @@
 			(uuid "55392ea2-14a8-4141-80e0-5ad737d06b45")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20458,7 +20469,7 @@
 			(uuid "02d76027-e3db-4e7e-913c-dc1058799d27")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20660,7 +20671,7 @@
 			(uuid "412e1e7f-7e24-4ad3-9b8f-fd0d5d8ae506")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20860,7 +20871,7 @@
 			(uuid "69e76504-0652-4a2f-94b8-ffe0e26c30f7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21558,7 +21569,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SSB44-E3_52T.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SSB44-E3_52T.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21758,7 +21769,7 @@
 			(uuid "21757593-4081-4802-870f-a84a46749161")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21960,7 +21971,7 @@
 			(uuid "1360ff18-6e4a-48da-9551-910b31e5c15e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22160,7 +22171,7 @@
 			(uuid "e5d27020-49ed-4b01-ae13-fad3c91561d1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23019,7 +23030,7 @@
 			(uuid "1047ad7a-4d24-4135-816e-24d1af19b134")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Horizontal.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Horizontal.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23219,7 +23230,7 @@
 			(uuid "936ab4a3-15ff-4ee2-a86b-3dbf4fc97924")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23419,7 +23430,7 @@
 			(uuid "1ffb74e4-8d0b-4421-9a47-a10aeab9603d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24117,7 +24128,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SSB44-E3_52T.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SSB44-E3_52T.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24305,7 +24316,7 @@
 			(uuid "b5f8f961-8bac-49fa-a2a7-6fb006582657")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24618,7 +24629,7 @@
 			(uuid "d3f80e88-25b4-45ab-a74b-b2f329b52f10")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24820,7 +24831,7 @@
 			(uuid "a3bf976c-c8ee-4e42-9b1d-1fd3e120d42f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25022,7 +25033,7 @@
 			(uuid "a5b0d60b-d22e-4bff-8fe9-fde9fe6c1a24")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25222,7 +25233,7 @@
 			(uuid "9f2388a2-bc77-4c4d-98ce-db4d56f95fa7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25920,7 +25931,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SSB44-E3_52T.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SSB44-E3_52T.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26122,7 +26133,7 @@
 			(uuid "9642a9d2-e922-4d0c-8b0d-6ffccd0d616c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26583,7 +26594,7 @@
 			(uuid "75968e51-5b98-4c19-ab1c-313741b96984")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/KX134-1211.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/KX134-1211.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26774,7 +26785,7 @@
 			(uuid "2938142b-08b9-494d-b625-e4baa3dd4b0b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27261,6 +27272,17 @@
 				(xyz -90 -0 90)
 			)
 		)
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/TBLH10-350-10BK.step"
+			(offset
+				(xyz 1 1.5 4)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 90)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
 		(locked yes)
@@ -27460,7 +27482,7 @@
 			(uuid "55b559cf-8085-4b21-8f6c-065025d28d37")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27660,7 +27682,7 @@
 			(uuid "2de5d7f8-d1a2-49fb-a28f-9fd24f722a5f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27861,7 +27883,7 @@
 			(uuid "6f27df19-7776-4807-b150-12ac3cdeed1b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -28074,7 +28096,7 @@
 			(uuid "2a975395-cb4e-4706-a55a-0addcce6502d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -28533,7 +28555,7 @@
 			(uuid "8dfa8a7c-d471-4404-a0a2-919fe944ac06")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/AQ4020-01FTG-C.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/AQ4020-01FTG-C.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -28733,7 +28755,7 @@
 			(uuid "fe2542a4-d9dd-4b24-9dac-a290d4d16288")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -28933,7 +28955,7 @@
 			(uuid "41b966ef-e019-4bed-892d-e2064df3f3cb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -29397,7 +29419,7 @@
 			(uuid "81d5d53b-9dfe-465e-94ba-ce017874d08f")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -30044,7 +30066,7 @@
 			(uuid "aeecab63-e6c7-4981-b185-bef659ef79e9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -30254,7 +30276,7 @@
 			(uuid "5137ce4f-bb43-43f4-b616-2a96b1dda5eb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -30454,7 +30476,7 @@
 			(uuid "32ab4ac9-b973-4c31-b0dc-80fb665820e1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -31126,7 +31148,7 @@
 			(uuid "5718aa76-f1e2-4107-8805-4912902e8d42")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/MCP23017T-E_SO.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/MCP23017T-E_SO.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -32264,7 +32286,7 @@
 			(uuid "f05169f2-a425-4e17-888b-e05ece6e82eb")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/ADXL375BCCZ-RL7.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/ADXL375BCCZ-RL7.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -32804,7 +32826,7 @@
 			(uuid "fa827d91-6d5b-4415-8ec9-5b455622c1c2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33004,7 +33026,7 @@
 			(uuid "a25b9ae0-9853-42e4-9768-711ea66e968b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33204,7 +33226,7 @@
 			(uuid "29ffb18f-e4a9-4e6a-af0c-bb8b900efadb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33414,7 +33436,7 @@
 			(uuid "6a939657-94f7-4618-9e27-78c5e6083b9b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33605,7 +33627,7 @@
 			(uuid "d89d2c76-8d00-4c63-8046-d6e6b2cae9f9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33805,7 +33827,7 @@
 			(uuid "bfe57411-24a5-4250-83f9-ef6292c7a96b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -34005,7 +34027,7 @@
 			(uuid "a18956d7-cce9-43f1-9fff-686f7f326885")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -34464,7 +34486,7 @@
 			(uuid "dc7ffeab-0cbf-4124-b177-1f6522001cd9")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/AQ4020-01FTG-C.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/AQ4020-01FTG-C.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -34951,7 +34973,7 @@
 			(uuid "61302bf3-7cf2-44c0-a9e7-4c1dc0d934bf")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PMV37ENEAR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PMV37ENEAR.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -35153,7 +35175,7 @@
 			(uuid "a758ae6f-fecc-485c-afb2-50025ad761e8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -35344,7 +35366,7 @@
 			(uuid "c54440e4-3b8e-4f6b-b301-a433136b6bc7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36042,7 +36064,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SSB44-E3_52T.STEP"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SSB44-E3_52T.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36277,7 +36299,7 @@
 			(uuid "6b4fb2d3-806f-4c50-b64a-cc2ac4b91d60")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36477,7 +36499,7 @@
 			(uuid "73faeefb-929e-4de3-9868-165c8f07ef19")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36677,7 +36699,7 @@
 			(uuid "b63ae613-52f4-4b17-97db-05744c9ed544")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36877,7 +36899,7 @@
 			(uuid "3da80690-d89b-4d8f-bec2-ac89bbc2a30e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -37077,7 +37099,7 @@
 			(uuid "1e2f7d7a-f0d6-4ed3-80a4-7690f1c1a8a4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -37276,7 +37298,7 @@
 			(uuid "6957ef17-4c8e-440c-bd9c-a6561b1c3751")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -37589,7 +37611,7 @@
 			(uuid "28c4415a-90c2-42a8-a53c-fe6dcf01137b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -37905,6 +37927,17 @@
 		)
 		(embedded_fonts no)
 		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/S04B-PASK-2.STEP"
+			(offset
+				(xyz 3 2.5 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/S04B-PASK-2.STEP"
 			(offset
 				(xyz 3 2.5 0)
 			)
@@ -38509,7 +38542,7 @@
 			(uuid "3fb68868-8759-4ae8-9296-0f17ee8089bc")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/CP2102N-A02-GQFN28.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/CP2102N-A02-GQFN28.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -38747,9 +38780,9 @@
 			(uuid "7c86d269-c76a-422d-addf-4387175b75fe")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/61300621121.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/61300621121.step"
 			(offset
-				(xyz 0 -1.25 0)
+				(xyz 0 -1 1.5)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -38947,7 +38980,7 @@
 			(uuid "738c8a2f-c6ec-4cce-9ce2-c358d2d6ab54")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -39147,7 +39180,7 @@
 			(uuid "0bc8c0e9-7c56-45a7-81ba-015ca1e754fc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -39348,7 +39381,7 @@
 			(uuid "d1f02fdd-d5ef-49c7-b815-f98f1416d6bf")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -39536,7 +39569,7 @@
 			(uuid "8b5b6aef-9c76-4137-a996-d8a8123269a0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -39882,7 +39915,7 @@
 			(uuid "b57de8ff-fae6-40b4-a159-cddb9ea2c180")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/SM8_ZDT1048_3P5X6P5_DIO.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/SM8_ZDT1048_3P5X6P5_DIO.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -40300,12 +40333,12 @@
 			(uuid "72a85a7b-824b-4295-aa00-d9c5e816b131")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/GSB1C411101DS1HR.step"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/GSB1C411101DS1HR.step"
 			(offset
-				(xyz 0 8.5 1.5)
+				(xyz 0 9 1.5)
 			)
 			(scale
-				(xyz 1 1 1)
+				(xyz 1 1 1.0001)
 			)
 			(rotate
 				(xyz -90 -0 -180)
@@ -40488,7 +40521,7 @@
 			(uuid "33adcb98-16b6-4d13-85f6-a7e27a098612")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -40960,7 +40993,7 @@
 			(uuid "6061b430-307d-4071-a4a7-5b9e48842765")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PWR263S-20-1R50J.stp"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PWR263S-20-1R50J.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -41432,7 +41465,7 @@
 			(uuid "4a1ff515-ee5f-4e72-a3dc-8fb6360d2a7e")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PWR263S-20-1R50J.stp"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PWR263S-20-1R50J.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -41904,7 +41937,7 @@
 			(uuid "528a1c5f-5a5e-4a9c-a75f-73b89e78f0bb")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PWR263S-20-1R50J.stp"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PWR263S-20-1R50J.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -42376,7 +42409,7 @@
 			(uuid "c68c68a6-2047-4e87-aba5-6d654ea6b6f4")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/jason/Google Drive/Raketenbauteam/AG Elektronik/ARCHER/3D-Models/PWR263S-20-1R50J.stp"
+		(model "C:/git/EAGLE/EAGLE/PCB Design/KiCAD 3D-Models/PWR263S-20-1R50J.stp"
 			(offset
 				(xyz 0 0 0)
 			)
